@@ -25,7 +25,7 @@
   let pagina = "proyecto";
   let escenario = "propuesta";
   let mesActivo = 0;
-  let resultado, errorCalculo, comparados, referenciaCalculada;
+  let resultado, errorCalculo, comparados, referenciaCalculada, referenciaMultizona;
   let modoArchivo = "proyecto";
   let temporizador;
   let avisoInicio = "";
@@ -654,6 +654,7 @@
     const original = Proyectos.nuevo();
     referenciaCalculada ??= Motor.comparar(original.proyecto,original.base,original.propuesta,original.biblioteca,original.clima);
     const r = referenciaCalculada;
+    referenciaMultizona ??= Evaluacion.calcular(LuqueAmbientes());
     const dif = (calculado, publicado) => n(calculado-publicado,true);
     const f = (label, ref, dato, extra = "") => [label,n(ref,true),n(dato,true),Number.isFinite(dato) ? dif(dato,ref) + extra : "—"];
     return encabezado("Casos de estudio","Vivienda urbana Modelo U · Luque, Paraguay") +
@@ -669,7 +670,7 @@
           f("Intensidad propuesta (kWh/m²·año)",rz/ref.area,r?.propuesta.anual.intensidad),
           ...(r ? [["Desviación relativa base","—","—",n(100*(r.base.anual.total/ra-1),true)+" %"],
             ["Desviación relativa propuesta","—","—",n(100*(r.propuesta.anual.total/rz-1),true)+" %"]] : []),
-        ]) + `<p class="bajada">Histórico V0.1 · 3.908,61 y 3.016,71 kWh/año · 22,82 % de ahorro.</p><p class="bajada">Manual de Construcción Sostenible para la Vivienda Social en Paraguay, tabla 4.3 (pág. 183) y tabla 4.8 (pág. 199).</p>`,
+        ]) + `<p class="bajada">Regresión V0.2–V0.3 simplificada · 3.908,61 y 3.016,71 kWh/año · 22,82 %.</p><p class="bajada">Manual de Construcción Sostenible para la Vivienda Social en Paraguay, tabla 4.3 (pág. 183) y tabla 4.8 (pág. 199).</p>`,
         "La meta orientativa de ±15 % en ambos consumos se evalúa como diferencia absoluta relativa al manual.") +
       tarjeta("Desagregación publicada", tabla(["Uso","Manual base","Cálculo base","Δ base","Manual propuesta","Cálculo propuesta","Δ propuesta"],
         Object.entries(ref.figura46).map(([k, m]) => {
@@ -679,6 +680,11 @@
             n(m.propuesta,true),n(calc(r.propuesta),true),delta(calc(r.propuesta),m.propuesta)];
         })) + nota("Figura 4.6, págs. 194–195. Los usos publicados suman 4.745,26 y 3.280,60 kWh/año. Los totales de tabla 4.3 se conservan como referencia principal.")) +
       tarjeta("Procedencia del caso incluido", tabla(["Grupo","Parámetros","Estado","Fuente o criterio"], CasoLuque.ficha.map(f => f.map(esc)))) +
+      tarjeta("Reconstrucción experimental por ambientes",tabla(["Indicador","V0.2 / V0.3 global","V0.3 por ambientes"],[
+        ["Base (kWh/año)",n(r.base.anual.total,true),n(referenciaMultizona.base.anual.total,true)],
+        ["Propuesta (kWh/año)",n(r.propuesta.anual.total,true),n(referenciaMultizona.propuesta.anual.total,true)],
+        ["Ahorro (%)",n(r.ahorroPct,true),n(referenciaMultizona.ahorroPct,true)],
+      ]),"La reconstrucción redistribuye la envolvente y usa hipótesis adicionales de área de suelo, horarios y equipos. Hay horas activas fuera de consigna.") +
       estrategiasResumen(original.base,original.propuesta,original.biblioteca,original.proyecto);
   }
   const vistas = { proyecto, envolvente, climatizacion, activos, resultados, validacion, biblioteca, clima, ayuda, avanzada };

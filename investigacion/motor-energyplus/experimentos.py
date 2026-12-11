@@ -19,13 +19,17 @@ TEMPERATURA = "Zone Mean Air Temperature"
 AIRE_EXTERIOR = "Site Outdoor Air Drybulb Temperature"
 RAD_HORIZONTAL = "Site Diffuse Solar Radiation Rate per Area"
 RAD_DIR = "Site Direct Solar Radiation Rate per Area"
-SOL_VID = "Zone Windows Total Transmitted Solar Radiation Rate"
+SOL_VID = "Enclosure Windows Total Transmitted Solar Radiation Rate"
 TERM_SUPERF = "Surface Inside Face Convection Heat Gain Rate"
 SOL_SUPERF = "Surface Outside Face Incident Solar Radiation Rate per Area"
 TEMP_EXT_SUPERF = "Surface Outside Face Temperature"
 TEMP_INT_SUPERF = "Surface Inside Face Temperature"
 H_EXT_SUPERF = "Surface Outside Face Convection Heat Transfer Coefficient"
 IR_EXT_SUPERF = "Surface Outside Face Net Thermal Radiation Heat Gain Rate"
+LLUVIA = "Site Rain Status"
+CIELO = "Site Sky Temperature"
+H_CIELO = "Surface Outside Face Thermal Radiation to Sky Heat Transfer Coefficient"
+H_INTERIOR = "Surface Inside Face Convection Heat Transfer Coefficient"
 APORTE = "Zone Electric Equipment Convective Heating Rate"
 APORTE_RAD = "Zone Electric Equipment Radiant Heating Rate"
 HORARIO = "Schedule Value"
@@ -34,7 +38,7 @@ VENTILACION = "Zone Ventilation Standard Density Volume Flow Rate"
 
 VARIABLES = [REFRIGERACION, CALEFACCION, TEMPERATURA, AIRE_EXTERIOR, RAD_HORIZONTAL, RAD_DIR, SOL_VID,
              TERM_SUPERF, SOL_SUPERF, TEMP_EXT_SUPERF, TEMP_INT_SUPERF, H_EXT_SUPERF, IR_EXT_SUPERF,
-             APORTE, APORTE_RAD, HORARIO, INFILTRACION, VENTILACION]
+             APORTE, APORTE_RAD, HORARIO, INFILTRACION, VENTILACION, LLUVIA, CIELO, H_CIELO, H_INTERIOR]
 
 
 def casos(cubierta):
@@ -43,7 +47,7 @@ def casos(cubierta):
         return dict(id=id_, grupo=grupo, dias=DIAS_CONTROL, clima="calido", pasos=4,
                     superficies={}, modo="continuo", consigna=25, fraccion_radiante=0,
                     caudal=0, tipo_aire="", carga=0, perfil_carga="continuo", masa="nodo",
-                    C=C_NODO, emisividad=.001, h_fija=True, hi=H_INT, he=H_EXT, **{}
+                    C=C_NODO, emisividad=.001, h_fija=True, hi=H_INT, he=H_EXT, lluvia=False,
                     ) | kw
     muro = {"orientacion": "Este", "u": 1.2, "borde": "temperatura", "alpha": 0}
     techo = {"orientacion": "Techo", "u": cubierta[0], "borde": "temperatura", "alpha": 0}
@@ -81,8 +85,22 @@ def casos(cubierta):
              modo="nocturno", superficies={"Este": muro}),
         caso("21_mando_5min", "Horario y consigna", clima="templado", pasos=12, carga=900, perfil_carga="dia",
              modo="nocturno", superficies={"Este": muro}),
+        caso("23_masa_reducida", "Inercia", clima="templado", carga=600, perfil_carga="dia", modo="libre",
+             C=C_NODO/2, superficies={"Este": muro}),
+        caso("24_masa_aumentada", "Inercia", clima="templado", carga=600, perfil_carga="dia", modo="libre",
+             C=C_NODO*2, superficies={"Este": muro}),
         caso("22_consigna_variable", "Horario y consigna", clima="templado", carga=900, perfil_carga="dia",
              modo="consigna_variable", superficies={"Este": muro}),
+        caso("25_arranque_nodo", "Arranque y masa", clima="templado", carga=900, perfil_carga="dia",
+             modo="nocturno", pasos=12, superficies={"Este": muro}),
+        caso("26_arranque_superficie", "Arranque y masa", clima="templado", carga=900, perfil_carga="dia",
+             modo="nocturno", pasos=12, masa="superficie", superficies={"Este": muro}),
+        caso("27_arranque_radiante", "Arranque y masa", clima="templado", carga=900, perfil_carga="dia",
+             modo="nocturno", pasos=12, masa="superficie", fraccion_radiante=.6, superficies={"Este": muro}),
+        caso("28_masa_mando_continuo", "Arranque y masa", clima="templado", carga=900, perfil_carga="dia",
+             pasos=12, masa="superficie", fraccion_radiante=.6, superficies={"Este": muro}),
+        caso("29_mando_1min", "Horario y consigna", clima="templado", carga=900, perfil_carga="dia",
+             modo="nocturno", pasos=60, superficies={"Este": muro}),
     ]
     # Serie anidada. Dentro de cada par se modifica únicamente U de cubierta.
     base_anual = dict(dias=365, clima="pettirossi", carga=350, perfil_carga="dia", caudal=.015, tipo_aire="infiltracion")
@@ -93,11 +111,15 @@ def casos(cubierta):
         ("r04_fisico_ir", "Cubierta física, h fijo, IR completo", {"modo": "nocturno", "emisividad": .9}, "exterior"),
         ("r05_fisico_variable", "Cubierta física, h variable, IR completo", {"modo": "nocturno", "emisividad": .9, "h_fija": False}, "exterior"),
         ("r06_masa_superficie", "Cubierta física, masa de superficie", {"modo": "nocturno", "emisividad": .9, "h_fija": False, "masa": "superficie"}, "exterior"),
+        ("r07_eq_masa_superficie", "Cubierta equivalente, masa de superficie", {"modo": "nocturno", "masa": "superficie"}, "equivalente"),
+        ("r08_fisico_lluvia", "Cubierta física, h variable e indicador de lluvia", {"modo": "nocturno", "emisividad": .9, "h_fija": False, "lluvia": True}, "exterior"),
+        ("r09_anual_prescrito", "Control anual con bordes y consigna prescritos",
+         {"modo": "continuo", "consigna_calor": 25, "caudal": 0, "tipo_aire": ""}, "equivalente"),
     ]
     for prefijo, grupo, opciones, borde in variantes:
         for nombre, u in zip(("50mm", "100mm"), cubierta):
             superficies = {"Este": muro, "Techo": techo | {"u": u, "borde": borde, "alpha": .30}}
-            lista.append(caso(prefijo+"_"+nombre, grupo, **base_anual, **opciones, superficies=superficies))
+            lista.append(caso(prefijo+"_"+nombre, grupo, **(base_anual | opciones), superficies=superficies))
     return lista
 
 
@@ -110,7 +132,7 @@ def generar_epw(original, destino, nombre):
         dni = solar if nombre == "directo" else 0
         dhi = solar if nombre == "solar" else 0
         for indice, valor in {6:t, 7:t-10, 8:45, 9:101325, 12:390, 13:dhi, 14:dni, 15:dhi,
-                              20:0, 21:1, 22:0, 23:0, 33:0, 34:0}.items():
+                              20:0, 21:1, 22:0, 23:0, 26:9, 27:"999999999", 33:0, 34:0}.items():
             fila[indice] = str(valor)
         return fila
     with original.open(encoding="utf-8-sig", newline="") as origen, destino.open("w", newline="") as archivo:
@@ -168,7 +190,7 @@ def generate_idf(c, epw, ruta):
     obj("SimulationControl","No","No","No","No","Yes")
     obj("Building",c["id"],0,"Suburbs",.001,.001,"FullExterior",150,20)
     fin=datetime.date(2001,1,1)+datetime.timedelta(days=c["dias"]-1)
-    obj("RunPeriod","Banco",1,1,"",fin.month,fin.day,"","Sunday","No","No","No","Yes","Yes")
+    obj("RunPeriod","Banco",1,1,"",fin.month,fin.day,"","Sunday","No","No","No","Yes" if c["lluvia"] else "No","No")
     obj("GlobalGeometryRules","UpperLeftCorner","Counterclockwise","World")
     obj("Site:GroundTemperature:BuildingSurface",*[c.get("terreno",25)]*12)
     obj("Site:GroundReflectance",*[.2]*12)
@@ -179,9 +201,9 @@ def generate_idf(c, epw, ruta):
     obj("Schedule:Constant","Siempre","Frac",1)
     horario("Disponibilidad","Frac",[f_mando(c,h) for h in range(24)])
     # El tipo 0 apaga el termostato durante el intervalo inactivo en ambos modelos.
-    horario("Mando termostato","Modo",[4*f_mando(c,h) for h in range(24)])
+    horario("Mando termostato","Modo",[4 if c["modo"] == "libre" else 4*f_mando(c,h) for h in range(24)])
     horario("Consigna fria","Temp",[f_frio(c,h) for h in range(24)])
-    obj("Schedule:Constant","Consigna caliente","Temp",25 if c["grupo"] in {"Muro","Suelo"} else 18)
+    obj("Schedule:Constant","Consigna caliente","Temp",c.get("consigna_calor",25 if c["grupo"] in {"Muro","Suelo"} else 18))
     horario("Carga","Frac",[int(c["perfil_carga"] == "continuo" or 8<=h<17) for h in range(24)])
 
     obj("ZoneControl:Thermostat","Termostato",ZONA,"Mando termostato","ThermostatSetpoint:DualSetpoint","Setpoints")
@@ -197,6 +219,7 @@ def generate_idf(c, epw, ruta):
         obj("Material","Masa","MediumRough",.1,1.4,2300,900,.9,.6,.6)
         obj("Construction","Interior pesado","Masa")
         obj("InternalMass","Masa separada","Interior pesado",ZONA,"",(c["C"]-RHO*CP*VOLUMEN)/(.1*2300*900))
+        obj("SurfaceProperty:ConvectionCoefficients","Masa separada","Inside","Value",3)
 
     if c["carga"]:
         obj("ElectricEquipment","Ganancia",ZONA,"Carga","EquipmentLevel",c["carga"],"","",0,c["fraccion_radiante"],0,"Experimental")
@@ -248,6 +271,7 @@ def generate_idf(c, epw, ruta):
             1,0,2,1,0,1,3,0,1,3,0,2)
 
     salida(partes)
+    obj("Output:VariableDictionary","IDF","Name")
     obj("Output:SQLite","Simple")
     return "\n\n".join(partes)+"\n"
 
@@ -264,6 +288,11 @@ def adaptar_historico(texto, variante):
         add(bloques,"ZoneAirHeatBalanceAlgorithm","AnalyticalSolution","No","No")
     if variante in {"continuo","nodo_analitico_continuo"}:
         texto=re.sub(r"(ZoneHVAC:IdealLoadsAirSystem,\s*Ideal,\s*)climatizacion,",r"\1Siempre,",texto)
+    if variante in {"sin_lluvia", "sin_lluvia_peliculas"}:
+        texto=re.sub(r"(?mi)(^RunPeriod,\s*[^;]*?),\s*Yes,\s*Yes;",r"\1,\n  No,\n  No;",texto)
+    if variante=="sin_lluvia_peliculas":
+        for nombre in ("Muro n","Muro s","Muro e","Muro o","Cubierta"):
+            add(bloques,"SurfaceProperty:ConvectionCoefficients",nombre,"Inside","Value",8,"","","Outside","Value",20)
     salida(bloques)
     add(bloques,"Output:SQLite","Simple")
     return texto+"\n"+"\n\n".join(bloques)+"\n"

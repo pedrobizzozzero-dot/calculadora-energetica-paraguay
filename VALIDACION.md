@@ -1,4 +1,8 @@
-# Verificación y resultados de V0.1
+# Informe de validación
+
+## Regresión de V0.2
+
+Línea base registrada antes de modificar la interfaz, en el commit `0c6cda5` de V0.1: **3908,609720576931 kWh/año** convencionales, **3016,71240308836 kWh/año** propuestos y **22,81878676177785 %** de ahorro. La suite V0.2 verifica igualdad exacta con las entradas originales y comprueba la base automática en otra geometría, el aislamiento de un único parámetro y la selección de transmitancias de biblioteca. Los informes numéricos y las comparaciones EnergyPlus siguientes corresponden al caso original. [Matriz priorizada para revisión](revision-tecnica/PRIORIDADES_V0.2.md)
 
 ## Comparación con el manual
 

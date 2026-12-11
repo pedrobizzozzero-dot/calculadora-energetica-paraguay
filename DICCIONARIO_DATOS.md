@@ -27,3 +27,12 @@ Los datos iniciales se cargan con scripts clásicos para permitir la apertura lo
 | `energia-py/proyecto` | Esquema 1, versión de motor, proyecto, base, propuesta, biblioteca, clima | Se valida al abrir. El motor actual vuelve a calcular el archivo y advierte si la versión es distinta. |
 
 Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativo y pendiente de verificación. En la biblioteca se registran a nivel de material, conjunto o equipo. El registro de hipótesis y la ficha del caso documentan los orígenes de los demás grupos. Cada proyecto lleva sus copias de parámetros; editar un predeterminado no cambia proyectos guardados. [Hipótesis](revision-tecnica/HIPOTESIS.md)
+
+
+## Datos de interfaz y comparación en V0.2
+
+- `proyecto.tipologia` es informativo. `proyecto.piso` nulo deriva el área de piso de la construida al calcular.
+- `proyecto.baseAutomatica` activa la generación de una base provisional al elegir el modo fijo. Los archivos legados sin esa marca conservan su base grabada. `proyecto.ensayo` identifica el parámetro, el índice del elemento cuando corresponda y el valor alternativo. El modo de estrategia aplica ese único cambio a una copia de la base.
+- `sistemaPiso` y `aberturas[*].sistemaAbertura` son vínculos opcionales por ID. Si se usan, la U del sistema reemplaza a la entrada directa en el escenario calculado.
+- `biblioteca.plantillas` contiene fichas opcionales de refrigeración, iluminación y ACS. Los electrodomésticos siguen en `biblioteca.equipos`. Al elegir una ficha se copian datos al escenario. Las fichas de refrigeración permiten guardar capacidad térmica y potencia nominal informativas.
+- Tipo de cubierta, protección solar y nombre del vidrio documentan las elecciones. Los campos calculados siguen siendo pendiente, azimut, U, fracción vidriada, factor solar y sombra. El mismo esquema JSON 1 admite estos campos opcionales.

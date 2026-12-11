@@ -274,7 +274,8 @@
       (e().aire.tipo==="legado" ? desglose("Caudales del proyecto original",campos(escenario,[
         ["higiene","Aporte directo legado (ren/h)"],["mecanica","Aporte mecánico adicional (ren/h)","Usar solo para un ingreso distinto."],
         ["infiltracion","Infiltración (ren/h)"]]))+boton("aire-ejemplo","Aplicar ejemplo provisional de Luque") : "")+
-      campos(escenario,[["ventiladorW","Potencia de ventilación mecánica (W)","Sigue el perfil mecánico de Datos generales."]]),
+      (multi()||e().aire.tipo!=="directa"?campos(escenario,[["ventiladorW","Potencia de ventilación mecánica (W)",
+        "Se aplica al aporte mecánico con su perfil de Datos generales."]]):""),
       "El balance usa el aire exterior suministrado y la infiltración. El mínimo es una referencia de diseño. La apertura de ventanas como enfriamiento pasivo queda pendiente.");
   }
   function ventilacionAmbientes() {
@@ -574,7 +575,10 @@
         +campos(ruta+".acs",[["eficiencia","Eficiencia ACS"],["solar","Fracción solar ACS"],["energia","Fuente ACS","",Motor.flex]]))
       +detalles("Caudales del ejemplo de Luque",campos(ruta+".aire",[["higiene","Aire directo (ren/h)"],["infiltracion","Infiltración (ren/h)"],
         ["mecanica","Aire mecánico adicional (ren/h)"]])
-        + "<p>Se aplican únicamente al elegir el ejemplo de Luque en la sección de ventilación. La comparación automática conserva los caudales de la propuesta.</p>"),
+        + "<p>Se aplican al elegir el ejemplo de Luque en Ventilación. La base automática conserva los caudales de la propuesta.</p>")
+      +detalles("Perfiles convencionales reutilizables",`<p>${Object.keys(b().convencional.perfiles??CasoLuque.proyecto.perfiles).length} perfiles de 24 horas. La base y la propuesta comparten el registro de ocupación.</p>
+        <div class="linea-botones">${boton("guardar-perfiles-referencia","Tomar perfiles del proyecto")}
+        ${boton("aplicar-perfiles-referencia","Aplicar perfiles de referencia")}</div>`),
       "Estos datos se usan para generar la base automática del proyecto actual. Los perfiles reutilizables se editan en Datos generales.");
 
   }
@@ -582,11 +586,11 @@
   let climaCalculado, resumenClima;
   function estadisticas(c) {
     if (c===climaCalculado) return resumenClima;
-    const caras=[0,90,180,270].map(a=>Solar.normal(a,90));
+    const caras=[...[0,90,180,270].map(a=>Solar.normal(a,90)),Solar.normal(0,20),Solar.normal(180,20)];
     let horas=0;
     resumenClima=c.meses.map(datos=>{
       const sumas=Array(9).fill(0);
-      const vertical=Array(4).fill(0);
+      const vertical=Array(caras.length).fill(0);
       for (const fila of datos) {
         fila.forEach((v,i)=>{sumas[i]+=v;});
         const sol=Solar.posicion(Math.floor(horas/24)+1,horas%24+.5,c);
@@ -618,12 +622,12 @@
       `<div class="clima-grid">${graficoClima("Temperatura exterior media","°C",datos.map(f=>f[0]))}
       ${graficoClima("Humedad relativa media","%",datos.map(f=>f[1]))}
       ${graficoClima("Radiación global horizontal","kWh/m² por mes",datos.map(f=>f[2]))}
-      ${graficoClima("Velocidad media del viento","m/s",datos.map(f=>f[7]))}</div>` +
-      tarjeta("Radiación por orientación",tabla(["Mes","Horizontal","Norte","Este","Sur","Oeste"],datos.map((fila,i)=>
-        [mesCompleto[i],...fila.slice(2,7).map(x=>n(x,true))])),
-        "Energía solar mensual en kWh/m². Las fachadas son verticales y se calculan para superficies despejadas con albedo 0,20. La radiación horizontal viene de la serie climática.") +
+      ${graficoClima("Velocidad media del viento","m/s",datos.map(f=>f[9]))}</div>` +
+      tarjeta("Radiación por orientación",tabla(["Mes","Horizontal","Fachada N","Fachada E","Fachada S","Fachada O","Cubierta N 20°","Cubierta S 20°"],datos.map((fila,i)=>
+        [mesCompleto[i],...fila.slice(2,9).map(x=>n(x,true))])),
+        "Energía solar mensual en kWh/m². Fachadas verticales y ejemplos de dos faldones inclinados 20°, despejados, con albedo 0,20. La radiación horizontal viene de la serie climática.") +
       tarjeta("Valores mensuales", detalles("Temperatura, humedad y viento",tabla(["Mes","Temperatura (°C)","Humedad (%)","Viento (m/s)"],
-        datos.map((fila,i)=>[mesCompleto[i],n(fila[0],true),n(fila[1],true),n(fila[7],true)])))) +
+        datos.map((fila,i)=>[mesCompleto[i],n(fila[0],true),n(fila[1],true),n(fila[9],true)])))) +
       tarjeta("Intercambio y datos de origen",desglose("Importar, exportar y ajustar temperaturas de terreno",
         `<p>${esc(c.fuente)} · ${esc(c.observaciones)}</p><p>Importá JSON horario de 8760 registros. El repositorio incluye un conversor de EPW a JSON.</p>
         <div class="linea-botones">${boton("importar-clima","Importar clima JSON")}${boton("exportar-clima","Exportar clima JSON")}${boton("original-clima","Restaurar Pettirossi")}</div>
@@ -1055,6 +1059,14 @@
       x.area=x.proyeccion/Math.cos(Unidades.grados(x.pendiente));
       actualizarVista();
     },
+    "guardar-perfiles-referencia": ()=>{
+      b().convencional.perfiles=structuredClone(p().perfiles);
+      anunciar("Perfiles guardados en la biblioteca del proyecto."); actualizarVista();
+    },
+    "aplicar-perfiles-referencia": ()=>{
+      Object.assign(p().perfiles,structuredClone(b().convencional.perfiles??CasoLuque.proyecto.perfiles));
+      anunciar("Perfiles de referencia aplicados."); actualizarVista();
+    },
     "aire-ejemplo": () => { Object.assign(e(),b().convencional.aire); actualizarVista(); },
     "copiar-equipo-zona": el => {
       equipoParaCopiar=Number(el.dataset.indice);
@@ -1277,6 +1289,7 @@
       if (ruta==="proyecto.ensayo.indice") valor=Number(valor);
       const anterior=get(ruta);
       set(ruta,valor);
+      panel.querySelectorAll(`[data-ruta="${ruta}"]`).forEach(otro=>{if (otro!==el) otro.value=el.value;});
       if (ruta.includes(".climas.") && ruta.endsWith(".unidad")) {
         const x=get(ruta.slice(0,-7));
         const W=Zonas.capacidadW(x.capacidad,anterior);

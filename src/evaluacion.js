@@ -91,6 +91,7 @@ globalThis.Evaluacion = (() => {
     const aplicarAire = escenario => {
       if (escenario.aire && (!multi || proyecto.volumen>0)) {
         Object.assign(escenario,Zonas.aire(escenario.aire, Motor.volumenProyecto(proyecto)||1,escenario));
+        if (!multi && escenario.aire.tipo!=="legado" && !escenario.mecanica) escenario.ventiladorW=0;
       }
       return escenario;
     };

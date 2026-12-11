@@ -15,7 +15,7 @@ COLUMNS = [6, 7, 8, 9, 13, 14, 15, 20, 21]
 MISSING = [99.9, 99.9, 999, 999999, 9999, 9999, 9999, 999, 999]
 
 
-def process(epw, source, period, out, json_path=None):
+def process(epw, source, period, out, json_path=None, estacion="pettirossi"):
     with epw.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.reader(handle)
         headers = [next(reader) for _ in range(8)]
@@ -48,12 +48,13 @@ def process(epw, source, period, out, json_path=None):
         "campos": FIELDS, "meses": months,
     }
     out.mkdir(parents=True, exist_ok=True)
-    (out / "pettirossi.js").write_text(
-        "globalThis.ClimaIncluido = " + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    variable = "ClimaIncluido" if estacion == "pettirossi" else "Clima" + estacion.capitalize()
+    (out / (estacion + ".js")).write_text(
+        "globalThis." + variable + " = " + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         + ";\n", encoding="utf-8")
     if json_path is not None:
         json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
-    with (out / "resumen-pettirossi.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+    with (out / ("resumen-" + estacion + ".csv")).open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["mes", "horas", "temperatura_media_C", "rocio_medio_C",
                          "humedad_media_pct", "presion_media_Pa", "GHI_kWh_m2", "DNI_kWh_m2",
@@ -73,5 +74,7 @@ if __name__ == "__main__":
     parser.add_argument("--periodo", default="2007–2021")
     parser.add_argument("--salida", type=Path, default=Path("data/clima"))
     parser.add_argument("--json", type=Path, help="JSON opcional para importar en un proyecto")
+    parser.add_argument("--estacion", choices=["pettirossi", "encarnacion", "mariscal"],
+                        default="pettirossi", help="Nombre de salida y enlace JS de una estación integrada")
     args = parser.parse_args()
-    process(args.epw, args.fuente, args.periodo, args.salida, args.json)
+    process(args.epw, args.fuente, args.periodo, args.salida, args.json, args.estacion)

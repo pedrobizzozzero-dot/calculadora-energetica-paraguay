@@ -1,16 +1,17 @@
 # Calculadora Energética Paraguay
 
-**V0.2 experimental.** Evaluación energética de viviendas unifamiliares con comparación convencional, personalizada o de una estrategia individual. Incluye el caso publicado de Luque y una copia editable para practicar.
+**V0.3 experimental.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
 
 ## Abrir y evaluar
 
-1. Descargá y extraé el ZIP. Abrí **Calculadora.html** con Edge, Chrome o Firefox. En el ZIP de código, abrí **index.html** y mantené las carpetas de datos y código junto a él.
-2. En **Datos del proyecto**, elegí **Nuevo proyecto** y completá superficies, ocupación y altura. Definí la comparación. La base automática toma la geometría y los servicios del proyecto con supuestos convencionales provisionales.
-3. En **Envolvente y diseño pasivo**, cargá muros, cubiertas y aberturas con sus sistemas constructivos. En **Sistemas activos**, seleccioná equipos de biblioteca o ingresá datos propios.
-4. Consultá **Resultados y comparativa** para revisar los consumos, los cambios entre escenarios y la memoria desplegable. En **Datos climáticos**, comprobá qué estación representa el sitio.
-5. Usá **Exportar → Proyecto JSON** como respaldo y **Abrir → Importar JSON** para recuperarlo. **Guardar** usa el almacenamiento del navegador. **Resultados y memoria CSV** se importa en Excel como UTF‑8, separador coma y punto decimal.
+1. Extraé el ZIP y abrí **Calculadora.html** con Edge, Chrome o Firefox. En el ZIP de código, abrí **index.html** conservando las carpetas de datos y código.
+2. En **Datos generales**, creá un proyecto, elegí Pettirossi, Encarnación, Mariscal Estigarribia o tu estación importada y seleccioná el modelo térmico.
+3. En **Ambientes y envolvente**, registrá ambientes y vinculá muros, cubiertas y particiones. Asociá ventanas y puertas al muro exterior.
+4. En **Ventilación y climatización**, indicá el caudal exterior y la infiltración. En modo experimental, asigná equipos, horarios y consignas a las zonas. Cargá luz, aparatos, ventiladores interiores y agua caliente en **Otros consumos**.
+5. En **Resultados y comparativa**, revisá energía, estrategias y, si corresponde, capacidad y horas en déficit. En **Casos de estudio**, abrí el Modelo U histórico o su reconstrucción experimental.
+6. Guardá en el navegador o exportá un respaldo JSON. La exportación de memoria mensual y resultados por zona usa CSV UTF‑8.
 
-La operación es local con JavaScript activado. Node.js, Python y EnergyPlus son herramientas de desarrollo y ensayo. [Manual de usuario imprimible](manual-usuario.html) · [Memoria metodológica](METODOLOGIA.md) · [Informe de validación](VALIDACION.md)
+La operación es local con JavaScript activado. [Manual imprimible](manual-usuario.html) · [Memoria metodológica](METODOLOGIA.md) · [Informe de validación](VALIDACION.md) · [Paquete de revisión V0.3](revision-tecnica/REVISION_V0.3.md)
 
 ## Datos y resultados
 
@@ -21,7 +22,7 @@ La operación es local con JavaScript activado. Node.js, Python y EnergyPlus son
 | Reducción (kWh/año) | 2.007 | 891,90 |
 | Ahorro | 37,74 % | 22,82 % |
 
-La diferencia relativa de la base es −26,50 % y la de la propuesta −8,89 %. La comparación del caso reconstruido y las corridas externas están en [VALIDACION.md](VALIDACION.md). El balance es sensible y horario, con masa agregada de una zona, datos Pettirossi TMYx 2007–2021 y resultados mensuales y anuales. Su uso actual es exploratorio. [Metodología](METODOLOGIA.md) · [Paquete para revisión](revision-tecnica/PAQUETE_REVISION.md)
+La tabla corresponde al motor global y se reprodujo con igualdad exacta. La diferencia relativa de la base es −26,50 % y la de la propuesta −8,89 %. La comparación del caso reconstruido y las corridas externas están en [VALIDACION.md](VALIDACION.md). El balance es sensible y horario, con masa agregada de una zona, datos Pettirossi TMYx 2007–2021 y resultados mensuales y anuales. La reconstrucción por ambientes arroja 3.787,91 y 2.982,49 kWh/año (21,26 % de ahorro) y registra horas con demanda sensible no satisfecha. Su uso es exploratorio. [Metodología](METODOLOGIA.md) · [Paquete para revisión](revision-tecnica/PAQUETE_REVISION.md)
 
 ## Mantener y volver a ejecutar
 
@@ -29,6 +30,8 @@ La diferencia relativa de la base es −26,50 % y la de la propuesta −8,89 %. 
 - `node --test tests/*.test.cjs` ejecuta los chequeos numéricos y de proyectos (Node.js 20+).
 - `node scripts/generar-resultados.cjs` regenera la comparación, la sensibilidad, la irradiación y la memoria mensual.
 - `node scripts/empaquetar.cjs Calculadora.html` genera un archivo portátil con los mismos datos y cálculos. La sección de ayuda y el [manual independiente](manual-usuario.html) se generan desde `src/ayuda.js`.
-- `python scripts/procesar_epw.py archivo.epw --fuente URL --periodo PERIODO --salida rutas-clima --json clima.json` prepara un EPW horario. Importá el JSON en **Administración técnica → Importar clima JSON**. Si omitís `--salida`, el script actualiza los datos climáticos incorporados a la aplicación.
+- `python scripts/procesar_epw.py archivo.epw --fuente URL --periodo PERIODO --salida rutas-clima --json clima.json` prepara un EPW horario. Importá el JSON en **Administración técnica → Importar clima JSON**. Si omitís `--salida`, el script actualiza los datos climáticos incorporados a la aplicación. Elegí `--estacion pettirossi|encarnacion|mariscal` según el archivo que estés regenerando.
+- `node scripts/revisar-multizona.cjs` regenera la comparación, las diez sensibilidades y el contraste de tamaños de paso de V0.3.
+- El [banco de dos zonas](casos/banco-dos-zonas/README.md) describe la corrida estacionaria en EnergyPlus y cómo reproducirla.
 - La carpeta [EnergyPlus](casos/vivienda-urbana-luque/energyplus/README.md) contiene los archivos y comandos de comprobación independiente.
 - [Diccionario](DICCIONARIO_DATOS.md) · [Factibilidad](FACTIBILIDAD.md) · [Fuentes](FUENTES.md) · [Cambios](CHANGELOG.md)

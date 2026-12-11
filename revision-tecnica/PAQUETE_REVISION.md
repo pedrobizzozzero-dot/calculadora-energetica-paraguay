@@ -78,3 +78,7 @@ Se verificaron 17 pruebas automáticas, entre ellas unidades, capa, áreas, proy
 6. Proponer un orden de ensayos EPB, mediciones locales y verificación normativa. Registrar cada observación con fuente, gravedad, impacto, decisión y estado en el CSV.
 
 Faltan el archivo original de DesignBuilder y sus entradas, contraste de componentes, mediciones independientes y revisión normativa completa. La aceptación técnica pertenece al responsable humano. [Limitaciones](LIMITACIONES.md) · [Consultas pendientes](CONSULTAS_PENDIENTES.md) · [Registro de observaciones](REGISTRO_OBSERVACIONES.csv)
+
+## Actualización de V0.3
+
+Para revisión de los cambios de interfaz y del balance por ambientes, empezá por [Revisión V0.3](REVISION_V0.3.md). Vincula las ecuaciones M01–M04, el banco EnergyPlus, la regresión global, la sensibilidad y las preguntas pendientes sobre comparabilidad térmica.

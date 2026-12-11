@@ -36,3 +36,24 @@ Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativ
 - `sistemaPiso` y `aberturas[*].sistemaAbertura` son vínculos opcionales por ID. Si se usan, la U del sistema reemplaza a la entrada directa en el escenario calculado.
 - `biblioteca.plantillas` contiene fichas opcionales de refrigeración, iluminación y ACS. Los electrodomésticos siguen en `biblioteca.equipos`. Al elegir una ficha se copian datos al escenario. Las fichas de refrigeración permiten guardar capacidad térmica y potencia nominal informativas.
 - Tipo de cubierta, protección solar y nombre del vidrio documentan las elecciones. Los campos calculados siguen siendo pendiente, azimut, U, fracción vidriada, factor solar y sombra. El mismo esquema JSON 1 admite estos campos opcionales.
+
+
+## Datos de V0.3
+
+| Ruta | Uso |
+|---|---|
+| `proyecto.modoTermico` | `global` o `ambientes` experimental. Un archivo anterior utiliza global. |
+| `proyecto.ambientes` | ID, nombre, tipo informativo, grupo, área útil m², altura m, nivel, ocupantes, perfil y piso sobre terreno m². Sin piso explícito, planta baja usa área útil y planta superior usa cero. Grupo vacío crea una zona propia. |
+| `proyecto.climaUbicacion` | Ubicación para la que se confirmó la estación. Cambiar texto de ciudad no sustituye el clima. |
+| `escenario.muros/cubiertas[].ambiente` | ID de recinto. Las aberturas siguen asociadas al muro y heredan recinto y orientación. |
+| `aberturas[].alcanceSolar` | `vidrio` aplica la fracción de vidrio. `conjunto` aplica el factor de ficha a toda la abertura. |
+| `cubiertas[].entretecho/factorEntretecho` | Condición del conjunto y multiplicador solar útil en presencias de entretecho. Usa U total ingresada. |
+| `escenario.particiones` | Origen/destino, área m², sistema o U, caudal bidireccional interior L/s. Una fila por superficie de contacto. |
+| `escenario.aire`, `aireAmbientes` | Ingreso exterior (directo o mecánico) e infiltración. Unidad L/s, m³/h o ren/h. Mínimo de diseño L/s solo informativo. La ficha de ambiente reemplaza aire general del recinto. |
+| `escenario.climas` | Equipo(s) por grupo, cantidad, BTU/h o kW, COP de frío/calor, horario de 24 h y consignas en °C. La tecnología se registra como información. |
+| `escenario.ventiladores` | Equipos de circulación interior. Potencia W, cantidad, perfil y ambiente opcional. |
+| `escenario.acs.tipoACS/usuarios/origenSolar` | Sistema elegido, usuarios opcionales y procedencia de la fracción solar. El aporte efectivo sigue expresado de 0 a 1. |
+| `biblioteca.convencional`, `biblioteca.aberturas` | Referencia provisional editable y catálogo de aberturas. |
+| `resultado.*.zonas` | Consumo eléctrico de climatización, demandas útiles, potencia pico requerida en W, capacidad nominal, horas activas fuera de consigna y temperatura máxima de desvío e intercambio kWh. |
+
+V0.3 conserva el esquema JSON 1 y añade campos opcionales. El modo por ambientes guarda como versión de motor `experimental-0.3.0`. El proyecto global sigue aceptando entradas de V0.2, con la diferencia de piso cuando se omite su superficie.

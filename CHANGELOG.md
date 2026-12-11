@@ -1,5 +1,13 @@
 # Versiones
 
+## 0.3.0 · 2026-12-11
+
+- Flujo de cinco etapas, con estaciones en datos generales, resumen de muros y envolvente vinculada a ambientes y equipos.
+- Modo experimental con grupos de recintos, pisos en contacto, particiones, ventilación por ambiente, potencia sensible limitada y resultados por zona.
+- Biblioteca de aberturas y parámetros convencionales, ACS por sistema y ventiladores interiores. Series TMYx adicionales de Encarnación y Mariscal Estigarribia.
+- Regresión exacta de Luque en modo simplificado, comparación de reconstrucción por ambientes, banco estacionario de EnergyPlus, sensibilidad y revisión técnica.
+- Un piso vacío en zona única deriva el área útil en una planta. En varios niveles requiere área explícita. Los pisos incluidos en archivos anteriores conservan su valor.
+
 ## 0.2.0 · 2026-12-11
 
 - Flujo de evaluación por datos, envolvente pasiva, sistemas activos, resultados y casos de estudio. Biblioteca, datos climáticos y ayuda tienen accesos propios.

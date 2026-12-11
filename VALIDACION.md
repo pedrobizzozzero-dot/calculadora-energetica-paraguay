@@ -1,5 +1,17 @@
 # Informe de validación
 
+## V0.3, comparación y verificación
+
+| Serie | Base (kWh/año) | Propuesta (kWh/año) | Ahorro |
+|---|---:|---:|---:|
+| Manual | 5.318 | 3.311 | 37,74 % |
+| V0.2 y V0.3 en zona única | 3.908,61 | 3.016,71 | 22,82 % |
+| V0.3, reconstrucción por ambientes | 3.787,91 | 2.982,49 | 21,26 % |
+
+La prueba de regresión verifica igualdad exacta con el caso global. La reconstrucción experimental conserva la suma de envolvente exterior y distribuye áreas, particiones, cargas y horarios con hipótesis adicionales. Su área de piso es 45 m² en lugar de 50,42 m². Las zonas registraron 656,50 y 509,50 horas-zona fuera de consigna durante funcionamiento; las diferencias de consumo entre modalidades incluyen diferencias de operación y energía no entregada. Al pasar de cuatro a ocho pasos por hora el consumo base experimental cambió −5,33 kWh/año. Los tamaños de paso usan el mismo clima y horarios. [Resultados y límites](revision-tecnica/REVISION_V0.3.md) · [Resultados numéricos](revision-tecnica/RESULTADOS_V0.3.csv) · [Sensibilidades](revision-tecnica/SENSIBILIDAD_V0.3.csv)
+
+La suite ejecuta 30 pruebas. Los casos nuevos verifican conservación de energía, solución estacionaria, límite térmico, áreas netas y asignaciones, horarios independientes y ambientes interiores, suelo y persistencia. En un banco de dos recintos adiabáticos salvo la partición compartida, EnergyPlus 25.1.0 se aparta menos de 0,02 % del cálculo manual y el de JavaScript para cada recinto. Queda pendiente contrastar el transitorio del caso Luque en modelos equivalentes y con mediciones. [Banco](casos/banco-dos-zonas/README.md)
+
 ## Regresión de V0.2
 
 Línea base registrada antes de modificar la interfaz, en el commit `0c6cda5` de V0.1: **3908,609720576931 kWh/año** convencionales, **3016,71240308836 kWh/año** propuestos y **22,81878676177785 %** de ahorro. La suite V0.2 verifica igualdad exacta con las entradas originales y comprueba la base automática en otra geometría, el aislamiento de un único parámetro y la selección de transmitancias de biblioteca. Los informes numéricos y las comparaciones EnergyPlus siguientes corresponden al caso original. [Matriz priorizada para revisión](revision-tecnica/PRIORIDADES_V0.2.md)

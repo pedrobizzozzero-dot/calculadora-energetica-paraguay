@@ -218,7 +218,7 @@ globalThis.Multizona = (() => {
     const sa=Zonas.areas(p,a), sz=Zonas.areas(p,z);
     const distintas=(campo,tolerancia=0)=>base.zonas.some(x=>Math.abs(x[campo]-propuesta.zonas.find(y=>y.id===x.id)?.[campo])>tolerancia);
     const servicio=(e,id,i)=>{
-      const activos=e.climas.filter(x=>Zonas.zonaEquipo(p,x)===id&&Zonas.activa(x,i%24,Math.floor(i/24)));
+      const activos=(e.climas??[]).filter(x=>Zonas.zonaEquipo(p,x)===id&&Zonas.activa(x,i%24,Math.floor(i/24)));
       return [activos[0]?.frioC??null,activos.find(x=>x.modo==="ambos")?.calorC??null].join("/");
     };
     const horarioDistinto=base.zonas.some(x=>Array.from({length:168},(_,i)=>i).some(i=>servicio(a,x.id,i)!==servicio(z,x.id,i)));
@@ -226,7 +226,7 @@ globalThis.Multizona = (() => {
       e.muros.map(x=>[x.id,x.ambiente,x.area,x.azimut]).sort(),
       e.cubiertas.map(x=>[x.ambiente,x.area,x.azimut,x.pendiente]).sort(),
       e.aberturas.map(x=>[x.muro,x.area]).sort(),
-      e.particiones.map(x=>[...[x.origen,x.destino].sort(),x.area]).sort(),
+      (e.particiones??[]).map(x=>[...[x.origen,x.destino].sort(),x.area]).sort(),
     ]);
     if (distintas("capacidadW",1)) r.alertas.push("La capacidad instalada difiere por ambiente o zona compartida.");
     if (distintas("horasInsatisfechas",0.01)) r.alertas.push("Las horas fuera de consigna difieren entre escenarios; el servicio térmico puede ser desigual.");

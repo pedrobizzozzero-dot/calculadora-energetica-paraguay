@@ -1,0 +1,8 @@
+# Consultas y comprobaciones pendientes
+
+1. **ARKÉ / MUVH.** Solicitar legalmente el EPW/IWEC, orientación, geometría y zonificación de DesignBuilder, archivo/versión, perfiles completos, modelos de ACS y HVAC, parámetros de ventilación e inventario de cada variante. Resolver el alcance de tabla 4.3, tablas 4.5–4.6 y figura 4.6, incluyendo la diferencia de subtotales y el sentido del cambio en ACS.
+2. **Climatización.** Revisar inicio y fin de cada intervalo, calor sensible nocturno, intermitencia y coincidencia de consignas. Construir caso de banco sin ganancias, después sumar componentes idénticos uno por uno, con paso de 15 y 60 minutos. Desagregar temperatura libre y consumo de arranque.
+3. **Materiales y solar.** Verificar U de base, EPS paraguayo, resistencia de cámaras y cubiertas, áreas, ángulos y ventana-muro con planos originales. Incorporar pérdidas hacia el terreno con metodología licenciada, puentes térmicos y control solar geométrico.
+4. **Software.** Verificar alcance y licencia de casos EPB y seleccionar un problema analítico o un caso de referencia con geometría y condiciones completas. En una futura etapa de 2R2C o dos zonas, comparar resultados horarios antes de repetir el caso de Luque.
+5. **Servicio real.** Conseguir mediciones paraguayas de electricidad por uso, humedad, temperatura y operación de equipos. Reservar viviendas para validación independiente. Mantener la prueba digital identificada como tal.
+6. **Administración.** Revisar con el responsable del proyecto qué datos se distribuyen, fichas de fabricantes, referencia tarifaria ANDE de la fecha y esquema de identificación de archivos. Usar el registro de observaciones para dictámenes de Claude o ChatGPT. Validación decisoria a cargo del profesional.

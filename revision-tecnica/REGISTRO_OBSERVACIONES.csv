@@ -1,0 +1,6 @@
+﻿id,fecha_UTC,origen,modulo,ecuacion,descripcion,fundamento,gravedad,accion_propuesta,estado
+OBS-001,2026-12-11,Cotejo MAN,Referencia,A01,Subtotales figura 4.6 difieren de tabla 4.3,4745.26/3280.60 frente a 5318/3311 kWh,mayor,Solicitar desagregación completa y límites de comparación a ARKÉ,abierta
+OBS-002,2026-12-11,Corridas EnergyPlus 25.1,Climatización,H01/H02/H03,Divergencia en frío sensible y signo de efecto EPS de cubierta,Frío base 3449.95 vs 1245.46 kWh útiles; sensibilidad de signo opuesto,mayor,Realizar caso equivalente por componentes con temperaturas horarias,abierta
+OBS-003,2026-12-11,Comparación con manual,Uso final,L01/Q01/W01,"Sin inventario, lux, horarios y ACS real del caso convencional",Faltante de equipos y luz domina diferencia de consumo anual base,mayor,Solicitar archivos y fichas; delimitar equivalencia de servicio,abierta
+OBS-004,2026-12-11,Revisión de física,Ventilación/HVAC,V01/H01,Sin carga latente ni AirflowNetwork,"Clima cálido húmedo, HR disponible en TMYx",mayor,Verificar datos de humedad y desarrollar contraste sensible/latente,abierta
+OBS-005,2026-12-11,Prueba Chromium Cloud,Apertura local,—,Política del navegador Cloud bloquea file:// para prueba automática,HTML autónomo comprobado con red desactivada,menor,Probar doble clic y descarga en Windows,abierta

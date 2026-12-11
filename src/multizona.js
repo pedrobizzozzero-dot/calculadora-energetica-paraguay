@@ -1,10 +1,10 @@
 "use strict";
 globalThis.Multizona = (() => {
-  const version="experimental-0.3.0";
+  const version="experimental-0.3.1";
   const suma=(a,f)=>a.reduce((t,x)=>t+f(x),0);
   const limitar=(x,min,max)=>Math.min(max,Math.max(min,x));
   const estadistica=()=>({frio:0,calor:0,electricidad:0,picoFrioW:0,picoCalorW:0,
-    horasInsatisfechas:0,desviacionMaxC:0,intercambio:0});
+    horasInsatisfechas:0,desviacionMaxC:0,intercambio:0,frioIdeal:0,calorIdeal:0,picoDemandaW:0,horasProgramadas:0,horasFuncionamiento:0});
 
   // M01–M03. Euler implícito: ecuaciones acopladas a temperatura de fin de paso.
   // La proyección local resuelve el termostato limitado como parte del balance.
@@ -74,16 +74,16 @@ globalThis.Multizona = (() => {
       const proporcionMecanica=mecanicaTotal?suma(aire,x=>x.mecanica)/mecanicaTotal:0;
       const op=opacos.filter(x=>zonaDe(x,i)).map(x=>({...x,H:u[x.sistema]*x.area,cara:Solar.normal(x.azimut+p.rotacion,x.pendiente)}));
       const vidrio=e.aberturas.filter(x=>zonaDe(muros.get(x.muro),i)).map(x=>({...x,H:x.area*x.u,cara:Solar.normal(muros.get(x.muro).azimut+p.rotacion,90)}));
-      const equipos=(e.climas??[]).filter(x=>x.zona===g.id);
+      const equipos=(e.climas??[]).filter(x=>Zonas.instalado(x)&&Zonas.zonaEquipo(p,x)===g.id);
       const capacidad=suma(equipos,x=>Zonas.capacidadW(x.capacidad,x.unidad)*x.cantidad);
-      const turnos=Array.from({length:24},(_,h)=>{
-        const activos=equipos.filter(x=>Zonas.activa(x,h));
+      const turnos=Array.from({length:168},(_,i)=>{
+        const activos=equipos.filter(x=>Zonas.activa(x,i%24,Math.floor(i/24)));
         const potencia=x=>Zonas.capacidadW(x.capacidad,x.unidad)*x.cantidad;
         const frioW=suma(activos,potencia);
         const calefactores=activos.filter(x=>x.modo==="ambos");
         const calorW=suma(calefactores,potencia);
         return {frioW,calorW,frioC:activos[0]?.frioC??Infinity,calorC:calefactores[0]?.calorC??-Infinity,
-          divisorFrio:frioW?suma(activos,x=>potencia(x)/x.copFrio)/frioW:0,
+          divisorFrio:frioW?suma(activos,x=>potencia(x)/Zonas.copFrio(x))/frioW:0,
           divisorCalor:calorW?suma(calefactores,x=>potencia(x)/x.copCalor)/calorW:0};
       });
       const cargas=Array.from({length:24},(_,h)=>{
@@ -112,7 +112,7 @@ globalThis.Multizona = (() => {
       });
       return {...g,C:e.capacidad*g.area*1000,capacidad,equipos:suma(equipos,x=>x.cantidad),op,vidrio,turnos,cargas,
         Henv:suma(op,x=>x.H)+suma(vidrio,x=>x.H)+e.puentesWK*g.area/p.util,
-        Hsuelo:e.uPiso*suma(areas,Zonas.areaPiso), t:p.consignaFrio,estadistica:estadistica()};
+        Hsuelo:e.uPiso*suma(areas,Zonas.areaPiso), t:p.consignaFrio,tIdeal:p.consignaFrio,estadistica:estadistica()};
     });
     return {nodos,enlaces};
   }
@@ -129,26 +129,37 @@ globalThis.Multizona = (() => {
       const terreno=c.terreno05mC[i.mes];
       const sol=Solar.posicion(Math.floor(i.anual/24)+1,h+0.5,c);
       const incidente=x=>Solar.incidente(sol,x.cara,ghi,dni,dhi,p.albedo);
+      const turno=Zonas.diaSemana(c,Math.floor(i.anual/24))*24+h;
       const datos=nodos.map(g=>{
         const op=suma(g.op,x=>Motor.solarOpaco(x.H,x.absortancia,incidente(x),x.hExterior)*Motor.factorCubierta(x));
         const vid=suma(g.vidrio,x=>Motor.solarVidrio(x.area,Motor.fraccionSolar(x),x.factorSolar,x.sombra,incidente(x)));
         const carga=g.cargas[h];
         const H=g.Henv+carga.Hvent+g.Hsuelo;
         const B=(g.Henv+carga.Hvent)*exterior+g.Hsuelo*terreno+op+vid+carga.ganancias;
-        return {...g.turnos[h],t:g.t,H,C:g.C,B,op,vid,carga};
+        return {...g.turnos[turno],t:g.t,H,C:g.C,B,op,vid,carga};
       });
+      const referencia=datos.map((d,j)=>({...d,t:nodos[j].tIdeal,
+        frioW:d.frioW>0?Infinity:0,calorW:d.calorW>0?Infinity:0}));
       for (let sub=0;sub<pasos;sub++) {
         const nuevos=paso(datos,enlaces,segundos);
+        const ideales=paso(referencia,enlaces,segundos);
         nuevos.forEach((r,j)=>{
           const g=nodos[j],d=datos[j];
           datos[j].t=r.t;
           g.t=r.t;
+          const ideal=ideales[j];
+          referencia[j].t=ideal.t;
+          g.tIdeal=ideal.t;
           if (!acum) return;
           const kwh=W=>W/(1000*pasos);
           const frío=kwh(Math.max(0,-r.W)), calor=kwh(Math.max(0,r.W));
           const fríoEl=frío*d.divisorFrio, calorEl=calor*d.divisorCalor;
           const consumo=acum.consumo, m=acum.memoria, a=g.estadistica;
           a.frio+=frío; a.calor+=calor; a.electricidad+=fríoEl+calorEl;
+          a.frioIdeal+=kwh(Math.max(0,-ideal.W)); a.calorIdeal+=kwh(Math.max(0,ideal.W));
+          a.picoDemandaW=Math.max(a.picoDemandaW,Math.abs(ideal.W));
+          if (d.frioW>0||d.calorW>0) a.horasProgramadas+=1/pasos;
+          if (Math.abs(r.W)>0.01) a.horasFuncionamiento+=1/pasos;
           a.picoFrioW=Math.max(a.picoFrioW,-r.ideal); a.picoCalorW=Math.max(a.picoCalorW,r.ideal);
           if (r.desviacion>0.1) a.horasInsatisfechas+=1/pasos;
           a.desviacionMaxC=Math.max(a.desviacionMaxC,r.desviacion);
@@ -205,6 +216,23 @@ globalThis.Multizona = (() => {
     r.version=version;
     if (!a.muros.length&&!a.cubiertas.length&&p.piso===0) r.alertas.push("La base se configuró como recinto aislado del exterior.");
     const sa=Zonas.areas(p,a), sz=Zonas.areas(p,z);
+    const distintas=(campo,tolerancia=0)=>base.zonas.some(x=>Math.abs(x[campo]-propuesta.zonas.find(y=>y.id===x.id)?.[campo])>tolerancia);
+    const servicio=(e,id,i)=>{
+      const activos=e.climas.filter(x=>Zonas.zonaEquipo(p,x)===id&&Zonas.activa(x,i%24,Math.floor(i/24)));
+      return [activos[0]?.frioC??null,activos.find(x=>x.modo==="ambos")?.calorC??null].join("/");
+    };
+    const horarioDistinto=base.zonas.some(x=>Array.from({length:168},(_,i)=>i).some(i=>servicio(a,x.id,i)!==servicio(z,x.id,i)));
+    const geometria=e=>JSON.stringify([
+      e.muros.map(x=>[x.id,x.ambiente,x.area,x.azimut]).sort(),
+      e.cubiertas.map(x=>[x.ambiente,x.area,x.azimut,x.pendiente]).sort(),
+      e.aberturas.map(x=>[x.muro,x.area]).sort(),
+      e.particiones.map(x=>[...[x.origen,x.destino].sort(),x.area]).sort(),
+    ]);
+    if (distintas("capacidadW",1)) r.alertas.push("La capacidad instalada difiere por ambiente o zona compartida.");
+    if (distintas("horasInsatisfechas",0.01)) r.alertas.push("Las horas fuera de consigna difieren entre escenarios; el servicio térmico puede ser desigual.");
+    if (distintas("horasProgramadas",0.01)) r.alertas.push("Las horas programadas difieren entre escenarios.");
+    if (horarioDistinto) r.alertas.push("Los turnos o consignas de uno o más ambientes difieren entre escenarios.");
+    if (geometria(a)!==geometria(z)) r.alertas.push("La geometría de uno o más elementos asociados a ambientes difiere entre escenarios.");
     if (sa.climatizada!==sz.climatizada) r.alertas.push("La superficie climatizada difiere entre escenarios.");
     if ([base,propuesta].some(x=>x.zonas.some(y=>y.horasInsatisfechas>0))) {
       r.alertas.push("Hay horas con demanda sensible no satisfecha. Compará el servicio térmico antes de interpretar el ahorro.");

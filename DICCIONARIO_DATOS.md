@@ -42,7 +42,7 @@ Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativ
 
 | Ruta | Uso |
 |---|---|
-| `proyecto.modoTermico` | `global` o `ambientes` experimental. Un archivo anterior utiliza global. |
+| `proyecto.modoTermico` | `ambientes` para proyectos nuevos. `global` para zona única. Los archivos anteriores sin modalidad usan `global`. |
 | `proyecto.ambientes` | ID, nombre, tipo informativo, grupo, área útil m², altura m, nivel, ocupantes, perfil y piso sobre terreno m². Sin piso explícito, planta baja usa área útil y planta superior usa cero. Grupo vacío crea una zona propia. |
 | `proyecto.climaUbicacion` | Ubicación para la que se confirmó la estación. Cambiar texto de ciudad no sustituye el clima. |
 | `escenario.muros/cubiertas[].ambiente` | ID de recinto. Las aberturas siguen asociadas al muro y heredan recinto y orientación. |
@@ -50,10 +50,10 @@ Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativ
 | `cubiertas[].entretecho/factorEntretecho` | Condición del conjunto y multiplicador solar útil en presencias de entretecho. Usa U total ingresada. El campo de cielorraso es descriptivo; se representa mediante las capas del sistema. |
 | `escenario.particiones` | Origen/destino, área m², sistema o U, caudal bidireccional interior L/s. Una fila por superficie de contacto. |
 | `escenario.aire`, `aireAmbientes` | Ingreso exterior (directo o mecánico) e infiltración. Unidad L/s, m³/h o ren/h. Mínimo de diseño L/s solo informativo. La ficha de ambiente reemplaza aire general del recinto. |
-| `escenario.climas` | Equipo(s) por grupo, cantidad, BTU/h o kW, COP de frío/calor, horario de 24 h y consignas en °C. La tecnología se registra como información. |
+| `escenario.climas` | Cada equipo se vincula por `ambiente` al ID estable. `zona` permite recuperar archivos anteriores. Incluye `marca`, `modelo`, `potenciaNominal` eléctrica en kW, `capacidad` térmica en BTU/h o kW, `unidadFrio` y `eficienciaFrio`, COP de calor, cantidad, horario y consigna. `dias` indica 0 domingo a 6 sábado, con siete días si falta. El turno pertenece al día de inicio. `habilitado: false` conserva una ficha desactivada. |
 | `escenario.ventiladores` | Equipos de circulación interior. Potencia W, cantidad, perfil y ambiente opcional. |
 | `escenario.acs.tipoACS/usuarios/origenSolar` | Sistema elegido, usuarios opcionales y procedencia de la fracción solar. El aporte efectivo sigue expresado de 0 a 1. |
 | `biblioteca.convencional`, `biblioteca.aberturas` | Referencia provisional editable y catálogo de aberturas. |
-| `resultado.*.zonas` | Consumo eléctrico de climatización, demandas útiles, potencia pico requerida en W, capacidad nominal, horas activas fuera de consigna y temperatura máxima de desvío e intercambio kWh. |
+| `resultado.*.zonas` | Demanda ideal anual `frioIdeal` y `calorIdeal`, energía entregada `frio` y `calor`, `electricidad`, capacidad, pico ideal `picoDemandaW` y horas programadas, de funcionamiento y fuera de consigna. Cada grupo comunicado reporta sus indicadores una vez. |
 
 V0.3 conserva el esquema JSON 1 y añade campos opcionales. El modo por ambientes guarda como versión de motor `experimental-0.3.0`. El proyecto global sigue aceptando entradas de V0.2, con la diferencia de piso cuando se omite su superficie.

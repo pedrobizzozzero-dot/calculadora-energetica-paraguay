@@ -1,13 +1,13 @@
 # Calculadora Energética Paraguay
 
-**V0.3 experimental.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
+**V0.3.1 experimental.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
 
 ## Abrir y evaluar
 
 1. Extraé el ZIP y abrí **Calculadora.html** con Edge, Chrome o Firefox. En el ZIP de código, abrí **index.html** conservando las carpetas de datos y código.
 2. En **Datos generales**, creá un proyecto, elegí Pettirossi, Encarnación, Mariscal Estigarribia o tu estación importada y seleccioná el modelo térmico.
 3. En **Ambientes y envolvente**, registrá ambientes y vinculá muros, cubiertas y particiones. Asociá ventanas y puertas al muro exterior.
-4. En **Ventilación y climatización**, indicá el caudal exterior y la infiltración. En modo experimental, asigná equipos, horarios y consignas a las zonas. Cargá luz, aparatos, ventiladores interiores y agua caliente en **Otros consumos**.
+4. En **Ventilación y climatización**, indicá el caudal exterior y la infiltración. Asigná equipos, turnos y consignas en la tarjeta del ambiente correspondiente. Los ambientes comunicados pueden compartir una zona térmica. Cargá luz, aparatos, ventiladores interiores y agua caliente en **Otros consumos**.
 5. En **Resultados y comparativa**, revisá energía, estrategias y, si corresponde, capacidad y horas en déficit. En **Casos de estudio**, abrí el Modelo U histórico o su reconstrucción experimental.
 6. Guardá en el navegador o exportá un respaldo JSON. La exportación de memoria mensual y resultados por zona usa CSV UTF‑8.
 

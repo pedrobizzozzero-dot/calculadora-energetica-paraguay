@@ -79,9 +79,60 @@ test("un ambiente interior con equipos independientes recibe ganancias y otro qu
   const r=Evaluacion.calcular(d).base;
   assert.ok(r.zonas[0].horasInsatisfechas>0);
   assert.ok(r.zonas[0].frio>0);
+  assert.ok(r.zonas[0].frioIdeal>r.zonas[0].frio);
+  assert.ok(r.zonas[0].picoDemandaW>r.zonas[0].capacidadW);
   assert.equal(r.zonas[0].equipos,2);
   assert.equal(r.zonas[1].electricidad,0);
   assert.ok(r.zonas[1].intercambio>0);
+});
+
+test("dos dormitorios con igual área y diferentes ventanas y orientaciones tienen cargas distintas",()=>{
+  const d=Proyectos.nuevo(), p=d.proyecto;
+  Object.assign(p,{modoTermico:"ambientes",tipoComparacion:"personalizado",ambientes:[
+    {...Zonas.nuevaHabitacion("este","Dormitorio Este"),area:14,ocupantes:0},
+    {...Zonas.nuevaHabitacion("oeste","Dormitorio Oeste"),area:14,ocupantes:0},
+  ]});
+  for (const e of [d.base,d.propuesta]) {
+    e.muros=[0,1].map(i=>({...e.muros[0],id:p.ambientes[i].id,ambiente:p.ambientes[i].id,azimut:i?270:90,area:12}));
+    e.aberturas=[0,1].map(i=>({...e.aberturas[0],muro:p.ambientes[i].id,area:i?3:1}));
+    e.equipos=[]; e.luces=[]; e.cubiertas=[];
+    e.climas=p.ambientes.map(a=>({...Zonas.nuevoClima(a.id,a.id,p),ambiente:a.id,horas:24}));
+  }
+  const [este,oeste]=Evaluacion.calcular(d).propuesta.zonas;
+  assert.equal(este.area,oeste.area);
+  assert.notEqual(este.frioIdeal,oeste.frioIdeal);
+  assert.equal(este.horasProgramadas,8760);
+  assert.equal(Zonas.envolventeAmbiente(d.propuesta,"oeste").aberturas[0].area,3);
+});
+
+test("identidades y turnos de cada equipo permanecen al guardar, cambiar capacidad y compartir",()=>{
+  const d=LuqueAmbientes(), p=d.proyecto;
+  const [a,b]=p.ambientes;
+  assert.notEqual(a.area,b.area);
+  for (const e of [d.base,d.propuesta]) {
+    e.climas=[{...Zonas.nuevoClima("turno-lunes",b.id,p),ambiente:a.id,capacidad:9000,dias:[1],inicio:22,horas:5},
+      {...Zonas.nuevoClima("turno-diurno",a.id,p),ambiente:b.id,capacidad:18000,dias:[1,3,5],inicio:9,horas:4,
+        unidadFrio:"EER (Btu/Wh)",eficienciaFrio:12}];
+  }
+  const ida=Proyectos.abrir(JSON.stringify(Proyectos.empaquetar(d))).estado;
+  const [turno,diurno]=ida.propuesta.climas;
+  assert.equal(turno.ambiente,a.id);
+  assert.equal(diurno.ambiente,b.id);
+  cerca(Zonas.copFrio(diurno),12/3.41214163312794);
+  assert.equal(Zonas.activa(turno,1,2),true);
+  assert.equal(Zonas.activa(turno,1,1),false);
+  const r=Evaluacion.calcular(ida).propuesta;
+  assert.notEqual(r.zonas[0].capacidadW,r.zonas[1].capacidadW);
+  assert.notEqual(r.zonas[0].horasProgramadas,r.zonas[1].horasProgramadas);
+  ida.proyecto.ambientes[0].grupo=ida.proyecto.ambientes[1].grupo="Grupo de prueba";
+  ida.propuesta.climas[1].habilitado=ida.base.climas[1].habilitado=false;
+  const grupos=Evaluacion.calcular(ida).propuesta;
+  const grupo=grupos.zonas.find(z=>z.nombre==="Grupo de prueba");
+  assert.equal(grupo.area,a.area+b.area);
+  assert.equal(grupo.equipos,1);
+  cerca(grupo.capacidadW,Zonas.capacidadW(9000,"BTU/h"));
+  cerca(grupo.electricidad,grupos.anual.consumo.refrigeracion+grupos.anual.consumo.calefaccion);
+  cerca(Zonas.areas(ida.proyecto,ida.propuesta).climatizada,grupo.area);
 });
 test("terreno incluye planta baja y respeta cero explícito; los grupos suman área una vez",()=>{
   const p={altura:2.7,ambientes:[

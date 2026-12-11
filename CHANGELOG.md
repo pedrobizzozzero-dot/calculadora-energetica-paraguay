@@ -1,5 +1,12 @@
 # Versiones
 
+## 0.3.1 · 2026-12-11
+
+- Registro de ambientes con envolvente y condición de climatización. Asignación y copia de cada equipo desde el ambiente correspondiente.
+- Potencia nominal de placa, capacidad térmica, COP o EER, turnos semanales y sistemas compartidos.
+- Demanda sensible ideal, energía entregada, electricidad, horas programadas, en marcha y fuera de consigna.
+- Los archivos existentes recuperan la zona guardada y los equipos anteriores mantienen su horario diario.
+
 ## 0.3.0 · 2026-12-11
 
 - Flujo de cinco etapas, con estaciones en datos generales, resumen de muros y envolvente vinculada a ambientes y equipos.

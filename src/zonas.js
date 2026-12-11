@@ -2,6 +2,10 @@
 globalThis.Zonas = (() => {
   const suma=(lista,f)=>lista.reduce((a,x)=>a+f(x),0);
   const tipos=["Dormitorio","Sala","Comedor","Cocina","Baño","Lavadero","Circulación","Otro"];
+  const dias=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const calendarioEPW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const capacidadesHabituales=[9000,12000,18000,24000,30000,36000,48000];
+  const unidadesFrio=["COP","EER (W/W)","EER (Btu/Wh)"];
   const unidadesAire=[["ls","L/s"],["m3h","m³/h"],["ach","ren/h"]];
   const nuevaHabitacion=(id,nombre)=>({id,nombre,tipo:"Dormitorio",grupo:"",area:null,altura:null,
     planta:1,ocupantes:null,perfil:"residencial",piso:null});
@@ -21,7 +25,13 @@ globalThis.Zonas = (() => {
     throw new Error("Unidad de caudal desconocida.");
   }
   const capacidadW=(valor,unidad)=>unidad==="BTU/h"?valor*1000/3412.14163312794:valor*1000;
-  const activa=(equipo,h)=>(h-equipo.inicio+24)%24<equipo.horas;
+  const copFrio=x=>Motor.rendimiento(x.unidadFrio??"COP",x.eficienciaFrio??x.copFrio);
+  const diasEquipo=x=>x.dias??[0,1,2,3,4,5,6];
+  const instalado=x=>x.habilitado!==false;
+  const programado=x=>instalado(x)&&x.horas>0&&diasEquipo(x).length>0;
+  // Las horas posteriores a medianoche pertenecen al día en que empezó el turno.
+  const activa=(x,h,dia=0)=>programado(x)&&(h-x.inicio+24)%24<x.horas&&diasEquipo(x).includes((dia+(h<x.inicio?6:0))%7);
+  const diaSemana=(clima,dia)=>((Math.max(0,calendarioEPW.indexOf(clima.inicioSemana))+dia)%7+7)%7;
   const areaPiso=x=>x.piso ?? (x.planta===1?x.area:0);
   const volumen=(x,p)=>x.area*(x.altura??p.altura);
   const claveZona=x=>x.grupo?.trim() ? "grupo:"+x.grupo.trim() : x.id;
@@ -34,9 +44,32 @@ globalThis.Zonas = (() => {
     }
     return [...grupos.values()].map(g=>({...g,area:suma(g.ambientes,x=>x.area),volumen:suma(g.ambientes,x=>volumen(x,p))}));
   }
+  function ambienteEquipo(p,x) {
+    return x.ambiente ? p.ambientes?.find(a=>a.id===x.ambiente) :
+      p.ambientes?.find(a=>claveZona(a)===x.zona);
+  }
+  function zonaEquipo(p,x) {
+    const a=ambienteEquipo(p,x);
+    return a ? claveZona(a) : "";
+  }
+  function equiposAmbiente(p,e,a) {
+    return (e.climas??[]).filter(x=>zonaEquipo(p,x)===claveZona(a));
+  }
+  function condicion(p,e,a) {
+    if (p.ambientes.filter(x=>claveZona(x)===claveZona(a)).length>1) return "compartido";
+    const cantidad=suma(equiposAmbiente(p,e,a).filter(instalado),x=>x.cantidad??0);
+    return cantidad>1?"varios":cantidad===1?"individual":"sin";
+  }
+  function envolventeAmbiente(e,id) {
+    const muros=e.muros.filter(x=>x.ambiente===id);
+    const ids=new Set(muros.map(x=>x.id));
+    return {muros,aberturas:e.aberturas.filter(x=>ids.has(x.muro)),
+      cubiertas:e.cubiertas.filter(x=>x.ambiente===id),
+      particiones:(e.particiones??[]).filter(x=>x.origen===id||x.destino===id)};
+  }
   function areas(p,e) {
     const recintos=p.ambientes??[];
-    const atendidas=new Set((e.climas??[]).filter(x=>x.horas>0&&x.cantidad>0&&x.capacidad>0).map(x=>x.zona));
+    const atendidas=new Set((e.climas??[]).filter(x=>programado(x)&&x.cantidad>0&&x.capacidad>0).map(x=>zonaEquipo(p,x)));
     return { util:suma(recintos,x=>x.area),volumen:suma(recintos,x=>volumen(x,p)),
       piso:suma(recintos,areaPiso),climatizada:suma(recintos,x=>atendidas.has(claveZona(x))?x.area:0) };
   }
@@ -77,24 +110,40 @@ globalThis.Zonas = (() => {
       if (x.sistema) Motor.transmitancia(b.sistemas.find(s=>s.id===x.sistema),b.materiales);
       else numero(x.u,0,50,"Transmitancia de partición");
     }
-    const zonas=new Set(agrupar(p).map(x=>x.id));
+    const configurados=new Set();
     const consignas=new Map();
     for (const x of e.climas??[]) {
-      if (!zonas.has(x.zona)) throw new Error(x.nombre+" requiere una zona térmica existente.");
+      const zona=zonaEquipo(p,x);
+      if (!zona) throw new Error(x.nombre+" requiere un ambiente existente.");
+      if (x.id && configurados.has(x.id)) throw new Error("Equipo duplicado: "+x.nombre);
+      configurados.add(x.id);
+      if (!instalado(x)) continue;
       if (!["BTU/h","kW"].includes(x.unidad)||!["frio","ambos"].includes(x.modo)) throw new Error("Unidad o modo HVAC desconocido.");
+      if (x.capacidad==null) throw new Error(x.nombre+" · ingresá la capacidad térmica.");
       numero(x.capacidad,0.01,x.unidad==="kW"?500:1700000,"Capacidad térmica");
       numero(x.cantidad,1,100,"Cantidad de equipos");
       if (!Number.isInteger(x.cantidad)) throw new Error("Cantidad de equipos debe ser entera.");
       numero(x.inicio,0,23,"Inicio del equipo");
       numero(x.horas,0,24,"Horas del equipo");
       if (![x.inicio,x.horas].every(Number.isInteger)) throw new Error("Usá horas enteras en los horarios HVAC.");
-      numero(x.copFrio,0.01,20,"Eficiencia de frío");
+      const dias=diasEquipo(x);
+      if (!Array.isArray(dias)||new Set(dias).size!==dias.length||dias.some(y=>!Number.isInteger(y)||y<0||y>6)) {
+        throw new Error("Revisá los días de funcionamiento de "+x.nombre+".");
+      }
+      if (x.potenciaNominal!=null) numero(x.potenciaNominal,0,500,"Potencia eléctrica nominal");
+      if (!unidadesFrio.includes(x.unidadFrio??"COP")) throw new Error("Unidad de eficiencia de frío desconocida.");
+      numero(copFrio(x),0.01,20,"COP equivalente de frío");
       if (x.modo==="ambos") numero(x.copCalor,0.01,20,"Eficiencia de calor");
       numero(x.frioC,5,45,"Consigna de frío");
       numero(x.calorC,5,x.frioC,"Consigna de calor");
-      const previa=consignas.get(x.zona);
-      if (previa && (x.frioC!==previa.frioC||x.calorC!==previa.calorC)) throw new Error("Usá consignas iguales para los equipos de una misma zona.");
-      consignas.set(x.zona,x);
+      const otra=consignas.get(zona)??[];
+      const noCoincide=y=>x.frioC!==y.frioC||(x.modo==="ambos"&&y.modo==="ambos"&&x.calorC!==y.calorC);
+      const simultaneos=y=>Array.from({length:168},(_,i)=>i).some(i=>activa(x,i%24,Math.floor(i/24))&&activa(y,i%24,Math.floor(i/24)));
+      if (otra.some(y=>noCoincide(y)&&simultaneos(y))) {
+        throw new Error("Unificá las consignas de los equipos que operan simultáneamente en la misma zona.");
+      }
+      otra.push(x);
+      consignas.set(zona,otra);
     }
     const asignados=new Set();
     for (const air of e.aireAmbientes??[]) {
@@ -103,5 +152,7 @@ globalThis.Zonas = (() => {
       aire(air,volumen(p.ambientes.find(x=>x.id===air.ambiente),p),e);
     }
   }
-  return {tipos,unidadesAire,nuevaHabitacion,nuevoClima,nuevoAire,ren,capacidadW,activa,volumen,areaPiso,claveZona,agrupar,areas,aire,validar};
+  return {tipos,dias,capacidadesHabituales,unidadesFrio,unidadesAire,nuevaHabitacion,nuevoClima,nuevoAire,ren,capacidadW,copFrio,
+    diasEquipo,diaSemana,instalado,activa,volumen,areaPiso,claveZona,agrupar,ambienteEquipo,zonaEquipo,equiposAmbiente,condicion,
+    envolventeAmbiente,areas,aire,validar};
 })();

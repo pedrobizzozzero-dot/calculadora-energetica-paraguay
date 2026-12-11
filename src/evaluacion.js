@@ -20,7 +20,7 @@ globalThis.Evaluacion = (() => {
     Object.assign(d.proyecto, {
       nombre: "Nueva vivienda", ubicacion: "", zona: "Por identificar",
       tipologia: "Vivienda unifamiliar", tipoComparacion: "fijo", baseAutomatica: true,
-      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined, modoTermico:"global",ambientes:[],
+      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined, modoTermico:"ambientes",ambientes:[],
     });
     if (!predeterminados) d.propuesta=clonar(d.base);
     for (const k of ["muros","cubiertas","aberturas","particiones","climas","aireAmbientes"]) d.propuesta[k] = [];
@@ -60,6 +60,8 @@ globalThis.Evaluacion = (() => {
       x.tecnologia="Convencional";
       x.copFrio=Motor.rendimiento(ref.termicos.modoFrio,ref.termicos.eficienciaFrio);
       x.copCalor=Motor.rendimiento(ref.termicos.modoCalor,ref.termicos.eficienciaCalor);
+      x.unidadFrio="COP";
+      x.eficienciaFrio=x.copFrio;
     }
     return base;
   }
@@ -102,7 +104,10 @@ globalThis.Evaluacion = (() => {
     if (multi && p.ensayo.clave==="frio") throw new Error("En modo por ambientes elegí el COP de un equipo de zona.");
     const cambio = objetivo(propuesta,p.ensayo);
     if (!cambio) throw new Error("Elegí un elemento disponible para evaluar la estrategia.");
-    cambio.elemento[cambio.campo] = p.ensayo.valor ?? cambio.elemento[cambio.campo];
+    if (p.ensayo.clave==="frioZona" && p.ensayo.valor!=null) {
+      cambio.elemento.unidadFrio="COP";
+      cambio.elemento.eficienciaFrio=p.ensayo.valor;
+    } else cambio.elemento[cambio.campo] = p.ensayo.valor ?? cambio.elemento[cambio.campo];
     return { proyecto, base:aplicarAire(base), propuesta:aplicarAire(propuesta) };
   }
 

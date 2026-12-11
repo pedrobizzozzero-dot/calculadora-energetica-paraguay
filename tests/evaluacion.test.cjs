@@ -17,7 +17,7 @@ test("Luque V0.1 conserva los resultados registrados antes de la revisión", () 
 test("la base automática usa las superficies, aberturas y servicios de un proyecto nuevo", () => {
   const d=Evaluacion.nuevoProyecto();
   assert.deepEqual(d.propuesta.muros,[]);
-  Object.assign(d.proyecto,{construida:65,util:56,climatizada:46,ubicacion:"San Lorenzo"});
+  Object.assign(d.proyecto,{construida:65,util:56,climatizada:46,ubicacion:"San Lorenzo",modoTermico:"global"});
   d.propuesta.muros=[{...CasoLuque.propuesta.muros[0],id:"frente",area:21,azimut:270}];
   d.propuesta.cubiertas=[{...CasoLuque.propuesta.cubiertas[0],area:70}];
   d.propuesta.aberturas=[{...CasoLuque.propuesta.aberturas[0],muro:"frente",area:2.3}];

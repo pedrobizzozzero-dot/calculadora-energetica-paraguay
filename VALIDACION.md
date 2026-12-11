@@ -69,3 +69,9 @@ Se corrieron 12 perturbaciones de la propuesta sin ajustar otros parámetros. M�
 - **Verificación normativa, validación con casos reservados y mediciones reales.** Pendientes. Se requieren entradas reproducibles, mediciones y revisión técnica humana.
 
 [Pruebas automáticas](tests/motor.test.cjs) · [Limitaciones](revision-tecnica/LIMITACIONES.md)
+
+## Revisión 0.3.1 de climatización por ambientes
+
+Se ejecutaron 32 pruebas de Node y un recorrido Chromium de la aplicación servida y del HTML portátil sin conexión. Las pruebas térmicas cubren dormitorios con áreas, capacidades y horarios distintos. También cubren recintos de igual área con distintas orientaciones y ventanas, una partición con un recinto contiguo libre, dos equipos en un recinto y la entrega limitada por capacidad. El cierre energético y los totales mensuales y anuales se comprobaron con la reconstrucción de Luque. Una prueba agrupa dos recintos y verifica que área, capacidad y electricidad se cuenten una vez.
+
+En Chromium se eligió una ficha desde Dormitorio 2, se comprobó su destino frente a Dormitorio 1, se asignaron 18.000 BTU/h, se modificaron días, se copió el equipo, se recargó el guardado y se inspeccionó el JSON exportado. Se comprobó el sistema compartido y la presentación de demanda ideal, energía entregada y horas. La regresión en zona única conserva los totales históricos de Luque. La potencia eléctrica de placa queda registrada por equipo. El consumo eléctrico se estima con la carga sensible entregada y la eficiencia ingresada.

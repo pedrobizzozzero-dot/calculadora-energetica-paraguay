@@ -219,9 +219,11 @@
   }
   function registroAmbientes() {
     const ruta="proyecto.ambientes";
-    return tarjeta("Registro de ambientes",tabla(["Ambiente","Tipo","Área útil (m²)","Volumen (m³)","Zona térmica",""],
+    return tarjeta("Registro de ambientes",tabla(["Ambiente","Tipo","Área útil (m²)","Volumen (m³)","Zona térmica","Climatización","Envolvente asociada",""],
       p().ambientes.map((a,i)=>[esc(a.nombre),esc(a.tipo),control(ruta+"."+i+".area","Superficie de "+a.nombre),
-        `<span data-vol-amb="${i}">${n(Zonas.volumen(a,p()),true)}</span>`,esc(a.grupo||a.nombre),editarResumen(ruta,i)])) +
+        `<span data-vol-amb="${i}">${n(Zonas.volumen(a,p()),true)}</span>`,esc(a.grupo||a.nombre),
+        esc(condiciones.find(([k])=>k===Zonas.condicion(p(),e(),a))?.[1]),
+        Object.entries(Zonas.envolventeAmbiente(e(),a.id)).map(([k,ls])=>`${ls.length} ${k}`).join(" · "),editarResumen(ruta,i)])) +
       editorElementos("ambientes","ambiente",(a,r,i)=>
         campos(r,[["nombre","Nombre"],["tipo","Tipo","",Zonas.tipos],["area","Área útil (m²)"],["altura","Altura (m)","Vacío usa altura general."],
           ["planta","Nivel (1 = planta baja)"],["ocupantes","Ocupantes","Vacío reparte los ocupantes sin asignar por área."],
@@ -282,28 +284,51 @@
     return tarjeta("Caudales por ambiente", editorElementos("aireAmbientes","ficha de caudal",(x,r)=>asignarAmbiente(r)+caudales(r)),
       "Cada ficha sustituye la tasa general para ese ambiente. Los ventiladores interiores se cargan en Otros consumos.");
   }
+  const condiciones=[["sin","Sin climatización"],["individual","Equipo individual"],
+    ["varios","Varios equipos"],["compartido","Sistema compartido"]];
   function climatizacionAmbientes() {
-    const grupos=Zonas.agrupar(p());
-    const areas=Zonas.areas(p(),e());
-    const equipoTotal=e().climas.reduce((a,x)=>a+x.cantidad,0);
-    const capacidadTotal=e().climas.reduce((a,x)=>a+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad),0)/1000;
-    const filas=grupos.map(g=>{
-      const lista=e().climas.filter(x=>x.zona===g.id);
-      return [esc(g.nombre),esc(g.ambientes.map(a=>a.nombre).join(", ")),n(g.area,true),n(lista.reduce((a,x)=>a+x.cantidad,0)),
-        n(lista.reduce((a,x)=>a+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad),0)/1000,true)];
-    });
-    return tarjeta("Equipos por zona térmica", `<p data-area-hvac>Superficie climatizada ${n(areas.climatizada,true)} de ${n(areas.util,true)} m² (${n(100*areas.climatizada/areas.util,true)} %)</p>
-      <p class="bajada">${n(equipoTotal)} equipos · ${n(capacidadTotal,true)} kW térmicos nominales instalados</p>`
-      + tabla(["Zona","Ambientes","Área útil (m²)","Equipos","Instalado (kW)"],filas)
-      + editorElementos("climas","equipo de zona",(x,r,i)=>campos(r,[["nombre","Nombre del equipo"],
-          ["zona","Zona térmica","", [["","Seleccionar zona"],...grupos.map(g=>[g.id,g.nombre])]],
-          ["tecnologia","Tecnología (informativa)","",["Convencional","Inverter","Otra"]],["cantidad","Cantidad"],
-          ["capacidad","Capacidad térmica unitaria"],["unidad","Unidad","",["BTU/h","kW"]],["modo","Servicio","",[["frio","Solo frío"],["ambos","Frío y calor"]]],
-          ["copFrio","COP de refrigeración"],...(x.modo==="ambos" ? [["copCalor","COP de calefacción"]] : []),
-          ["inicio","Hora de inicio (0–23)"],["horas","Horas de uso al día"],["frioC","Consigna de frío (°C)"],
-          ...(x.modo==="ambos"?[["calorC","Consigna de calor (°C)"]]:[])])
-        + boton("copiar-equipo-zona","Copiar equipo y horario a otra zona","",`data-indice="${i}"`),plantillaBoton("frio","Elegir equipo")),
-      "Las áreas vienen del registro de ambientes. La capacidad limita el calor sensible entregado. La superficie de una zona con varios equipos se cuenta una vez.");
+    const lista=e().climas.filter(Zonas.instalado);
+    const {climatizada,util}=Zonas.areas(p(),e());
+    const total=lista.reduce((a,x)=>a+x.cantidad,0);
+    const capacidad=lista.reduce((a,x)=>a+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad),0)/1000;
+    const resumen=`<p data-area-hvac>Superficie climatizada ${n(climatizada,true)} de ${n(util,true)} m² (${n(util>0?100*climatizada/util:0,true)} %)</p>
+      <p class="bajada">${n(total)} equipos · ${n(capacidad,true)} kW térmicos instalados</p>`;
+    const recintos=p().ambientes.map(a=>{
+      const grupo=Zonas.claveZona(a);
+      const miembros=p().ambientes.filter(o=>Zonas.claveZona(o)===grupo);
+      const estado=Zonas.condicion(p(),e(),a);
+      const vinculados=Zonas.equiposAmbiente(p(),e(),a);
+      const propios=vinculados.filter(x=>Zonas.ambienteEquipo(p(),x)?.id===a.id);
+      const botones=`data-ambiente="${esc(a.id)}"`;
+      const compartido=miembros.length>1 ? `<p class="bajada">Zona ${esc(a.grupo)} · ${esc(miembros.map(x=>x.nombre).join(", "))}. Equipos instalados en la zona: ${n(vinculados.filter(Zonas.instalado).reduce((t,x)=>t+x.cantidad,0))}.</p>` : "";
+      return `<section class="elemento" data-clima-ambiente="${esc(a.id)}"><h3>${esc(a.nombre)} · ${n(a.area,true)} m²</h3>
+        <label class="campo"><span>Condición de climatización</span><select data-condicion-ambiente="${esc(a.id)}">
+        ${condiciones.map(([k,l])=>`<option value="${k}" ${estado===k?"selected":""}>${l}</option>`).join("")}</select></label>
+        ${compartido}${propios.map(x=>editorEquipo(x,e().climas.indexOf(x))).join("")}
+        <div class="linea-botones">${boton("agregar-equipo-ambiente","Agregar equipo","secundario",botones)}
+        ${boton("elegir-plantilla","Elegir equipo de la biblioteca","secundario",`${botones} data-tipo="frio"`)}
+        ${miembros.length>1?boton("separar-ambiente","Separar del grupo","",botones):""}</div></section>`;
+    }).join("");
+    return tarjeta("Climatización por ambientes",resumen+recintos+(recintos?"":nota("Registrá los ambientes del proyecto.")));
+  }
+  function editorEquipo(x,i) {
+    const ruta=eRuta("climas")+"."+i;
+    const dias=Zonas.diasEquipo(x);
+    const formulario=campos(ruta,[["nombre","Nombre del equipo"],["marca","Marca (opcional)"],["modelo","Modelo (opcional)"],
+      ["tecnologia","Tecnología","",["Convencional","Inverter","Otra"]],["cantidad","Cantidad"],
+      ["capacidad","Capacidad térmica unitaria"],["unidad","Unidad de capacidad","",["BTU/h","kW"]],
+      ["potenciaNominal","Potencia eléctrica nominal unitaria (kW)","Dato de placa."],
+      ["unidadFrio","Unidad de eficiencia","",Zonas.unidadesFrio],["eficienciaFrio","Eficiencia de refrigeración"],
+      ["modo","Servicio","",[["frio","Solo frío"],["ambos","Frío y calor"]]],
+      ["inicio","Hora de inicio (0–23)"],["horas","Horas por turno"],["frioC","Consigna de frío (°C)"],
+      ...(x.modo==="ambos"?[["copCalor","COP de calefacción"],["calorC","Consigna de calor (°C)"]]:[])]);
+    return `<details class="elemento" data-fila="${ruta}"><summary>${esc(x.nombre)} · ${x.habilitado===false?"Desactivado":esc(descriptor("climas",x))}</summary>
+      ${formulario}<label class="campo"><span>Capacidades habituales</span><select data-capacidad-equipo="${ruta}">
+      <option value="">Elegir capacidad habitual</option>${Zonas.capacidadesHabituales.map(w=>`<option value="${w}">${n(w)} BTU/h</option>`).join("")}</select></label>
+      <fieldset><legend>Días de inicio del turno</legend>${Zonas.dias.map((d,i)=>`<label><input type="checkbox" data-dia-equipo="${ruta}" value="${i}" ${dias.includes(i)?"checked":""}> ${esc(d)}</label> `).join("")}</fieldset>
+      <div class="linea-botones">${boton("alternar-equipo",x.habilitado===false?"Activar equipo":"Desactivar equipo","",`data-indice="${i}"`)}
+      ${boton("copiar-equipo-zona","Copiar equipo a otro ambiente","",`data-indice="${i}"`)}
+      ${boton("quitar","Quitar equipo","quitar",`data-lista="${eRuta("climas")}" data-indice="${i}"`)}</div></details>`;
   }
   function aguaCalienteVista() {
     const acs=e().acs;
@@ -320,13 +345,20 @@
   }
   function resultadosZonas() {
     if (!resultado?.propuesta.zonas) return "";
-    const filas=[["Base",resultado.base],["Propuesta",resultado.propuesta]].flatMap(([etiqueta,s])=>s.zonas.map(z=>[
-      etiqueta,esc(z.nombre),esc(z.ambientes.join(", ")),n(z.area,true),n(z.capacidadW/1000,true),n(z.frio,true),n(z.calor,true),n(z.electricidad,true),
-      n(z.picoFrioW/1000,true),n(z.picoCalorW/1000,true),n(z.horasInsatisfechas,true),n(z.desviacionMaxC,true)]));
-    return tarjeta("Desempeño térmico por zona", tabla(["Escenario","Zona","Ambientes","Área (m²)","Instalado (kW)","Frío útil (kWh)",
-      "Calor útil (kWh)","Electricidad HVAC (kWh)","Pico frío (kW)","Pico calor (kW)","Horas no satisfechas","Desviación máx. (°C)"],filas)
+    const prepararFila=(etiqueta,nombre,z)=>[etiqueta,nombre,n(z.area,true),n(z.capacidadW/1000,true),n(z.frioIdeal,true),
+      n(z.calorIdeal,true),n(z.frio,true),n(z.calor,true),n(z.electricidad,true),n(z.picoDemandaW/1000,true),
+      n(z.horasProgramadas,true),n(z.horasFuncionamiento,true),n(z.horasInsatisfechas,true)];
+    const filas=[["Base",resultado.base],["Propuesta",resultado.propuesta]].flatMap(([etiqueta,s])=>{
+      const totales=Object.fromEntries(["area","capacidadW","frioIdeal","calorIdeal","frio","calor","electricidad",
+        "horasProgramadas","horasFuncionamiento","horasInsatisfechas"].map(k=>[k,s.zonas.reduce((t,z)=>t+z[k],0)]));
+      totales.picoDemandaW=Math.max(0,...s.zonas.map(z=>z.picoDemandaW));
+      return [...s.zonas.map(z=>prepararFila(etiqueta,esc(z.ambientes.join(", ")),z)),prepararFila(etiqueta,"Total",totales)];
+    });
+    return tarjeta("Desempeño térmico por ambiente", tabla(["Escenario","Ambiente o grupo","Área (m²)","Instalado (kW)",
+      "Demanda de frío (kWh)","Demanda de calor (kWh)","Frío entregado (kWh)","Calor entregado (kWh)","Electricidad HVAC (kWh)",
+      "Pico de demanda (kW)","Horas programadas","Horas en marcha","Horas fuera de consigna"],filas)
       +boton("exportar-zonas","Exportar resultados por zona CSV"),
-      "Picos para alcanzar la consigna, incluido el arranque en un paso de 15 minutos. Horas fuera de consigna durante el horario activo. Evaluación sensible preliminar.");
+      "La demanda representa un equipo ideal durante el horario programado. Cada grupo aparece una vez. Las horas del total se suman por zona y el pico del total muestra el mayor pico individual.");
   }
   function edicion(cuerpo) {
     if (p().tipoComparacion === "estrategia") return nota("Configurá el único cambio en Datos del proyecto → Parámetro de la estrategia.")
@@ -371,7 +403,7 @@
         <div class="linea-botones">${boton("confirmar-estacion","Confirmar estación para esta ubicación")}
         ${boton("pagina","Consultar clima","", 'data-pagina="clima"')}</div>`) +
       tarjeta("Modelo térmico",campo("proyecto.modoTermico","Modalidad","",[
-        ["global","Simplificada · una zona"],["ambientes","Por ambientes · experimental"]])
+        ["ambientes","Por ambientes"],["global","Simplificada · una zona"]])
         + `<p class="bajada">${multi()?"El balance calcula el intercambio entre zonas y limita la energía entregada a la capacidad disponible."
         :"Representa la vivienda como una zona. Para climatización parcial prorratea por superficie y usa capacidad ideal."}</p>`) +
       tarjeta("Caso de comparación", campo("proyecto.tipoComparacion","¿Cómo querés comparar?","",modos)
@@ -777,7 +809,6 @@
       case "ambientes": return Zonas.nuevaHabitacion(idNuevo("amb"),"Ambiente "+(lista.length+1));
       case "particiones": return {nombre:"Partición "+(lista.length+1),origen:"",destino:"",area:0,sistema:"",u:2,aireLs:0};
       case "aireAmbientes": return {...Zonas.nuevoAire(),ambiente};
-      case "climas": return Zonas.nuevoClima(idNuevo("split"),Zonas.agrupar(p())[0]?.id??"",p());
       case "ventiladores": return {nombre:"Ventilador",cantidad:1,potencia:0,perfil:"ventilacionMecanica",ambiente:""};
       case "luces": return {nombre:"Luminaria",cantidad:1,potencia:0,perfil:"luzInterior",control:1,calor:1};
       case "equipos":
@@ -806,7 +837,7 @@
     if (ruta==="proyecto.ambientes" && [estado.base,estado.propuesta].some(s=>
       [...s.muros,...s.cubiertas,...s.luces,...s.equipos,...s.ventiladores,...s.aireAmbientes].some(x=>x.ambiente===fila.id) ||
       s.particiones.some(x=>x.origen===fila.id||x.destino===fila.id) ||
-      s.climas.some(x=>x.zona===Zonas.claveZona(fila)&&p().ambientes.filter(a=>Zonas.claveZona(a)===x.zona).length===1))) {
+      s.climas.some(x=>Zonas.ambienteEquipo(p(),x)?.id===fila.id))) {
       throw new Error("Reasigná las superficies, cargas y equipos antes de quitar el ambiente.");
     }
     if (ruta === "biblioteca.materiales" && b().sistemas.some(s => s.capas.some(c => c.material === fila.id))) {
@@ -849,6 +880,14 @@
       x.sistemaPiso ??= "";
       x.aire ??= {...Zonas.nuevoAire(),tipo:"legado"};
       for (const k of ["aireAmbientes","particiones","climas","ventiladores"]) x[k] ??= [];
+      for (const equipo of x.climas) {
+        equipo.ambiente ??= Zonas.ambienteEquipo(d.proyecto,equipo)?.id ?? "";
+        equipo.marca ??= "";
+        equipo.modelo ??= "";
+        equipo.potenciaNominal ??= null;
+        equipo.unidadFrio ??= "COP";
+        if (equipo.eficienciaFrio===undefined) equipo.eficienciaFrio=equipo.copFrio;
+      }
       prepararACS(x.acs);
       for (const m of x.muros) m.ambiente ??= "";
       for (const c of x.cubiertas) {
@@ -981,8 +1020,10 @@
       ["Ocupación y consignas generales",servicios,servicios],
       ...(datos.modoTermico==="ambientes"?[
         ["Área climatizada (m²)",n(Zonas.areas(datos,base).climatizada,true),n(Zonas.areas(datos,z).climatizada,true)],
-        ["Equipos y horarios por zona",...[base,z].map(s=>s.climas.map(x=>esc(x.nombre)+" · "+n(x.cantidad,true)+" × "+n(x.capacidad,true)+" "+esc(x.unidad)+
-          " · COP "+n(x.copFrio,true)+" · "+n(x.horas)+" h desde "+n(x.inicio)+":00 · "+n(x.frioC,true)+" °C").join("<br>") || "—")]
+        ["Equipos y horarios por ambiente",...[base,z].map(s=>s.climas.filter(Zonas.instalado).map(x=>
+          esc(Zonas.ambienteEquipo(datos,x)?.nombre)+" · "+esc(x.nombre)+" · "+n(x.cantidad,true)+" × "+n(x.capacidad,true)+" "+esc(x.unidad)+
+          " · COP equiv. "+n(Zonas.copFrio(x),true)+" · "+n(x.horas)+" h desde "+n(x.inicio)+":00 · "+n(x.frioC,true)+" °C · "+
+          Zonas.diasEquipo(x).map(i=>Zonas.dias[i]).join(" ")).join("<br>") || "—")]
       ]:[]),
       ["Geometría · muro / cubierta / huecos (m²)", ...[base,z].map(s=>["muros","cubiertas","aberturas"].map(k=>n(areas(s,k),true)).join(" / "))],
       ["Muros",muestra(base,"muros"),muestra(z,"muros")],["Cubiertas",muestra(base,"cubiertas"),muestra(z,"cubiertas")],
@@ -1049,12 +1090,48 @@
     p().climaUbicacion=p().ubicacion;
     actualizarVista();
   }
-  function aplicarEquipoZona(x,zona) {
-    const formato=Zonas.nuevoClima(idNuevo("split"),zona,p());
-    Object.assign(formato,{nombre:x.nombre,tecnologia:x.nombre.toLowerCase().includes("inverter")?"Inverter":"Convencional",
-      copFrio:Motor.rendimiento(x.modoFrio,x.eficienciaFrio),copCalor:Motor.rendimiento(x.modoCalor,x.eficienciaCalor)});
-    if (x.capacidadEquipo!=null) Object.assign(formato,{capacidad:x.capacidadEquipo,unidad:"kW"});
-    e().climas.push(formato);
+  function ambienteClima(id) {
+    const ambiente=p().ambientes.find(x=>x.id===id);
+    if (!ambiente) throw new Error("Elegí un ambiente registrado.");
+    return ambiente;
+  }
+  function agregarEquipo(ambiente,ficha={}) {
+    const equipo=Zonas.nuevoClima(idNuevo("split"),Zonas.claveZona(ambiente),p());
+    e().climas.push({...equipo,ambiente:ambiente.id,marca:ficha.marca??"",modelo:ficha.modelo??"",
+      nombre:ficha.nombre??equipo.nombre,tecnologia:ficha.tecnologia??(ficha.nombre&&!ficha.nombre.toLowerCase().includes("inverter")?"Convencional":"Inverter"),
+      potenciaNominal:ficha.potenciaEquipo??null,capacidad:ficha.capacidadEquipo??null,unidad:ficha.capacidadEquipo==null?"BTU/h":"kW",
+      unidadFrio:ficha.modoFrio??"COP",eficienciaFrio:ficha.eficienciaFrio??equipo.copFrio,
+      copCalor:ficha.eficienciaCalor==null?equipo.copCalor:Motor.rendimiento(ficha.modoCalor,ficha.eficienciaCalor)});
+  }
+  function cambiarCondicion(id,condicion) {
+    const ambiente=ambienteClima(id);
+    if (condicion==="compartido") {
+      const destinos=p().ambientes.filter(x=>Zonas.claveZona(x)!==Zonas.claveZona(ambiente));
+      if (!destinos.length) throw new Error("Registrá otro ambiente para compartir la climatización.");
+      modal("Compartir climatización",`<div class="linea-botones">${destinos.map(x=>boton("compartir-clima",esc(x.nombre),"",
+        `data-ambiente="${esc(id)}" data-destino="${esc(x.id)}"`)).join("")}</div>`);
+      return;
+    }
+    ambiente.grupo="";
+    const propios=Zonas.equiposAmbiente(p(),e(),ambiente);
+    if (condicion==="sin") propios.forEach(x=>{x.habilitado=false;});
+    else if (condicion==="individual") {
+      if (!propios.length) agregarEquipo(ambiente);
+      const preferido=propios.find(Zonas.instalado)??propios[0];
+      if (preferido) {
+        propios.forEach(x=>{x.habilitado=x===preferido;});
+        preferido.cantidad=1;
+      }
+    } else {
+      let cantidad=propios.filter(Zonas.instalado).reduce((t,x)=>t+x.cantidad,0);
+      for (const x of propios.filter(x=>!Zonas.instalado(x))) {
+        if (cantidad>=2) break;
+        x.habilitado=true;
+        cantidad+=x.cantidad;
+      }
+      for (let i=cantidad;i<2;i++) agregarEquipo(ambiente);
+    }
+    actualizarVista();
   }
   const acciones = {
     "ver-fila": el=>verFila(el.dataset.lista,Number(el.dataset.indice)),
@@ -1079,16 +1156,33 @@
       anunciar("Perfiles de referencia aplicados."); actualizarVista();
     },
     "aire-ejemplo": () => { Object.assign(e(),b().convencional.aire); actualizarVista(); },
+    "agregar-equipo-ambiente": el=>{
+      agregarEquipo(ambienteClima(el.dataset.ambiente));
+      actualizarVista(); verFila(eRuta("climas"),e().climas.length-1);
+    },
+    "alternar-equipo": el=>{
+      const x=e().climas[Number(el.dataset.indice)];
+      x.habilitado=!Zonas.instalado(x);
+      actualizarVista();
+    },
+    "separar-ambiente": el=>{ambienteClima(el.dataset.ambiente).grupo="";actualizarVista();},
+    "compartir-clima": el=>{
+      const a=ambienteClima(el.dataset.ambiente), d=ambienteClima(el.dataset.destino);
+      const grupo=d.grupo?.trim()||"Compartido con "+d.nombre+" ("+d.id.slice(-6)+")";
+      a.grupo=d.grupo=grupo;
+      dialogo.close(); actualizarVista();
+    },
     "copiar-equipo-zona": el => {
       equipoParaCopiar=Number(el.dataset.indice);
       const original=e().climas[equipoParaCopiar];
-      const disponibles=Zonas.agrupar(p()).filter(x=>x.id!==original.zona);
-      if (!disponibles.length) throw new Error("Registrá otra zona para copiar este equipo.");
-      modal("Copiar equipo y horario",`<div class="linea-botones">${disponibles.map(g=>boton("copiar-zona-destino",esc(g.nombre),"",`data-zona="${esc(g.id)}"`)).join("")}</div>`);
+      const disponibles=p().ambientes.filter(x=>Zonas.claveZona(x)!==Zonas.zonaEquipo(p(),original));
+      if (!disponibles.length) throw new Error("Registrá un ambiente de otra zona para copiar este equipo.");
+      modal("Copiar equipo y horario",`<div class="linea-botones">${disponibles.map(a=>boton("copiar-zona-destino",esc(a.nombre),"",`data-ambiente="${esc(a.id)}"`)).join("")}</div>`);
     },
     "copiar-zona-destino": el=>{
       const x=structuredClone(e().climas[equipoParaCopiar]);
-      e().climas.push({...x,id:idNuevo("split"),zona:el.dataset.zona});
+      const destino=ambienteClima(el.dataset.ambiente);
+      e().climas.push({...x,id:idNuevo("split"),ambiente:destino.id,zona:Zonas.claveZona(destino)});
       dialogo.close(); actualizarVista(); verFila(eRuta("climas"),e().climas.length-1);
     },
     "elegir-abertura": el=>{
@@ -1117,9 +1211,11 @@
     "exportar-zonas": ()=>{
       verificar();
       const columnas=["escenario","zona","ambientes","area_m2","equipos","capacidad_W","frio_util_kWh","calor_util_kWh",
-        "electricidad_HVAC_kWh","pico_frio_W","pico_calor_W","horas_no_satisfechas","desviacion_max_C","intercambio_kWh"];
+        "electricidad_HVAC_kWh","pico_frio_W","pico_calor_W","horas_no_satisfechas","desviacion_max_C","intercambio_kWh",
+        "demanda_frio_kWh","demanda_calor_kWh","pico_demanda_W","horas_programadas","horas_en_marcha"];
       const filas=["base","propuesta"].flatMap(k=>resultado[k].zonas.map(z=>[k,z.nombre,z.ambientes.join(", "),z.area,z.equipos,z.capacidadW,
-        z.frio,z.calor,z.electricidad,z.picoFrioW,z.picoCalorW,z.horasInsatisfechas,z.desviacionMaxC,z.intercambio]));
+        z.frio,z.calor,z.electricidad,z.picoFrioW,z.picoCalorW,z.horasInsatisfechas,z.desviacionMaxC,z.intercambio,
+        z.frioIdeal,z.calorIdeal,z.picoDemandaW,z.horasProgramadas,z.horasFuncionamiento]));
       guardarArchivo(nombreArchivo()+"-zonas.csv",Proyectos.csv([columnas,...filas]),"text/csv;charset=utf-8");
     },
     pagina: el => abrirPagina(el.dataset.pagina),
@@ -1196,19 +1292,18 @@
     "restaurar-predeterminados": () => { Proyectos.guardarPredeterminados(localStorage,null); anunciar("Predeterminados originales restaurados."); },
     "original-clima": () => seleccionarEstacion(ClimaIncluido.id),
     "elegir-plantilla": el => {
-      const {tipo}=el.dataset;
+      const {tipo,ambiente}=el.dataset;
+      const destino=tipo==="frio"&&multi()?ambienteClima(ambiente):null;
       const filas=bibliotecaActiva(tipo);
-      modal("Elegir · "+equipoLabels[tipo],`<div class="linea-botones">${filas.map((x,i)=>
-        boton("aplicar-plantilla",esc(x.nombre),"",`data-tipo="${tipo}" data-indice="${i}"`)).join("")}
+      modal(destino?"Elegir equipo para "+destino.nombre:"Elegir · "+equipoLabels[tipo],`<div class="linea-botones">${filas.map((x,i)=>
+        boton("aplicar-plantilla",esc(x.nombre),"",`data-tipo="${tipo}" data-indice="${i}" data-ambiente="${esc(ambiente??"")}"`)).join("")}
         ${boton("editar-plantilla","Crear ficha personalizada","secundario",`data-tipo="${tipo}"`)}</div>`);
     },
     "aplicar-plantilla": el => {
       const {tipo,indice}=el.dataset;
       const x=structuredClone(bibliotecaActiva(tipo)[Number(indice)]);
       if (tipo==="frio" && multi()) {
-        const zona=Zonas.agrupar(p())[0];
-        if (!zona) throw new Error("Registrá primero un ambiente.");
-        aplicarEquipoZona(x,zona.id);
+        agregarEquipo(ambienteClima(el.dataset.ambiente),x);
       } else if (tipo==="frio") {
         const {nombre,fuente,estado,fecha,...datos}=x;
         Object.assign(e(),datos,{nombreClima:nombre});
@@ -1218,7 +1313,8 @@
         if (!x.tipoACS) e().acs.tipoACS=undefined;
         prepararACS(e().acs);
       } else e()[tipo].push({...x,ambiente:""});
-      dialogo.close(); actualizarVista(); anunciar("Equipo aplicado al caso "+(escenario==="base"?"base.":"propuesto."));
+      dialogo.close(); actualizarVista(); if (tipo==="frio"&&multi()) verFila(eRuta("climas"),e().climas.length-1);
+      anunciar("Equipo aplicado al caso "+(escenario==="base"?"base.":"propuesto."));
     },
     "editar-plantilla": el => fichaPlantilla(el.dataset.tipo,el.dataset.indice===undefined ? null : Number(el.dataset.indice)),
     "guardar-plantilla": () => guardarPlantillas(),
@@ -1282,6 +1378,22 @@
   function cambio(ev) {
     const el=ev.target;
     try {
+      if (el.matches("[data-condicion-ambiente]")) {
+        const condicion=el.value;
+        el.value=Zonas.condicion(p(),e(),ambienteClima(el.dataset.condicionAmbiente));
+        cambiarCondicion(el.dataset.condicionAmbiente,condicion);
+        return;
+      }
+      if (el.matches("[data-capacidad-equipo]")) {
+        if (el.value) Object.assign(get(el.dataset.capacidadEquipo),{capacidad:Number(el.value),unidad:"BTU/h"});
+        actualizarVista(); return;
+      }
+      if (el.matches("[data-dia-equipo]")) {
+        const x=get(el.dataset.diaEquipo), dia=Number(el.value);
+        const dias=Zonas.diasEquipo(x).filter(d=>d!==dia);
+        x.dias=(el.checked?[...dias,dia]:dias).sort();
+        actualizarVista(); return;
+      }
       if (el.matches("[data-horario]")) { editarHorario(el); return; }
       if (el.matches("[data-estacion]")) { seleccionarEstacion(el.value); return; }
       if (el.matches("[data-orientacion]")) {

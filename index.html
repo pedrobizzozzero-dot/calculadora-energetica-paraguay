@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Calculadora Energética Paraguay</title>
+  <link rel="stylesheet" href="src/estilos.css">
+  <script defer src="src/unidades.js"></script>
+  <script defer src="src/solar.js"></script>
+  <script defer src="src/motor.js"></script>
+  <script defer src="data/clima/pettirossi.js"></script>
+  <script defer src="data/biblioteca.js"></script>
+  <script defer src="data/referencia-manual.js"></script>
+  <script defer src="casos/vivienda-urbana-luque/caso.js"></script>
+  <script defer src="src/proyectos.js"></script>
+  <script defer src="src/interfaz.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <aside class="lateral" id="lateral" aria-label="Navegación del proyecto">
+    <div class="marca"><span class="logo" aria-hidden="true">ϟ</span><div><strong>Energía Paraguay</strong><small>Calculadora de edificaciones</small></div></div>
+    <div class="nav-titulo">PROYECTO</div>
+    <nav id="navegacion"></nav>
+    <div class="lateral-pie"><span class="punto"></span><span>Versión 0.1 · Experimental</span></div>
+  </aside>
+  <div class="cuerpo">
+    <header class="barra">
+      <div class="migas"><button type="button" id="menu" class="solo-movil" aria-expanded="false" aria-controls="lateral" aria-label="Mostrar navegación">☰</button><span>Proyecto</span><span aria-hidden="true">/</span><strong id="miga">Resultados</strong></div>
+      <div class="acciones">
+        <button type="button" data-accion="abrir">Abrir</button>
+        <button type="button" data-accion="guardar">Guardar</button>
+        <button type="button" class="primario" data-accion="exportar"><span aria-hidden="true">↓</span> <span>Exportar</span></button>
+      </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <div id="panel"></div>
+      <p id="anuncio" role="status" aria-live="polite" hidden></p>
+    </main>
+  </div>
+  <dialog id="dialogo"></dialog>
+  <input type="file" id="archivo" accept=".json,application/json" hidden>
+  <noscript>Activá JavaScript para ejecutar la calculadora.</noscript>
+</body>
+</html>

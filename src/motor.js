@@ -76,6 +76,8 @@ globalThis.Motor = (() => {
   const hTransmision = (u, area) => u * area;
   const solarOpaco = (h, alpha, irradiancia, hExt) => h * alpha * irradiancia / hExt;
   const solarVidrio = (area, fraccion, g, sombra, irradiancia) => area * fraccion * g * sombra * irradiancia;
+  const fraccionSolar = a => a.alcanceSolar === "conjunto" ? 1 : a.fraccionVidrio;
+  const factorCubierta = x => x.entretecho ? x.factorEntretecho : 1;
   const volumenProyecto = p => p.volumen ?? p.util * p.altura;
   const perfil = (p, k) => {
     if (!Object.hasOwn(p.perfiles, k)) throw new Error(`Perfil inexistente: ${k}.`);
@@ -228,6 +230,7 @@ globalThis.Motor = (() => {
       num(item.absortancia, "Absortancia", 0, 1);
       num(item.emisividad, "Emisividad", 0, 1);
       positivo(item.hExterior, "Coeficiente superficial exterior");
+      if (item.entretecho) num(item.factorEntretecho, "Factor solar efectivo del conjunto con entretecho", 0, 1);
       const sistema = b.sistemas.find(s => s.id === item.sistema);
       if (!sistema) throw new Error(`${item.nombre}: sistema constructivo faltante.`);
     }
@@ -236,6 +239,7 @@ globalThis.Motor = (() => {
       opcion(item.tipo, "Tipo de abertura", ["ventana", "puerta"]);
       num(item.u, "U de abertura");
       num(item.factorSolar, "Factor solar", 0, 1);
+      if (item.alcanceSolar) opcion(item.alcanceSolar, "Alcance del factor solar", ["vidrio","conjunto"]);
       num(item.sombra, "Factor de sombra", 0, 1);
     }
     for (const k of ["uPiso", "puentesWK", "infiltracion", "higiene", "mecanica", "ventiladorW"]) num(e[k], k);
@@ -251,8 +255,15 @@ globalThis.Motor = (() => {
       perfil(p, l.perfil);
     }
     for (const a of lista(e.equipos, "Equipos")) validarEquipo(a, p);
+    for (const f of e.ventiladores ?? []) {
+      texto(f.nombre,"Ventilador de circulación");
+      num(f.cantidad,"Cantidad de ventiladores");
+      num(f.potencia,"Potencia del ventilador");
+      perfil(p,f.perfil);
+    }
     const acs = objeto(e.acs, "ACS");
     num(acs.litrosPersonaDia, "Agua por persona");
+    if (acs.usuarios!=null) num(acs.usuarios,"Usuarios de agua caliente");
     num(acs.entradaC, "Temperatura de entrada de ACS", 0, 100);
     num(acs.usoC, "Temperatura de uso de ACS", 0, 100);
     positivo(acs.eficiencia, "Eficiencia de ACS");
@@ -262,6 +273,19 @@ globalThis.Motor = (() => {
   }
 
   const cero = () => Object.fromEntries(usos.map(k => [k, 0]));
+  const fuentesVacias = () => Object.fromEntries(flex.map(k=>[k,0]));
+  const memoriaVacia = () => ({frio:0,calor:0,solarVidrio:0,solarOpaco:0,internas:0,
+    transmision:0,aire:0,suelo:0,exteriorC:0,interiorC:0,acsUtil:0});
+  const mesVacio = (mes,horas) => ({mes,horas,consumo:cero(),fuentes:fuentesVacias(),memoria:memoriaVacia()});
+  function consolidar(meses,construida) {
+    const anual = { consumo: {}, fuentes: {}, total: escalar(meses, m => m.total) };
+    for (const k of usos) anual.consumo[k] = escalar(meses, m => m.consumo[k]);
+    for (const k of flex) anual.fuentes[k] = escalar(meses, m => m.fuentes[k]);
+    anual.intensidad = anual.total / construida;
+    anual.frio = escalar(meses, m => m.memoria.frio);
+    anual.calor = escalar(meses, m => m.memoria.calor);
+    return anual;
+  }
   function simular(p, e, b, c, geometria, posiciones) {
     const Hsuelo = hTransmision(e.uPiso, p.piso);
     const fichaU = Object.fromEntries(b.sistemas.map(s => [s.id, transmitancia(s, b.materiales)]));
@@ -290,14 +314,15 @@ globalThis.Motor = (() => {
       const [exterior, , , , ghi, dni, dhi] = datos;
       const sol = posiciones[pos++];
       const irr = item => Solar.incidente(sol, item.cara, ghi, dni, dhi, p.albedo);
-      const op = escalar(opacos, item => solarOpaco(item.h, item.absortancia, irr(item), item.hExterior));
-      const gl = escalar(huecos, item => solarVidrio(item.area, item.fraccionVidrio, item.factorSolar, item.sombra, irr(item)));
+      const op = escalar(opacos, item => solarOpaco(item.h, item.absortancia, irr(item), item.hExterior) * factorCubierta(item));
+      const gl = escalar(huecos, item => solarVidrio(item.area, fraccionSolar(item), item.factorSolar, item.sombra, irr(item)));
       const ventilacion = p.perfiles.ventilacionMecanica[h];
       const Hvent = Hair + Hfan * ventilacion;
       const terreno = c.terreno05mC[mes];
       const eq = equiposDia.reduce((sum, fila, i) => sum + fila[h] * e.equipos[i].calor, 0);
       const luz = luzDia.reduce((sum, a, i) => sum + a[h] * e.luces[i].calor, 0);
-      const interna = eq + luz + ganancias[h];
+      const fan = escalar(e.ventiladores ?? [], x=>x.potencia*x.cantidad*perfil(p,x.perfil)[h]);
+      const interna = eq + luz + ganancias[h] + fan;
       const habilitado = capacidadClimatizada > 0 && p.perfiles.climatizacion[h] === 1;
       const paso = pasoTermico(t, exterior * (Henv + Hvent) + terreno * Hsuelo + op + gl + interna,
         Henv + Hvent + Hsuelo, C, 1, habilitado ? p.consignaCalor : -Infinity,
@@ -309,7 +334,7 @@ globalThis.Motor = (() => {
       const calor = paso.calor * capacidadClimatizada;
       const electricidadDirecta = { refrigeracion: frio / copFrio, calefaccion: calor / copCalor,
         iluminacion: luzDia.reduce((a, v) => a + v[h], 0) / 1000,
-        ventiladores: U.kWh(e.ventiladorW * ventilacion, 1) };
+        ventiladores: U.kWh(e.ventiladorW * ventilacion + fan, 1) };
       for (const [k, valor] of Object.entries(electricidadDirecta)) {
         consumo[k] += valor;
         fuentes.electricidad += valor;
@@ -336,12 +361,9 @@ globalThis.Motor = (() => {
     c.meses[11].forEach((datos, j) => calcularHora(datos, 11, j % 24));
     pos = 0;
     const meses = c.meses.map((horas, i) => {
-      const salida = { mes: i + 1, horas: horas.length, consumo: cero(),
-        fuentes: Object.fromEntries(flex.map(k => [k, 0])),
-        memoria: { frio: 0, calor: 0, solarVidrio: 0, solarOpaco: 0, internas: 0,
-          transmision: 0, aire: 0, suelo: 0, exteriorC: 0, interiorC: 0, acsUtil: 0 } };
+      const salida = mesVacio(i+1,horas.length);
       horas.forEach((datos, j) => calcularHora(datos, i, j % 24, salida));
-      const acs = aguaCaliente(e.acs, p.personas, horas.length / 24);
+      const acs = aguaCaliente(e.acs, e.acs.usuarios??p.personas, horas.length / 24);
       salida.consumo.acs = acs.final;
       salida.fuentes[e.acs.energia] += acs.final;
       salida.memoria.acsUtil = acs.util;
@@ -350,12 +372,7 @@ globalThis.Motor = (() => {
       salida.total = escalar(Object.values(salida.consumo), x => x);
       return salida;
     });
-    const anual = { consumo: {}, fuentes: {}, total: escalar(meses, m => m.total) };
-    for (const k of usos) anual.consumo[k] = escalar(meses, m => m.consumo[k]);
-    for (const k of flex) anual.fuentes[k] = escalar(meses, m => m.fuentes[k]);
-    anual.intensidad = anual.total / p.construida;
-    anual.frio = escalar(meses, m => m.memoria.frio);
-    anual.calor = escalar(meses, m => m.memoria.calor);
+    const anual = consolidar(meses,p.construida);
     return { meses, anual, geometria, h: { envolvente: Henv, suelo: Hsuelo, aire: Hair, mecanica: Hfan },
       u: fichaU, capacidadJk: C, fraccionClimatizada: capacidadClimatizada };
   }
@@ -374,6 +391,10 @@ globalThis.Motor = (() => {
       Solar.posicion(Math.floor(i / 24) + 1, i % 24 + 0.5, c));
     const base = simular(p, a, b, c, ga, posiciones);
     const propuesta = simular(p, z, b, c, gz, posiciones);
+    return compararResultados(p,base,propuesta,c);
+  }
+
+  function compararResultados(p,base,propuesta,c,multi=false) {
     if (!Number.isFinite(base.anual.total) || !Number.isFinite(propuesta.anual.total)) {
       throw new Error("El rango de los parámetros supera la capacidad numérica. Revisá unidades y magnitudes.");
     }
@@ -384,17 +405,17 @@ globalThis.Motor = (() => {
     const ahorroNeto = economia && ahorroBruto - p.mantenimiento;
     const retorno = ahorroNeto > 0 && p.inversion !== null ? p.inversion / ahorroNeto : null;
     const alertas = ["Balance sensible. Carga latente y ventilación pasiva sin modelar."];
-    if (p.niveles !== 1) alertas.push("Los niveles se registran como metadato. Toda la geometría se agrupa en una zona.");
+    if (!multi && p.niveles !== 1) alertas.push("Los niveles se registran como metadato. Toda la geometría se agrupa en una zona.");
     if (p.piso === 0) alertas.push("Sin intercambio con terreno: el área de piso se fijó en cero.");
     if (p.util > p.construida) alertas.push("La superficie útil excede la construida. Revisá las definiciones.");
-    if (p.climatizada < p.util) alertas.push("La energía de climatización se prorratea por superficie climatizada.");
-    if (c.id !== "862180") alertas.push("Clima alternativo importado. Verificá la referencia horaria local.");
+    if (!multi && p.climatizada < p.util) alertas.push("La energía de climatización se prorratea por superficie climatizada.");
+    if (c.id !== "862180") alertas.push("Estación alternativa. Verificá que represente el emplazamiento.");
     if (p.tarifa === null) alertas.push("Ingresá la tarifa eléctrica para obtener el análisis económico.");
     return { version, base, propuesta, reduccion, ahorroPct: base.anual.total ? 100 * reduccion / base.anual.total : null,
       economia: { mensual: economia, bruto: ahorroBruto, neto: ahorroNeto, retorno }, alertas };
   }
 
   return { version, usos, tiposEficiencia, flex, comparar, transmitancia, areasNetas, hAire, hTransmision,
-    solarOpaco, solarVidrio, volumenProyecto, pasoTermico, rendimiento, aguaCaliente, potenciaEquipo,
-    validarClima, validarBiblioteca, validarProyecto, validarEscenario, nombrePerfilValido };
+    solarOpaco, solarVidrio, fraccionSolar, factorCubierta, volumenProyecto, pasoTermico, rendimiento, aguaCaliente, potenciaEquipo,
+    validarClima, validarBiblioteca, validarProyecto, validarEscenario, nombrePerfilValido, mesVacio, consolidar, compararResultados };
 })();

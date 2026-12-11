@@ -8,7 +8,8 @@ globalThis.Proyectos = (() => {
     return copia(Object.fromEntries(terminosProyecto.map(k => [k, origen[k]])));
   }
   function empaquetar(estado) {
-    return { formato: "energia-py/proyecto", esquema: 1, motor: Motor.version, ...nuevo(estado) };
+    const motor=estado.proyecto.modoTermico==="ambientes"?Multizona.version:Motor.version;
+    return { formato: "energia-py/proyecto", esquema: 1, motor, ...nuevo(estado) };
   }
   function abrir(datos) {
     const d = typeof datos === "string" ? JSON.parse(datos) : datos;
@@ -20,6 +21,10 @@ globalThis.Proyectos = (() => {
     Motor.validarProyecto(proyecto);
     Motor.validarEscenario(base, proyecto, estado.biblioteca);
     Motor.validarEscenario(propuesta, proyecto, estado.biblioteca);
+    if (proyecto.modoTermico==="ambientes") {
+      Zonas.validar(proyecto,base,estado.biblioteca);
+      Zonas.validar(proyecto,propuesta,estado.biblioteca);
+    }
     return { estado, motorOrigen: d.motor };
   }
   function abrirBiblioteca(texto) {

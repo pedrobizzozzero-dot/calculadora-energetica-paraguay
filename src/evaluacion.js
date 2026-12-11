@@ -4,7 +4,8 @@ globalThis.Evaluacion = (() => {
   const modos = [["fijo","Base convencional automática"],["personalizado","Dos escenarios personalizados"],
     ["estrategia","Una estrategia individual"]];
   const ensayos = {
-    frio: ["Eficiencia de refrigeración", "eficienciaFrio"],
+    frio: ["Eficiencia de refrigeración global", "eficienciaFrio"],
+    frioZona: ["COP de un equipo de zona", "climas", "copFrio"],
     muro: ["Absortancia de un muro", "muros", "absortancia"],
     cubierta: ["Absortancia de una cubierta", "cubiertas", "absortancia"],
     sombra: ["Factor de sombreado de una abertura", "aberturas", "sombra"],
@@ -19,10 +20,11 @@ globalThis.Evaluacion = (() => {
     Object.assign(d.proyecto, {
       nombre: "Nueva vivienda", ubicacion: "", zona: "Por identificar",
       tipologia: "Vivienda unifamiliar", tipoComparacion: "fijo", baseAutomatica: true,
-      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined,
+      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined, modoTermico:"global",ambientes:[],
     });
     if (!predeterminados) d.propuesta=clonar(d.base);
-    for (const k of ["muros","cubiertas","aberturas"]) d.propuesta[k] = [];
+    for (const k of ["muros","cubiertas","aberturas","particiones","climas","aireAmbientes"]) d.propuesta[k] = [];
+    d.propuesta.aire=Zonas.nuevoAire();
     d.base = clonar(d.propuesta);
     return d;
   }
@@ -30,9 +32,9 @@ globalThis.Evaluacion = (() => {
   // Se transfieren geometría y servicios. Los valores de referencia tienen
   // origen en el caso experimental de Luque, sin generalización normativa.
   function convencional(propuesta, biblioteca) {
-    const ref = CasoLuque.base;
+    const ref = biblioteca.convencional ?? ConvencionalParaguay;
     const base = clonar(propuesta);
-    for (const [clave, plantilla] of [["muros",ref.muros[0]],["cubiertas",ref.cubiertas[0]]]) {
+    for (const [clave, plantilla] of [["muros",ref.muro],["cubiertas",ref.cubierta]]) {
       if (base[clave].length && !biblioteca.sistemas.some(x => x.id === plantilla.sistema)) {
         throw new Error("Falta el sistema convencional de " + clave + " en la biblioteca. Restauralo o personalizá la base.");
       }
@@ -41,22 +43,24 @@ globalThis.Evaluacion = (() => {
       }));
     }
     base.aberturas.forEach(a => {
-      const convencional = ref.aberturas.find(x => x.tipo === a.tipo);
-      const vidrio = a.tipo === "puerta" && a.fraccionVidrio > 0 ? ref.aberturas.find(x => x.tipo === "ventana") : convencional;
+      const convencional = a.tipo==="puerta" ? ref.puerta : ref.ventana;
+      const vidrio = a.tipo === "puerta" && a.fraccionVidrio > 0 ? ref.ventana : convencional;
       Object.assign(a, { u: convencional.u, factorSolar: vidrio.factorSolar, sombra: convencional.sombra });
       a.sistemaAbertura="";
+      a.alcanceSolar="vidrio";
       a.vidrio=a.tipo==="ventana"?"simple":"personalizado";
       a.proteccion="Sin protección";
     });
-    for (const k of ["capacidad","uPiso","puentesWK","modoFrio","eficienciaFrio","modoCalor","eficienciaCalor"]) base[k] = ref[k];
+    Object.assign(base,ref.termicos);
     base.sistemaPiso="";
     base.nombreClima="Split convencional · supuesto";
-    base.luces.forEach(l => {
-      const referencia = ref.luces.find(x => Boolean(x.calor) === Boolean(l.calor));
-      l.potencia = referencia.potencia;
-      l.control = referencia.control;
-    });
-    Object.assign(base.acs, { eficiencia: ref.acs.eficiencia, solar: ref.acs.solar, energia: ref.acs.energia });
+    base.luces.forEach(l => Object.assign(l,ref.luz));
+    Object.assign(base.acs, ref.acs, {tipoACS:"ducha"});
+    for (const x of base.climas??[]) {
+      x.tecnologia="Convencional";
+      x.copFrio=Motor.rendimiento(ref.termicos.modoFrio,ref.termicos.eficienciaFrio);
+      x.copCalor=Motor.rendimiento(ref.termicos.modoCalor,ref.termicos.eficienciaCalor);
+    }
     return base;
   }
 
@@ -80,17 +84,32 @@ globalThis.Evaluacion = (() => {
   function escenarios(estado) {
     const p = estado.proyecto;
     const automatico = p.tipoComparacion === "fijo" && p.baseAutomatica;
-    const proyecto = { ...p, piso: p.piso ?? p.construida };
+    const multi=p.modoTermico==="ambientes";
+    const amb=multi?Zonas.areas(p,estado.propuesta):null;
+    const proyecto = { ...p, ...(amb ?? {piso:p.piso ?? (p.niveles===1?p.util:null)}) };
     const base = aplicarTransmitancias(automatico ? convencional(estado.propuesta, estado.biblioteca) : estado.base,estado.biblioteca);
+    const aplicarAire = escenario => {
+      if (escenario.aire && (!multi || proyecto.volumen>0)) {
+        Object.assign(escenario,Zonas.aire(escenario.aire, Motor.volumenProyecto(proyecto)||1,escenario));
+      }
+      return escenario;
+    };
     if (p.tipoComparacion !== "estrategia" || !p.ensayo) {
-      return { proyecto, base, propuesta: aplicarTransmitancias(estado.propuesta,estado.biblioteca) };
+      return { proyecto, base:aplicarAire(base), propuesta:aplicarAire(aplicarTransmitancias(estado.propuesta,estado.biblioteca)) };
     }
     const propuesta = clonar(base);
+    if (multi && p.ensayo.clave==="frio") throw new Error("En modo por ambientes elegí el COP de un equipo de zona.");
     const cambio = objetivo(propuesta,p.ensayo);
     if (!cambio) throw new Error("Elegí un elemento disponible para evaluar la estrategia.");
     cambio.elemento[cambio.campo] = p.ensayo.valor ?? cambio.elemento[cambio.campo];
-    return { proyecto, base, propuesta };
+    return { proyecto, base:aplicarAire(base), propuesta:aplicarAire(propuesta) };
   }
 
-  return { modos, ensayos, nuevoProyecto, escenarios, convencional, objetivo };
+  function calcular(estado,conjunto=escenarios(estado)) {
+    const {proyecto,base,propuesta}=conjunto;
+    const motor=proyecto.modoTermico==="ambientes"?Multizona:Motor;
+    return motor.comparar(proyecto,base,propuesta,estado.biblioteca,estado.clima);
+  }
+
+  return { modos, ensayos, nuevoProyecto, escenarios, convencional, objetivo, calcular };
 })();

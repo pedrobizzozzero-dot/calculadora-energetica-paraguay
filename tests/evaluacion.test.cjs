@@ -2,6 +2,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { Proyectos, Motor } = require("./cargar.cjs");
+require("../data/convencional");
+require("../src/zonas");
 require("../src/evaluacion");
 
 test("Luque V0.1 conserva los resultados registrados antes de la revisión", () => {
@@ -22,7 +24,7 @@ test("la base automática usa las superficies, aberturas y servicios de un proye
   d.propuesta.luces[0].potencia=12;
   d.propuesta.eficienciaFrio=4;
   let r=Evaluacion.escenarios(d);
-  assert.equal(r.proyecto.piso,65);
+  assert.equal(r.proyecto.piso,56);
   assert.equal(r.base.muros[0].sistema,"muro-base");
   assert.equal(r.base.muros[0].area,21);
   assert.equal(r.base.muros[0].azimut,270);

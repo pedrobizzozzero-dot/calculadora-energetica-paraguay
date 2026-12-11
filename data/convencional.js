@@ -11,3 +11,10 @@ globalThis.ConvencionalParaguay = {
   acs:{eficiencia:1,solar:0,energia:"electricidad"},
   aire:{higiene:0.30,infiltracion:0.45,mecanica:0},
 };
+
+globalThis.FichasAberturas = [
+  {nombre:"Ventana de vidrio simple · ejemplo",tipo:"ventana",u:5.7,factorSolar:0.8,alcanceSolar:"vidrio",fraccionVidrio:0.8,
+    fuente:"Hipótesis de la reconstrucción de Luque. Sustituir por ficha de producto.",estado:"ilustrativo"},
+  {nombre:"Puerta opaca · ejemplo",tipo:"puerta",u:3,factorSolar:0,alcanceSolar:"vidrio",fraccionVidrio:0,
+    fuente:"Hipótesis de la reconstrucción de Luque. Sustituir por ficha de producto.",estado:"ilustrativo"},
+];

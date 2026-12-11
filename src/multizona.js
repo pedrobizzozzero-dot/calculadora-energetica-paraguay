@@ -4,7 +4,7 @@ globalThis.Multizona = (() => {
   const suma=(a,f)=>a.reduce((t,x)=>t+f(x),0);
   const limitar=(x,min,max)=>Math.min(max,Math.max(min,x));
   const estadistica=()=>({frio:0,calor:0,electricidad:0,picoFrioW:0,picoCalorW:0,
-    horasInsatisfechas:0,noSatisfecho:0,desviacionMaxC:0,intercambio:0});
+    horasInsatisfechas:0,desviacionMaxC:0,intercambio:0});
 
   // M01–M03. Euler implícito: ecuaciones acopladas a temperatura de fin de paso.
   // La proyección local resuelve el termostato limitado como parte del balance.
@@ -12,16 +12,13 @@ globalThis.Multizona = (() => {
     const temperatura=datos.map(z=>z.t);
     const diagonal=datos.map((z,i)=>z.C/segundos+z.H+suma(enlaces[i],x=>x.H));
     const rhs=datos.map(z=>z.C/segundos*z.t+z.B);
-    const limites=datos.map((z,i)=>[
-      Number.isFinite(z.frioC) ? z.frioC-z.frioW/diagonal[i] : Infinity,
-      Number.isFinite(z.calorC) ? z.calorC+z.calorW/diagonal[i] : -Infinity,
-    ]);
+
     const libre=i=>(rhs[i]+suma(enlaces[i],l=>l.H*temperatura[l.j]))/diagonal[i];
     function termino(i) {
       const t=libre(i);
       const z=datos[i];
-      return t>z.frioC?Math.max(z.frioC,t-(z.frioC-limites[i][0])):
-        t<z.calorC?Math.min(z.calorC,t+(limites[i][1]-z.calorC)):t;
+      return t>z.frioC?Math.max(z.frioC,t-z.frioW/diagonal[i]):
+        t<z.calorC?Math.min(z.calorC,t+z.calorW/diagonal[i]):t;
     }
     let converge=false;
     for (let vuelta=0;vuelta<1000;vuelta++) {
@@ -150,7 +147,6 @@ globalThis.Multizona = (() => {
           const consumo=acum.consumo, m=acum.memoria, a=g.estadistica;
           a.frio+=frío; a.calor+=calor; a.electricidad+=fríoEl+calorEl;
           a.picoFrioW=Math.max(a.picoFrioW,-r.ideal); a.picoCalorW=Math.max(a.picoCalorW,r.ideal);
-          a.noSatisfecho+=kwh(Math.abs(r.ideal-r.W));
           if (r.desviacion>0.1) a.horasInsatisfechas+=1/pasos;
           a.desviacionMaxC=Math.max(a.desviacionMaxC,r.desviacion);
           a.intercambio+=kwh(r.intercambio);
@@ -204,6 +200,9 @@ globalThis.Multizona = (() => {
     const base=simular(p,a,b,c), propuesta=simular(p,z,b,c);
     const r=Motor.compararResultados(p,base,propuesta,c,true);
     r.version=version;
+    if (!a.muros.length&&!a.cubiertas.length&&p.piso===0) r.alertas.push("La base se configuró como recinto aislado del exterior.");
+    const sa=Zonas.areas(p,a), sz=Zonas.areas(p,z);
+    if (sa.climatizada!==sz.climatizada) r.alertas.push("La superficie climatizada difiere entre escenarios.");
     if ([base,propuesta].some(x=>x.zonas.some(y=>y.horasInsatisfechas>0))) {
       r.alertas.push("Hay horas con demanda sensible no satisfecha. Compará el servicio térmico antes de interpretar el ahorro.");
     }

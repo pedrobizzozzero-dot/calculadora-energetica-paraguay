@@ -12,8 +12,12 @@ globalThis.PlantillasActivas = {
     { nombre:"LED interior · 12 W", cantidad:1, potencia:12, perfil:"luzInterior", control:1, calor:1,
       fuente:"Manual de vivienda social, tabla 4.4. Verificar luz entregada.", estado:"ilustrativo" },
   ],
+  ventiladores: [
+    {nombre:"Ventilador de techo · ejemplo",potencia:45,cantidad:1,perfil:"ventilacionMecanica",
+      fuente:"Potencia ilustrativa. Verificar la placa del equipo.",estado:"ilustrativo"},
+  ],
   acs: [
-    { nombre:"Ducha eléctrica", eficiencia:1, solar:0, energia:"electricidad", fuente:"Supuesto del caso Luque.", estado:"supuesto fundamentado" },
-    { nombre:"Solar con respaldo eléctrico", eficiencia:1, solar:0.5, energia:"electricidad", fuente:"Escenario ilustrativo de aporte solar.", estado:"ilustrativo" },
+    { nombre:"Ducha eléctrica", tipoACS:"ducha", eficiencia:1, solar:0, energia:"electricidad", fuente:"Supuesto del caso Luque.", estado:"supuesto fundamentado" },
+    { nombre:"Solar con respaldo eléctrico", tipoACS:"solar", eficiencia:1, solar:null, energia:"electricidad", fuente:"Ingresar fracción útil documentada para el proyecto.", estado:"pendiente de verificación" },
   ],
 };

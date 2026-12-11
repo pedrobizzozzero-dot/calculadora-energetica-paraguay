@@ -14,11 +14,12 @@ globalThis.Proyectos = (() => {
     const d = typeof datos === "string" ? JSON.parse(datos) : datos;
     if (!d || d.formato !== "energia-py/proyecto" || d.esquema !== 1) throw new Error("Archivo de proyecto incompatible.");
     const estado = nuevo(d);
-    Motor.validarProyecto(estado.proyecto);
     Motor.validarBiblioteca(estado.biblioteca);
     Motor.validarClima(estado.clima);
-    Motor.validarEscenario(estado.base, estado.proyecto, estado.biblioteca);
-    Motor.validarEscenario(estado.propuesta, estado.proyecto, estado.biblioteca);
+    const {proyecto,base,propuesta}=globalThis.Evaluacion?.escenarios(estado) ?? estado;
+    Motor.validarProyecto(proyecto);
+    Motor.validarEscenario(base, proyecto, estado.biblioteca);
+    Motor.validarEscenario(propuesta, proyecto, estado.biblioteca);
     return { estado, motorOrigen: d.motor };
   }
   function abrirBiblioteca(texto) {

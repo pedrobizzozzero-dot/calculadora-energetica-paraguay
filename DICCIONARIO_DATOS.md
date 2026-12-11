@@ -47,7 +47,7 @@ Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativ
 | `proyecto.climaUbicacion` | Ubicación para la que se confirmó la estación. Cambiar texto de ciudad no sustituye el clima. |
 | `escenario.muros/cubiertas[].ambiente` | ID de recinto. Las aberturas siguen asociadas al muro y heredan recinto y orientación. |
 | `aberturas[].alcanceSolar` | `vidrio` aplica la fracción de vidrio. `conjunto` aplica el factor de ficha a toda la abertura. |
-| `cubiertas[].entretecho/factorEntretecho` | Condición del conjunto y multiplicador solar útil en presencias de entretecho. Usa U total ingresada. |
+| `cubiertas[].entretecho/factorEntretecho` | Condición del conjunto y multiplicador solar útil en presencias de entretecho. Usa U total ingresada. El campo de cielorraso es descriptivo; se representa mediante las capas del sistema. |
 | `escenario.particiones` | Origen/destino, área m², sistema o U, caudal bidireccional interior L/s. Una fila por superficie de contacto. |
 | `escenario.aire`, `aireAmbientes` | Ingreso exterior (directo o mecánico) e infiltración. Unidad L/s, m³/h o ren/h. Mínimo de diseño L/s solo informativo. La ficha de ambiente reemplaza aire general del recinto. |
 | `escenario.climas` | Equipo(s) por grupo, cantidad, BTU/h o kW, COP de frío/calor, horario de 24 h y consignas en °C. La tecnología se registra como información. |

@@ -285,12 +285,15 @@
   function climatizacionAmbientes() {
     const grupos=Zonas.agrupar(p());
     const areas=Zonas.areas(p(),e());
+    const equipoTotal=e().climas.reduce((a,x)=>a+x.cantidad,0);
+    const capacidadTotal=e().climas.reduce((a,x)=>a+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad),0)/1000;
     const filas=grupos.map(g=>{
       const lista=e().climas.filter(x=>x.zona===g.id);
       return [esc(g.nombre),esc(g.ambientes.map(a=>a.nombre).join(", ")),n(g.area,true),n(lista.reduce((a,x)=>a+x.cantidad,0)),
         n(lista.reduce((a,x)=>a+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad),0)/1000,true)];
     });
-    return tarjeta("Equipos por zona térmica", `<p data-area-hvac>Superficie climatizada ${n(areas.climatizada,true)} de ${n(areas.util,true)} m²</p>`
+    return tarjeta("Equipos por zona térmica", `<p data-area-hvac>Superficie climatizada ${n(areas.climatizada,true)} de ${n(areas.util,true)} m² (${n(100*areas.climatizada/areas.util,true)} %)</p>
+      <p class="bajada">${n(equipoTotal)} equipos · ${n(capacidadTotal,true)} kW térmicos nominales instalados</p>`
       + tabla(["Zona","Ambientes","Área útil (m²)","Equipos","Instalado (kW)"],filas)
       + editorElementos("climas","equipo de zona",(x,r,i)=>campos(r,[["nombre","Nombre del equipo"],
           ["zona","Zona térmica","", [["","Seleccionar zona"],...grupos.map(g=>[g.id,g.nombre])]],
@@ -457,7 +460,8 @@
         boton("ver-abertura",esc(a.nombre),"",`data-indice="${j}"`)).join(" ") : "ninguna"} ${boton("agregar-abertura-muro","+ Asociar abertura","",`data-indice="${i}"`)}</p>` : "")
       + (cubierta ? detalles("Proyección y entretecho", campo(ruta+".proyeccion","Proyección horizontal (m²)")+
         boton("calcular-faldon","Calcular superficie real","secundario",`data-lista="${ruta}"`)+
-        campos(ruta,[["entretecho","Condición del conjunto","",[["","Sin entretecho"],["ventilado","Entretecho ventilado"],["cerrado","Entretecho no ventilado"]]]])+
+        campos(ruta,[["cielorraso","Cielorraso (informativo)","Incluí sus capas en el sistema constructivo.",["No","Sí"]],
+          ["entretecho","Condición del conjunto","",[["","Sin entretecho"],["ventilado","Entretecho ventilado"],["cerrado","Entretecho no ventilado"]]]])+
         (x.entretecho?campo(ruta+".factorEntretecho","Factor solar efectivo (0–1)","Ingresá un factor justificado y una U equivalente. El entretecho no se simula como zona."): "")) : "")
       + desglose("Coeficientes avanzados", campos(ruta,[["hExterior","Transferencia exterior (W/m²·K)","Interviene en la ganancia solar opaca."],
         ["emisividad","Emisividad (0–1)","Informativa en esta versión."]]));
@@ -765,7 +769,7 @@
     const conSistemas = {azimut:0,area:0,hExterior:20,emisividad:0.9,ambiente};
     switch (ruta.split(".").at(-1)) {
       case "muros": return { ...conSistemas,absortancia:CasoLuque.base.muros[0].absortancia,sistema:sistemasPara("muro")[0]?.[0] ?? "",id:"m-"+Date.now(),nombre:"Muro "+(lista.length+1) };
-      case "cubiertas": return { ...conSistemas,absortancia:CasoLuque.base.cubiertas[0].absortancia,sistema:sistemasPara("cubierta")[0]?.[0] ?? "",nombre:"Cubierta "+(lista.length+1),pendiente:0,tipoCubierta:"Plana",entretecho:"",factorEntretecho:null,proyeccion:null };
+      case "cubiertas": return { ...conSistemas,absortancia:CasoLuque.base.cubiertas[0].absortancia,sistema:sistemasPara("cubierta")[0]?.[0] ?? "",nombre:"Cubierta "+(lista.length+1),pendiente:0,tipoCubierta:"Plana",cielorraso:"No",entretecho:"",factorEntretecho:null,proyeccion:null };
       case "aberturas":
         if (!e().muros.length) throw new Error("Agregá primero un muro exterior.");
         return {nombre:"Abertura "+(lista.length+1),muro:e().muros[0].id,tipo:"ventana",area:0,
@@ -850,6 +854,7 @@
       for (const c of x.cubiertas) {
         c.ambiente ??="";
         c.entretecho ??="";
+        c.cielorraso ??="No";
         c.factorEntretecho ??=null;
         c.proyeccion ??=null;
       }

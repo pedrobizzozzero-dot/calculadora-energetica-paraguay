@@ -33,3 +33,7 @@
 ## 2026-12-12 · Particiones experimentales
 
 Selector reversible por proyecto, memoria de masa, 16 escenarios EnergyPlus, controles de compatibilidad y análisis de energía virtual. Sin cambios en las ecuaciones de balance.
+
+## 2026-12-12 · Interfaz 0.4 experimental
+
+Cinco etapas, biblioteca y clima secundarios, estilo Paraguay GBC, sistemas comunes, matriz por orientación, WWR, asignaciones de equipos y comparación por medidas. Se preservan las ecuaciones y los casos históricos. Se incorpora la vivienda de 80 m², guía ilustrada sin conexión, PDF, recursos reproducibles y pruebas. Ver [informe](revision-tecnica/INTERFAZ-04.md).

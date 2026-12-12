@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es-PY">
 <head>
   <meta charset="utf-8">
@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Calculadora Energética Paraguay</title>
   <link rel="stylesheet" href="src/estilos.css">
-  <script defer src="src/unidades.js"></script>
+  <link rel="stylesheet" href="src/gbc.css"><script defer src="src/unidades.js"></script>
   <script defer src="src/solar.js"></script>
   <script defer src="src/motor.js"></script>
   <script defer src="data/clima/pettirossi.js"></script>
@@ -22,20 +22,21 @@
   <script defer src="src/proyectos.js"></script>
   <script defer src="src/evaluacion.js"></script>
   <script defer src="data/plantillas.js"></script>
+  <script defer src="src/fachadas.js"></script>
   <script defer src="src/ayuda.js"></script>
   <script defer src="src/interfaz.js"></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
   <aside class="lateral" id="lateral" aria-label="Navegación del proyecto">
-    <div class="marca"><span class="logo" aria-hidden="true">ϟ</span><div><strong>Energía Paraguay</strong><small>Calculadora de edificaciones</small></div></div>
+    <div class="marca"><img src="recursos/LOGO-PGBC.png" width="46" height="46" alt=""><div><strong>Paraguay GBC</strong><small>Calculadora energética</small></div></div>
     <nav id="navegacion"></nav>
-    <div class="lateral-pie"><span class="punto"></span><span>Versión 0.3 · Experimental</span></div>
+    <div class="lateral-pie"><span class="punto"></span><span>Versión 0.4 · Experimental</span></div>
   </aside>
   <div class="cuerpo">
     <header class="barra">
       <div class="migas"><button type="button" id="menu" class="solo-movil" aria-expanded="false" aria-controls="lateral" aria-label="Mostrar navegación">☰</button><span>Proyecto</span><span aria-hidden="true">/</span><strong id="miga">Datos generales</strong></div>
-      <div class="acciones">
+      <div class="acciones"><button type="button" data-accion="pagina" data-pagina="ayuda">Manual</button>
         <button type="button" data-accion="abrir">Abrir</button>
         <button type="button" data-accion="guardar">Guardar</button>
         <button type="button" class="primario" data-accion="exportar"><span aria-hidden="true">↓</span> <span>Exportar</span></button>
@@ -51,3 +52,4 @@
   <noscript>Activá JavaScript para ejecutar la calculadora.</noscript>
 </body>
 </html>
+

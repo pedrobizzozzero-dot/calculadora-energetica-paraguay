@@ -79,3 +79,7 @@ En Chromium se eligió una ficha desde Dormitorio 2, se comprobó su destino fre
 ## Contraste de particiones
 
 [16 simulaciones anuales y sensibilidad en Luque](revision-tecnica/PARTICIONES.md). Se conservan los resultados previos. Se verificaron 34 pruebas y el cambio reversible de modalidad en Chrome.
+
+## Ensayo de interfaz 0.4
+
+[Informe de pruebas, resultados y limitaciones](revision-tecnica/INTERFAZ-04.md). Los valores del ejemplo son controles de regresión y no constituyen validación externa.

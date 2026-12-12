@@ -61,3 +61,7 @@ V0.3 conserva el esquema JSON 1 y añade campos opcionales. El modo por ambiente
 ## Contactos térmicos
 
 `proyecto.modoParticiones` opcional para ambos escenarios por ambientes. `estandar` omite los contactos conservando los datos. `avanzada` utiliza las particiones existentes. Sin clave se mantienen los contactos registrados y, si no existen, las zonas son independientes.
+
+## Interfaz 0.4
+
+El objeto opcional patron de cada escenario identifica muro y cubierta por id de sistema y ventana y puerta por índice de ficha filtrada por tipo. marco es un texto opcional descriptivo. Sin patron se adoptan los primeros sistemas existentes o los de referencia y las primeras fichas. La matriz no duplica datos. Escribe en muros y aberturas, utilizando ambiente y muro como claves, área bruta en m² y azimut en grados antes del giro. El WWR informativo divide el área de ventanas completas por el área bruta y excluye las puertas del numerador. En el resumen opaco se descuentan ambos tipos de hueco.

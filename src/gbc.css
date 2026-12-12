@@ -1,0 +1,36 @@
+@font-face{font-family:Montserrat;src:url("../recursos/montserrat.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--oscuro:#061B15;--lima:#94BF26;--oliva:#35470d;--suave:#f6f7f1;--papel:#fff;--gap:12px;--radio:12px;--verde:#41630c;--verde2:#679310;--lateral:var(--oscuro);--base:#44665b;--claro:#eff6da;--linea:#dde4da;--tinta:var(--oscuro);background:white;font:15px Montserrat,"Segoe UI",sans-serif}
+.lateral{padding:20px 12px}.marca{padding:0 2px}.marca strong{font-size:1.04rem}.marca small{margin-top:3px;color:#d8dfd8}
+.lateral nav button{font-size:.84rem;padding:11px 7px;gap:8px;line-height:1.35;border-radius:var(--radio)}
+.lateral nav button small{margin-left:auto;color:#bfdf79}.lateral nav button[aria-current=page],button.primario{background:var(--lima);color:var(--oscuro);box-shadow:none;border-color:transparent;font-weight:700}
+button.primario:hover{background:#afd94a;color:var(--oscuro)}
+.lateral nav button[aria-current=page] *{color:var(--oscuro)}
+.icono{flex:0 0 23px;height:23px;display:grid;place-content:center;border:1px solid currentColor;border-radius:50%;font-size:.82rem;color:#c3df7e}
+.barra{background:var(--oscuro);min-height:64px;padding:10px clamp(12px,3vw,40px)}
+.barra .migas,.barra .migas strong{color:white}.barra button:not(.primario){background:transparent;color:white;border-color:#496058}
+.barra button:hover:not(.primario){background:#244236}
+main{max-width:1600px;padding-top:22px}h1{font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:-.035em}
+h2{font-size:1.05rem}.cabecera{margin-bottom:16px}.tarjeta{padding:16px 18px;box-shadow:none;border-radius:var(--radio)}
+.cifras,.kpis:not(.compactas){display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:var(--gap);margin:12px 0 17px}
+.kpi{background:var(--suave);border:none;padding:14px;text-align:center;box-shadow:none}
+.kpi strong,.kpi.destacado strong{color:var(--oliva);font-size:clamp(1.25rem,2vw,1.8rem);font-variant-numeric:tabular-nums}
+.kpi.destacado{background:#e4f1bd}.kpi .etiqueta{color:var(--oliva)}
+.linea-botones{gap:8px;margin-block:10px}.campos{gap:var(--gap);grid-template-columns:repeat(auto-fit,minmax(min(198px,100%),1fr))}
+input,select{max-width:100%;border-color:#c5d2bf}input:invalid{border-color:#be6135}input[readonly]{background:var(--suave)}
+th{background:var(--suave);color:var(--oliva)}td,th{vertical-align:middle;font-size:.83rem;padding:8px}
+td select{width:100%;min-width:175px!important}.celda{display:flex;align-items:center;min-width:90px}
+.celda input{min-width:66px!important;width:90px;font-variant-numeric:tabular-nums}
+.celda button{border:none;padding:6px;color:var(--verde)}.tabla{max-width:100%}
+.pista{font-size:.83rem;color:var(--verde);margin:10px 0}.pista summary{font-weight:600}
+.renglon{display:grid;grid-template-columns:1fr auto;gap:4px;margin:9px 0;font-size:.8rem}.renglon div{grid-column:1/-1;background:var(--suave);border-radius:5px;overflow:hidden}
+.renglon i{display:block;background:#265747;height:8px}.renglon i+i{background:var(--lima)}
+#medidas{max-width:730px}.tabs{margin:10px 0}details>summary{line-height:1.45}
+fieldset,.campos>*,.dos>*,.cuerpo{min-width:0}
+@media(max-width:1100px){.lateral nav button{font-size:.78rem}.marca strong{font-size:.9rem}.marca small{font-size:.67rem}.lateral nav button{padding-inline:5px}}
+@media(max-width:730px){.barra{min-height:56px}.barra .migas strong{display:none}.lateral{padding-top:68px}.barra .acciones{gap:4px}.acciones button{font-size:.74rem;padding:6px!important}.cifras,.kpis:not(.compactas){grid-template-columns:1fr 1fr;gap:6px}.kpi{padding:9px}.tarjeta{padding:12px}main{padding-inline:10px}.campos{grid-template-columns:1fr}.tabla td:first-child{position:sticky;left:0;background:white;max-width:110px;overflow-wrap:anywhere}.celda{min-width:84px}.kpi strong{font-size:1.35rem}.barra{padding-inline:8px}.barra .migas{gap:2px}}
+
+
+.leyenda-nav{font-size:.73rem;color:#cbd7d2;margin:7px auto}
+td input[type=text]{min-width:125px!important;width:100%}
+td select{min-width:125px!important}
+@media(max-width:730px){.tabla td:first-child:has(input){min-width:148px;position:static}.lateral{transition:none}}

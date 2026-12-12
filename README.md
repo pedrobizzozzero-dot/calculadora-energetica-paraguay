@@ -1,17 +1,31 @@
 # Calculadora Energética Paraguay
 
-**V0.3.1 experimental.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
+**Interfaz 0.4 experimental · motor 0.3.1.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
 
 ## Abrir y evaluar
 
-1. Extraé el ZIP y abrí **Calculadora.html** con Edge, Chrome o Firefox. En el ZIP de código, abrí **index.html** conservando las carpetas de datos y código.
-2. En **Datos generales**, creá un proyecto, elegí Pettirossi, Encarnación, Mariscal Estigarribia o tu estación importada y seleccioná el modelo térmico.
-3. En **Ambientes y envolvente**, registrá ambientes y vinculá muros, cubiertas y particiones. Asociá ventanas y puertas al muro exterior.
-4. En **Ventilación y climatización**, indicá el caudal exterior y la infiltración. Asigná equipos, turnos y consignas en la tarjeta del ambiente correspondiente. Los ambientes comunicados pueden compartir una zona térmica. Cargá luz, aparatos, ventiladores interiores y agua caliente en **Otros consumos**.
-5. En **Resultados y comparativa**, revisá energía, estrategias y, si corresponde, capacidad y horas en déficit. En **Casos de estudio**, abrí el Modelo U histórico o su reconstrucción experimental.
-6. Guardá en el navegador o exportá un respaldo JSON. La exportación de memoria mensual y resultados por zona usa CSV UTF‑8.
+Abrí [Calculadora-GBC.html](Calculadora-GBC.html) localmente o index.html conservando las carpetas. No se necesita servidor ni internet. En una sesión nueva se muestra el caso de 80 m². Guardá el trabajo antes de cargar otro caso.
 
-La operación es local con JavaScript activado. [Manual imprimible](manual-usuario.html) · [Memoria metodológica](METODOLOGIA.md) · [Informe de validación](VALIDACION.md) · [Paquete de revisión V0.3](revision-tecnica/REVISION_V0.3.md)
+1. **Datos generales** · Elegí Cargar vivienda de ejemplo o Nuevo proyecto. Confirmá ubicación, estación, ocupación y modalidad.
+2. **Sistemas constructivos** · Definí predeterminados para los elementos nuevos. En Biblioteca técnica se editan materiales y fichas.
+3. **Ambientes y envolvente** · Registrá áreas útiles y grupos. Completá la matriz por orientación, primero muros y luego huecos. Revisá cubierta y piso.
+4. **Sistemas activos** · Asigná equipos y turnos. Comprobá ventilación, iluminación, electrodomésticos y ACS.
+5. **Resultados** · Compará energía final, demanda por zona y horas fuera de consigna. Exportá el proyecto JSON y la memoria CSV.
+
+[Proyecto de 80 m²](casos/vivienda-80.json) · [Manual HTML](manual-usuario.html) · [PDF](Manual-Casa-80.pdf) · [Pruebas y límites](revision-tecnica/INTERFAZ-04.md) · [Memoria](METODOLOGIA.md) · [Validación](VALIDACION.md)
+
+### Reproducir la edición
+
+El navegador ejecuta solamente HTML, CSS y JS locales. La generación usa Node 20 o posterior. Las comprobaciones visuales opcionales necesitan Python, Playwright, Chrome y, para el PDF, PyMuPDF y Pillow. Ejecutá desde la raíz. Usá --capturas solo si querés regenerar las imágenes de la guía.
+
+    node --test tests/*.test.cjs
+    node scripts/ilustraciones.cjs
+    node scripts/empaquetar.cjs Calculadora-GBC.html
+    python scripts/probar-interfaz.py --capturas
+    node scripts/empaquetar.cjs Calculadora-GBC.html
+    python scripts/imprimir-manual.py
+
+El segundo empaquetado incorpora las capturas nuevas. Para probar sin cambiar recursos, ejecutá python scripts/probar-interfaz.py sin argumentos. La guía se mantiene en src/ayuda.js y los gráficos en scripts/ilustraciones.cjs.
 
 ## Datos y resultados
 

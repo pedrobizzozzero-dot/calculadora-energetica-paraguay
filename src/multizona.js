@@ -48,7 +48,7 @@ globalThis.Multizona = (() => {
     grupos.forEach((g,i)=>g.ambientes.forEach(a=>porId.set(a.id,i)));
     const u=Object.fromEntries(b.sistemas.map(s=>[s.id,Motor.transmitancia(s,b.materiales)]));
     const enlaces=grupos.map(()=>[]);
-    for (const x of e.particiones??[]) {
+    for (const x of Zonas.contactos(p,e)) {
       const i=porId.get(x.origen), j=porId.get(x.destino);
       if (i===j) continue;
       const H=(x.sistema?u[x.sistema]:x.u)*x.area+Unidades.kgAireM3*Unidades.cpAireJkgK*x.aireLs/1000;
@@ -214,6 +214,9 @@ globalThis.Multizona = (() => {
     const base=simular(p,a,b,c), propuesta=simular(p,z,b,c);
     const r=Motor.compararResultados(p,base,propuesta,c,true);
     r.version=version;
+    r.modoParticiones=Zonas.modalidad({proyecto:p,base:a,propuesta:z});
+    if (r.modoParticiones==="estandar" && [a,z].some(e=>e.particiones?.length))
+      r.alertas.push("Modo estándar: las particiones guardadas y su intercambio de aire están inactivos en ambos escenarios.");
     if (!a.muros.length&&!a.cubiertas.length&&p.piso===0) r.alertas.push("La base se configuró como recinto aislado del exterior.");
     const sa=Zonas.areas(p,a), sz=Zonas.areas(p,z);
     const distintas=(campo,tolerancia=0)=>base.zonas.some(x=>Math.abs(x[campo]-propuesta.zonas.find(y=>y.id===x.id)?.[campo])>tolerancia);
@@ -226,7 +229,7 @@ globalThis.Multizona = (() => {
       e.muros.map(x=>[x.id,x.ambiente,x.area,x.azimut]).sort(),
       e.cubiertas.map(x=>[x.ambiente,x.area,x.azimut,x.pendiente]).sort(),
       e.aberturas.map(x=>[x.muro,x.area]).sort(),
-      (e.particiones??[]).map(x=>[...[x.origen,x.destino].sort(),x.area]).sort(),
+      Zonas.contactos(p,e).map(x=>[...[x.origen,x.destino].sort(),x.area]).sort(),
     ]);
     if (distintas("capacidadW",1)) r.alertas.push("La capacidad instalada difiere por ambiente o zona compartida.");
     if (distintas("horasInsatisfechas",0.01)) r.alertas.push("Las horas fuera de consigna difieren entre escenarios; el servicio térmico puede ser desigual.");

@@ -57,3 +57,7 @@ Los estados de datos son publicado, calculado, supuesto fundamentado, ilustrativ
 | `resultado.*.zonas` | Demanda ideal anual `frioIdeal` y `calorIdeal`, energía entregada `frio` y `calor`, `electricidad`, capacidad, pico ideal `picoDemandaW` y horas programadas, de funcionamiento y fuera de consigna. Cada grupo comunicado reporta sus indicadores una vez. |
 
 V0.3 conserva el esquema JSON 1 y añade campos opcionales. El modo por ambientes guarda como versión de motor `experimental-0.3.0`. El proyecto global sigue aceptando entradas de V0.2, con la diferencia de piso cuando se omite su superficie.
+
+## Contactos térmicos
+
+`proyecto.modoParticiones` opcional para ambos escenarios por ambientes. `estandar` omite los contactos conservando los datos. `avanzada` utiliza las particiones existentes. Sin clave se mantienen los contactos registrados y, si no existen, las zonas son independientes.

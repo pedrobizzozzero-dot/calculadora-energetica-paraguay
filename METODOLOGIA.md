@@ -50,3 +50,7 @@ ho c_p q), con (q) de mezcla en m³/s. Se aplica el mismo H para los dos sentido
 - **M04, agregación.** Un conjunto de ambientes atendido por varios equipos aporta su área una vez. Las cargas internas generales se distribuyen según proporción de superficie útil y se agregan a nivel de vivienda. Las categorías, fuentes y meses se consolidan con el procedimiento de zona única. Las temperaturas del informe general se ponderan por superficie y los flujos de partición se informan por zona en CSV.
 
 Ejemplo de conservación: dos zonas adiabáticas con (C_1=C_2=90.000) J/K, (H_{12}=20) W/K y temperaturas 30 y 20 °C conservan media 25 °C. Tras 900 s, Euler implícito da 28,5714 y 21,4286 °C. La diferencia se divide por (1+2HDelta t/C). En el banco estacionario con termostatos se reprodujo EnergyPlus dentro de 0,02 % por recinto. [Banco reproducible](casos/banco-dos-zonas/README.md) · [Revisión](revision-tecnica/REVISION_V0.3.md)
+
+## Selección de contactos
+
+Estándar aplica M01 con conjunto de enlaces vacío entre zonas, sin separar ambientes agrupados. Avanzada conserva M01–M04 con enlaces definidos por el usuario. Ambas conservan la capacidad efectiva por área. [Justificación y limitaciones](revision-tecnica/PARTICIONES.md).

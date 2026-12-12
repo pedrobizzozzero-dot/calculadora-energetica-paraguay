@@ -151,3 +151,34 @@ test("JSON V0.3 preserva zonas y equipos y reabre archivos V0.2",()=>{
   assert.equal(original.motorOrigen,Motor.version);
   cerca(Evaluacion.calcular(original.estado).base.anual.total,3908.609720576931);
 });
+test("estándar conserva contactos sin exigirlos y permite volver al balance anterior",()=>{
+  const d=LuqueAmbientes();
+  assert.equal(Zonas.modalidad(d),"avanzada");
+  assert.equal(Evaluacion.nuevoProyecto().proyecto.modoParticiones,"estandar");
+  d.proyecto.modoParticiones="estandar";
+  const r=Evaluacion.calcular(d);
+  const copia=Proyectos.abrir(JSON.stringify(Proyectos.empaquetar(d))).estado;
+  assert.equal(copia.proyecto.modoParticiones,"estandar");
+  for (const k of ["base","propuesta"]) {
+    assert.deepEqual(copia[k].particiones,luque[k].particiones);
+    assert.ok(r[k].zonas.every(z=>z.intercambio===0));
+    assert.ok(r[k].residuoMaxW<1e-4);
+    delete d[k].particiones;
+  }
+  const sin=Evaluacion.calcular(d);
+  copia.proyecto.modoParticiones="avanzada";
+  const con=Evaluacion.calcular(copia);
+  for (const k of ["base","propuesta"]) {
+    cerca(r[k].anual.total,sin[k].anual.total);
+    cerca(con[k].anual.total,reconstruido[k].anual.total);
+    assert.ok(Math.abs(con[k].anual.total-r[k].anual.total)>1);
+  }
+});
+test("un contacto incompleto inactivo no bloquea el estándar",()=>{
+  const d=LuqueAmbientes();
+  d.propuesta.particiones=[{}];
+  d.proyecto.modoParticiones="estandar";
+  Zonas.validar(d.proyecto,d.propuesta,d.biblioteca);
+  d.proyecto.modoParticiones="avanzada";
+  assert.throws(()=>Zonas.validar(d.proyecto,d.propuesta,d.biblioteca),/distintos/);
+});

@@ -60,6 +60,14 @@ globalThis.Zonas = (() => {
     const cantidad=suma(equiposAmbiente(p,e,a).filter(instalado),x=>x.cantidad??0);
     return cantidad>1?"varios":cantidad===1?"individual":"sin";
   }
+  function modalidad(d) {
+    return d.proyecto.modoParticiones ?? ([d.base,d.propuesta].some(e=>e.particiones?.length)?"avanzada":"estandar");
+  }
+  function contactos(p,e) {
+    if (p.modoParticiones==="estandar") return [];
+    if (p.modoParticiones!=null && p.modoParticiones!=="avanzada") throw new Error("Modalidad de particiones desconocida.");
+    return e.particiones??[];
+  }
   function envolventeAmbiente(e,id) {
     const muros=e.muros.filter(x=>x.ambiente===id);
     const ids=new Set(muros.map(x=>x.id));
@@ -100,7 +108,7 @@ globalThis.Zonas = (() => {
       if (x.ambiente&&!ids.has(x.ambiente)) throw new Error(x.nombre+" tiene un ambiente inexistente.");
     }
     const pares=new Set();
-    for (const x of e.particiones??[]) {
+    for (const x of contactos(p,e)) {
       if (x.origen===x.destino||!ids.has(x.origen)||!ids.has(x.destino)) throw new Error("Elegí dos ambientes distintos para cada partición.");
       const clave=[x.origen,x.destino].sort().join("/")+"/"+String(x.nombre).trim().toLowerCase();
       if (pares.has(clave)) throw new Error("Partición duplicada: "+x.nombre);
@@ -152,7 +160,7 @@ globalThis.Zonas = (() => {
       aire(air,volumen(p.ambientes.find(x=>x.id===air.ambiente),p),e);
     }
   }
-  return {tipos,dias,capacidadesHabituales,unidadesFrio,unidadesAire,nuevaHabitacion,nuevoClima,nuevoAire,ren,capacidadW,copFrio,
+  return {modalidad,contactos,tipos,dias,capacidadesHabituales,unidadesFrio,unidadesAire,nuevaHabitacion,nuevoClima,nuevoAire,ren,capacidadW,copFrio,
     diasEquipo,diaSemana,instalado,activa,volumen,areaPiso,claveZona,agrupar,ambienteEquipo,zonaEquipo,equiposAmbiente,condicion,
     envolventeAmbiente,areas,aire,validar};
 })();

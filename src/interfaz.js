@@ -223,7 +223,7 @@
       p().ambientes.map((a,i)=>[esc(a.nombre),esc(a.tipo),control(ruta+"."+i+".area","Superficie de "+a.nombre),
         `<span data-vol-amb="${i}">${n(Zonas.volumen(a,p()),true)}</span>`,esc(a.grupo||a.nombre),
         esc(condiciones.find(([k])=>k===Zonas.condicion(p(),e(),a))?.[1]),
-        Object.entries(Zonas.envolventeAmbiente(e(),a.id)).map(([k,ls])=>`${ls.length} ${k}`).join(" · "),editarResumen(ruta,i)])) +
+        Object.entries(Zonas.envolventeAmbiente(e(),a.id)).filter(([k])=>k!=="particiones"||p().modoParticiones==="avanzada").map(([k,ls])=>`${ls.length} ${k}`).join(" · "),editarResumen(ruta,i)])) +
       editorElementos("ambientes","ambiente",(a,r,i)=>
         campos(r,[["nombre","Nombre"],["tipo","Tipo","",Zonas.tipos],["area","Área útil (m²)"],["altura","Altura (m)","Vacío usa altura general."],
           ["planta","Nivel (1 = planta baja)"],["ocupantes","Ocupantes","Vacío reparte los ocupantes sin asignar por área."],
@@ -404,7 +404,11 @@
         ${boton("pagina","Consultar clima","", 'data-pagina="clima"')}</div>`) +
       tarjeta("Modelo térmico",campo("proyecto.modoTermico","Modalidad","",[
         ["ambientes","Por ambientes"],["global","Simplificada · una zona"]])
-        + `<p class="bajada">${multi()?"El balance calcula el intercambio entre zonas y limita la energía entregada a la capacidad disponible."
+        + (multi()?campo("proyecto.modoParticiones","Particiones interiores","Se aplica a la base y la propuesta. Podés cambiar sin borrar contactos.",[
+          ["estandar","Estándar · zonas independientes"],["avanzada","Avanzada · intercambio entre zonas"]]):"")
+        + `<p class="bajada">${multi()?(p().modoParticiones==="estandar"
+          ?"Experimental. Cada zona conserva su masa efectiva, envolvente y equipos. Si hay puertas abiertas o climatización parcial, contrastá con la modalidad avanzada."
+          :"En Ambientes y envolvente podés vincular zonas mediante paredes y caudales de aire. Cada grupo sigue compartiendo una temperatura.")
         :"Representa la vivienda como una zona. Para climatización parcial prorratea por superficie y usa capacidad ideal."}</p>`) +
       tarjeta("Caso de comparación", campo("proyecto.tipoComparacion","¿Cómo querés comparar?","",modos)
         + `<p class="bajada">${baseAuto() ? "La base sigue las áreas, orientaciones, ocupación y horarios de la propuesta. Usa supuestos convencionales provisionales de construcción, iluminación y eficiencia de equipos."
@@ -520,10 +524,10 @@
       tarjeta("Cubiertas",editorElementos("cubiertas","cubierta",(x,r,i)=>opaco(x,r,i,true)),
         "Cargá un faldón por superficie y ambiente. Una losa plana usa 0°. Distribuí su área entre ambientes.") +
       `<div id="aberturas">${tarjeta("Ventanas y puertas exteriores",editorElementos("aberturas","abertura",abertura))}</div>` +
-      (multi()?particiones():"") +
+      (multi() && p().modoParticiones==="avanzada"?particiones():"") +
       tarjeta("Pisos y masa térmica",campos(escenario,[["sistemaPiso","Sistema de piso (opcional)","",[["","U efectiva ingresada"],...sistemasPara("piso",e().sistemaPiso)]],
         ["uPiso","U efectiva al terreno (W/m²·K)","Aproximación editable."]]) +
-        desglose("Masa térmica, puentes y entorno", campos(escenario,[["capacidad","Capacidad efectiva (kJ/m²·K)","Supuesto de calor almacenado."],
+        desglose("Masa térmica, puentes y entorno", campos(escenario,[["capacidad","Capacidad efectiva (kJ/m²·K)","Incluye aire, mobiliario y masa interior efectiva por m² de piso. Evitá sumarla dos veces."],
           ["puentesWK","Puentes térmicos (W/K)","Cero los omite del balance."]])+campo("proyecto.albedo","Albedo del entorno","Fracción solar reflejada por el entorno.")))) +
       boton("pagina","Continuar a ventilación y climatización →","primario",'data-pagina="climatizacion"');
   }
@@ -874,6 +878,7 @@
     d.proyecto.tipologia ??= "Vivienda unifamiliar";
     d.proyecto.modoTermico ??= "global";
     d.proyecto.ambientes ??= [];
+    d.proyecto.modoParticiones ??= Zonas.modalidad(d);
     d.biblioteca.convencional ??= structuredClone(ConvencionalParaguay);
     d.biblioteca.aberturas ??= structuredClone(FichasAberturas);
     for (const x of [d.base,d.propuesta]) {
@@ -1019,6 +1024,7 @@
     const filas=[
       ["Ocupación y consignas generales",servicios,servicios],
       ...(datos.modoTermico==="ambientes"?[
+        ["Particiones interiores",...[base,z].map(s=>datos.modoParticiones==="estandar"?"Estándar · sin intercambio":"Avanzada · "+(s.particiones?.length??0)+" contactos")],
         ["Área climatizada (m²)",n(Zonas.areas(datos,base).climatizada,true),n(Zonas.areas(datos,z).climatizada,true)],
         ["Equipos y horarios por ambiente",...[base,z].map(s=>s.climas.filter(Zonas.instalado).map(x=>
           esc(Zonas.ambienteEquipo(datos,x)?.nombre)+" · "+esc(x.nombre)+" · "+n(x.cantidad,true)+" × "+n(x.capacidad,true)+" "+esc(x.unidad)+
@@ -1412,6 +1418,7 @@
       if (ruta==="proyecto.ensayo.indice") valor=Number(valor);
       const anterior=get(ruta);
       set(ruta,valor);
+      if (ruta==="proyecto.modoParticiones") { actualizarVista(); return; }
       panel.querySelectorAll(`[data-ruta="${ruta}"]`).forEach(otro=>{if (otro!==el) otro.value=el.value;});
       if (ruta.includes(".climas.") && ruta.endsWith(".unidad")) {
         const x=get(ruta.slice(0,-7));

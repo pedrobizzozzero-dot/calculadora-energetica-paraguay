@@ -35,3 +35,7 @@ La tabla corresponde al motor global y se reprodujo con igualdad exacta. La dife
 - El [banco de dos zonas](casos/banco-dos-zonas/README.md) describe la corrida estacionaria en EnergyPlus y cómo reproducirla.
 - La carpeta [EnergyPlus](casos/vivienda-urbana-luque/energyplus/README.md) contiene los archivos y comandos de comprobación independiente.
 - [Diccionario](DICCIONARIO_DATOS.md) · [Factibilidad](FACTIBILIDAD.md) · [Fuentes](FUENTES.md) · [Cambios](CHANGELOG.md)
+
+## Particiones experimentales
+
+En Datos generales → Por ambientes, elegí Estándar o Avanzada. [Ensayos, límites y reproducción](revision-tecnica/PARTICIONES.md).

@@ -20,7 +20,7 @@ globalThis.Evaluacion = (() => {
     Object.assign(d.proyecto, {
       nombre: "Nueva vivienda", ubicacion: "", zona: "Por identificar",
       tipologia: "Vivienda unifamiliar", tipoComparacion: "fijo", baseAutomatica: true,
-      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined, modoTermico:"ambientes",ambientes:[],
+      construida: null, util: null, climatizada: null, piso: null, ensayo: undefined, modoTermico:"ambientes",modoParticiones:"estandar",ambientes:[],
     });
     if (!predeterminados) d.propuesta=clonar(d.base);
     for (const k of ["muros","cubiertas","aberturas","particiones","climas","aireAmbientes"]) d.propuesta[k] = [];

@@ -29,3 +29,7 @@
 - El cálculo final usa los consumos declarados de heladera, cocina y televisor del Anexo 13. La decisión de trasladar la misma demanda de esos equipos a ambas variantes se registró como hipótesis.
 - Se agregaron validaciones matemáticas, sensibilidad univariable, memoria mensual y cuatro corridas de EnergyPlus como comprobación cruzada.
 - Línea base de resultados calculados de la versión en [RESULTADOS_CASO_MANUAL.csv](revision-tecnica/RESULTADOS_CASO_MANUAL.csv).
+
+## 2026-12-12 · Particiones experimentales
+
+Selector reversible por proyecto, memoria de masa, 16 escenarios EnergyPlus, controles de compatibilidad y análisis de energía virtual. Sin cambios en las ecuaciones de balance.

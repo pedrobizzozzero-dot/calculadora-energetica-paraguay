@@ -11,7 +11,7 @@ globalThis.Evaluacion = (() => {
     sombra: ["Factor de sombreado de una abertura", "aberturas", "sombra"],
     vidrio: ["Factor solar de una abertura", "aberturas", "factorSolar"],
     luz: ["Potencia de una luminaria (W)", "luces", "potencia"],
-    suelo: ["Transmitancia de piso (W/m²·K)", "uPiso"],
+    suelo: ["Transmitancia de piso (W/(m²·K))", "uPiso"],
     acs: ["Fracción solar de agua caliente", "acs", "solar"],
   };
 
@@ -36,7 +36,7 @@ globalThis.Evaluacion = (() => {
     const base = clonar(propuesta);
     for (const [clave, plantilla] of [["muros",ref.muro],["cubiertas",ref.cubierta]]) {
       if (base[clave].length && !biblioteca.sistemas.some(x => x.id === plantilla.sistema)) {
-        throw new Error("Falta el sistema convencional de " + clave + " en la biblioteca. Restauralo o personalizá la base.");
+        throw new Error("Falta el sistema convencional de " + clave + " en la biblioteca. Restaurar el sistema o personalizar el caso convencional.");
       }
       base[clave].forEach(superficie => Object.assign(superficie, {
         sistema: plantilla.sistema, absortancia: plantilla.absortancia, hExterior: plantilla.hExterior, emisividad: plantilla.emisividad,
@@ -53,11 +53,12 @@ globalThis.Evaluacion = (() => {
     });
     Object.assign(base,ref.termicos);
     base.sistemaPiso="";
-    base.nombreClima="Split convencional · supuesto";
+    base.nombreClima="Equipo dividido convencional · supuesto";
     base.luces.forEach(l => Object.assign(l,ref.luz));
     Object.assign(base.acs, ref.acs, {tipoACS:"ducha"});
     for (const x of base.climas??[]) {
       x.tecnologia="Convencional";
+      x.nombre=base.nombreClima;
       x.copFrio=Motor.rendimiento(ref.termicos.modoFrio,ref.termicos.eficienciaFrio);
       x.copCalor=Motor.rendimiento(ref.termicos.modoCalor,ref.termicos.eficienciaCalor);
       x.unidadFrio="COP";
@@ -101,9 +102,9 @@ globalThis.Evaluacion = (() => {
       return { proyecto, base:aplicarAire(base), propuesta:aplicarAire(aplicarTransmitancias(estado.propuesta,estado.biblioteca)) };
     }
     const propuesta = clonar(base);
-    if (multi && p.ensayo.clave==="frio") throw new Error("En modo por ambientes elegí el COP de un equipo de zona.");
+    if (multi && p.ensayo.clave==="frio") throw new Error("En modo por ambientes seleccionar el COP de un equipo de zona.");
     const cambio = objetivo(propuesta,p.ensayo);
-    if (!cambio) throw new Error("Elegí un elemento disponible para evaluar la estrategia.");
+    if (!cambio) throw new Error("Seleccionar un elemento disponible para evaluar la estrategia.");
     if (p.ensayo.clave==="frioZona" && p.ensayo.valor!=null) {
       cambio.elemento.unidadFrio="COP";
       cambio.elemento.eficienciaFrio=p.ensayo.valor;

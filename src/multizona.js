@@ -4,7 +4,7 @@ globalThis.Multizona = (() => {
   const suma=(a,f)=>a.reduce((t,x)=>t+f(x),0);
   const limitar=(x,min,max)=>Math.min(max,Math.max(min,x));
   const estadistica=()=>({frio:0,calor:0,electricidad:0,picoFrioW:0,picoCalorW:0,
-    horasInsatisfechas:0,desviacionMaxC:0,intercambio:0,frioIdeal:0,calorIdeal:0,picoDemandaW:0,horasProgramadas:0,horasFuncionamiento:0});
+    noSatisfecha:0,horasInsatisfechas:0,desviacionMaxC:0,intercambio:0,frioIdeal:0,calorIdeal:0,picoDemandaW:0,horasProgramadas:0,horasFuncionamiento:0});
 
   // M01–M03. Euler implícito: ecuaciones acopladas a temperatura de fin de paso.
   // La proyección local resuelve el termostato limitado como parte del balance.
@@ -30,7 +30,7 @@ globalThis.Multizona = (() => {
       }
       if (diferencia<1e-10) {converge=true;break;}
     }
-    if (!converge) throw new Error("El balance por zonas no convergió. Revisá superficies, masa y caudales.");
+    if (!converge) throw new Error("El balance por zonas no convergió. Revisar superficies, masa y caudales.");
     return datos.map((z,i)=>{
       const t=temperatura[i];
       const sinHVAC=libre(i);
@@ -161,6 +161,8 @@ globalThis.Multizona = (() => {
           if (d.frioW>0||d.calorW>0) a.horasProgramadas+=1/pasos;
           if (Math.abs(r.W)>0.01) a.horasFuncionamiento+=1/pasos;
           a.picoFrioW=Math.max(a.picoFrioW,-r.ideal); a.picoCalorW=Math.max(a.picoCalorW,r.ideal);
+          // Solo registro posterior al balance. Diferencias positivas por servicio e intervalo entre trayectorias.
+          a.noSatisfecha+=Math.max(0,kwh(Math.max(0,-ideal.W))-frío)+Math.max(0,kwh(Math.max(0,ideal.W))-calor);
           if (r.desviacion>0.1) a.horasInsatisfechas+=1/pasos;
           a.desviacionMaxC=Math.max(a.desviacionMaxC,r.desviacion);
           a.intercambio+=kwh(r.intercambio);
@@ -238,7 +240,7 @@ globalThis.Multizona = (() => {
     if (geometria(a)!==geometria(z)) r.alertas.push("La geometría de uno o más elementos asociados a ambientes difiere entre escenarios.");
     if (sa.climatizada!==sz.climatizada) r.alertas.push("La superficie climatizada difiere entre escenarios.");
     if ([base,propuesta].some(x=>x.zonas.some(y=>y.horasInsatisfechas>0))) {
-      r.alertas.push("Hay horas con demanda sensible no satisfecha. Compará el servicio térmico antes de interpretar el ahorro.");
+      r.alertas.push("Hay horas con demanda sensible no satisfecha. Comparar el servicio térmico antes de interpretar el ahorro.");
     }
     return r;
   }

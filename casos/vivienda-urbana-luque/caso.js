@@ -17,7 +17,7 @@ globalThis.CasoLuque = (() => {
     ventilacionMecanica: hora(h => h >= 18 && h < 23 ? 1 : 0),
   };
   const proyecto = {
-    id: "luque-modelo-u", nombre: "Vivienda urbana Modelo U", ubicacion: "Luque, Paraguay",
+    id: "luque-modelo-u", nombre: "Vivienda urbana histórica", ubicacion: "Luque, Paraguay",
     zona: "Zona 3 · Húmeda cálida", construida: 50.42, util: 45,
     climatizada: 39, personas: 4, niveles: 1, altura: 2.7, volumen: null,
     rotacion: 0, piso: 50.42, tarifa: null, inversion: null, mantenimiento: 0,
@@ -67,10 +67,10 @@ globalThis.CasoLuque = (() => {
   const ficha = [
     ["General","Área construida 50,42 m²; 4 ocupantes; 25/18 °C; zona 3","Publicado","MAN págs. 175, 181, 199; Luque tabla 4.7."],
     ["Geometría","Muros, aberturas, inclinación, azimut y áreas útiles","Estimado","Lectura a escala de fig. 2.28, más simplificación rectangular. Norte supuesto."],
-    ["Construcción","U eficiente de muro y cubierta; EPS 50 mm","Publicado","MAN tabla 3.4. Resistencia residual calculada a partir del U."],
-    ["Construcción","U base y absortancias","Supuesto fundamentado","MAN pág. 114, estrategias de zona 3 como sustituto; revisar especificaciones efectivas."],
+    ["Construcción","U eficiente de muro y cubierta; EPS 50 mm","Publicado","Manual de vivienda social, tabla 3.4. Resistencia residual calculada a partir del U."],
+    ["Construcción","U base y absortancias","Supuesto fundamentado","Manual de vivienda social, pág. 114, estrategias de zona 3 como sustituto; revisar especificaciones efectivas."],
     ["Operación","Presencia, sueño y horarios","Supuesto fundamentado","Tabla 4.2 interpretada por intervalos; climatización y aparatos según horarios supuestos."],
-    ["Equipos","Heladera 19,8, inducción 90 y TV 11,52 kWh/mes","Publicado","MAN Anexo 13 para la alternativa. Se aplican a ambos escenarios como supuesto de servicio equivalente."],
+    ["Equipos","Heladera 19,8, inducción 90 y TV 11,52 kWh/mes","Publicado","Manual de vivienda social, anexo 13 para la alternativa. Se aplican a ambos escenarios como supuesto de servicio equivalente."],
     ["Aire y sistemas","Caudales, COP, ACS, masa, suelo y sombras","Supuesto fundamentado","Tabla 4.4 identifica tipos; no publica estos parámetros efectivos del modelo."],
     ["Clima","Pettirossi TMYx 2007–2021","Publicado","Climate.OneBuilding, edición 2026; distinto archivo de la simulación original."],
     ["Tarifa","Tarifa e inversión","Pendiente","Ingresar según caso. Sin valores comerciales precargados."],

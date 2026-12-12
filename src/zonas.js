@@ -83,13 +83,13 @@ globalThis.Zonas = (() => {
   }
   function aire(ingreso,vol,legado) {
     if (!ingreso||ingreso.tipo==="legado") return {higiene:legado.higiene,mecanica:legado.mecanica,infiltracion:legado.infiltracion};
-    if (!["directa","mecanica"].includes(ingreso.tipo)) throw new Error("Elegí cómo se suministra el aire exterior.");
+    if (!["directa","mecanica"].includes(ingreso.tipo)) throw new Error("Seleccionar cómo se suministra el aire exterior.");
     const ach=ren(ingreso.caudal,ingreso.unidad,vol);
     return {higiene:ingreso.tipo==="directa"?ach:0,mecanica:ingreso.tipo==="mecanica"?ach:0,
       infiltracion:ren(ingreso.infiltracion,ingreso.unidadInf,vol)};
   }
   function validar(p,e,b) {
-    if (!p.ambientes?.length||p.ambientes.length>30) throw new Error("Registrá entre 1 y 30 ambientes completos.");
+    if (!p.ambientes?.length||p.ambientes.length>30) throw new Error("Registrar entre 1 y 30 ambientes completos.");
     const ids=new Set();
     for (const x of p.ambientes) {
       if (!x.nombre?.trim()||!x.id||ids.has(x.id)) throw new Error("Cada ambiente requiere un nombre y una identidad única.");
@@ -99,7 +99,7 @@ globalThis.Zonas = (() => {
       numero(x.planta,1,p.niveles,x.nombre+" · nivel");
       if (!Number.isInteger(x.planta)) throw new Error(x.nombre+" requiere un nivel entero.");
       numero(areaPiso(x),0,x.area,x.nombre+" · piso sobre terreno");
-      if (x.planta>1 && areaPiso(x)>0) throw new Error(x.nombre+" está sobre planta baja. Revisá el piso sobre terreno.");
+      if (x.planta>1 && areaPiso(x)>0) throw new Error(x.nombre+" está sobre planta baja. Revisar el piso sobre terreno.");
       if (x.ocupantes!=null) numero(x.ocupantes,0,500,x.nombre+" · ocupantes");
       if (x.perfil!=="residencial"&&!Object.hasOwn(p.perfiles,x.perfil)) throw new Error(x.nombre+" requiere un perfil válido.");
     }
@@ -109,7 +109,7 @@ globalThis.Zonas = (() => {
     }
     const pares=new Set();
     for (const x of contactos(p,e)) {
-      if (x.origen===x.destino||!ids.has(x.origen)||!ids.has(x.destino)) throw new Error("Elegí dos ambientes distintos para cada partición.");
+      if (x.origen===x.destino||!ids.has(x.origen)||!ids.has(x.destino)) throw new Error("Seleccionar dos ambientes distintos para cada partición.");
       const clave=[x.origen,x.destino].sort().join("/")+"/"+String(x.nombre).trim().toLowerCase();
       if (pares.has(clave)) throw new Error("Partición duplicada: "+x.nombre);
       pares.add(clave);
@@ -127,16 +127,16 @@ globalThis.Zonas = (() => {
       configurados.add(x.id);
       if (!instalado(x)) continue;
       if (!["BTU/h","kW"].includes(x.unidad)||!["frio","ambos"].includes(x.modo)) throw new Error("Unidad o modo HVAC desconocido.");
-      if (x.capacidad==null) throw new Error(x.nombre+" · ingresá la capacidad térmica.");
+      if (x.capacidad==null) throw new Error(x.nombre+" · ingresar la capacidad térmica.");
       numero(x.capacidad,0.01,x.unidad==="kW"?500:1700000,"Capacidad térmica");
       numero(x.cantidad,1,100,"Cantidad de equipos");
       if (!Number.isInteger(x.cantidad)) throw new Error("Cantidad de equipos debe ser entera.");
       numero(x.inicio,0,23,"Inicio del equipo");
       numero(x.horas,0,24,"Horas del equipo");
-      if (![x.inicio,x.horas].every(Number.isInteger)) throw new Error("Usá horas enteras en los horarios HVAC.");
+      if (![x.inicio,x.horas].every(Number.isInteger)) throw new Error("Usar horas enteras en los horarios HVAC.");
       const dias=diasEquipo(x);
       if (!Array.isArray(dias)||new Set(dias).size!==dias.length||dias.some(y=>!Number.isInteger(y)||y<0||y>6)) {
-        throw new Error("Revisá los días de funcionamiento de "+x.nombre+".");
+        throw new Error("Revisar los días de funcionamiento de "+x.nombre+".");
       }
       if (x.potenciaNominal!=null) numero(x.potenciaNominal,0,500,"Potencia eléctrica nominal");
       if (!unidadesFrio.includes(x.unidadFrio??"COP")) throw new Error("Unidad de eficiencia de frío desconocida.");
@@ -148,14 +148,14 @@ globalThis.Zonas = (() => {
       const noCoincide=y=>x.frioC!==y.frioC||(x.modo==="ambos"&&y.modo==="ambos"&&x.calorC!==y.calorC);
       const simultaneos=y=>Array.from({length:168},(_,i)=>i).some(i=>activa(x,i%24,Math.floor(i/24))&&activa(y,i%24,Math.floor(i/24)));
       if (otra.some(y=>noCoincide(y)&&simultaneos(y))) {
-        throw new Error("Unificá las consignas de los equipos que operan simultáneamente en la misma zona.");
+        throw new Error("Unificar las consignas de los equipos que operan simultáneamente en la misma zona.");
       }
       otra.push(x);
       consignas.set(zona,otra);
     }
     const asignados=new Set();
     for (const air of e.aireAmbientes??[]) {
-      if (!ids.has(air.ambiente)||asignados.has(air.ambiente)) throw new Error("Asigná como máximo una ficha de aire exterior por ambiente existente.");
+      if (!ids.has(air.ambiente)||asignados.has(air.ambiente)) throw new Error("Asignar como máximo una ficha de aire exterior por ambiente existente.");
       asignados.add(air.ambiente);
       aire(air,volumen(p.ambientes.find(x=>x.id===air.ambiente),p),e);
     }

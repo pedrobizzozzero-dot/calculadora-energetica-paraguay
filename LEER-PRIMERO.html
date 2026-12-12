@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisión independiente · Evaluación energética de viviendas en Paraguay</title>
+<style>
+@font-face{font-family:Montserrat;src:url('recursos/montserrat.woff2')}
+*{box-sizing:border-box}body{background:#f3f6ef;color:#17352e;font:16px/1.6 Montserrat,Arial,sans-serif;margin:0}
+header{background:#041d16;color:white;border-bottom:6px solid #9bc12b}
+main,header div{max-width:1010px;margin:auto;padding:32px 5%}main{background:white}
+h1{font-size:clamp(26px,4vw,38px)}h1,h2,h3{line-height:1.24}h2{margin:38px 0 16px;border-top:1px solid #afc87d;padding-top:18px}
+a{color:#205e47;font-weight:bold;text-underline-offset:.17em}header a{color:#d5f57c}
+aside,pre{padding:16px;background:#f3f6ef;border-left:3px solid #8bb21a}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}li{margin:10px 0}code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;padding:9px;border-bottom:1px solid #dae4ce}td:first-child,th:first-child{text-align:left}th{background:#164332;color:white}
+@media(max-width:620px){table{display:block;overflow:auto}}@media print{h2,h3{break-after:avoid}table,aside,pre{break-inside:avoid}body{font-size:11pt}header,main,header div{padding:0;color:#17352e;background:white}header a{color:#205e47}}
+</style>
+<header><div>PARAGUAY GBC　 /　 REVISIÓN TÉCNICA INDEPENDIENTE
+<h1>Calculadora energética para viviendas en Paraguay</h1>
+<p>Edición experimental 0.5 · Modelo 0.3.1 · 12 de diciembre de 2026</p>
+<a href="Calculadora-GBC.html">Abrir la calculadora sin conexión →</a></div></header>
+<main><h2>Resumen ejecutivo</h2>
+<p>La herramienta estima energía final anual a partir de la envolvente, la ocupación, los sistemas y el clima. Permite comparar estrategias residenciales durante el diseño. La evaluación térmica considera cargas sensibles. La referencia convencional es provisional.</p>
+<table><thead><tr><th>Caso</th><th>Convencional<br>kWh/año</th><th>Propuesta<br>kWh/año</th><th>Reducción</th></tr></thead>
+<tbody><tr><td>Ejercicio didáctico de 80 m²</td><td>5352,60</td><td>3993,37</td><td>25,39 %</td></tr>
+<tr><td>Luque · zona única</td><td>3908,61</td><td>3016,71</td><td>22,82 %</td></tr>
+<tr><td>Luque · reconstrucción por ambientes</td><td>3787,91</td><td>2982,49</td><td>21,26 %</td></tr>
+<tr><td>Luque · publicación de referencia [1], tabla 4.3</td><td>5318</td><td>3311</td><td>37,74 %</td></tr></tbody></table>
+<p>La última fila reproduce datos externos y calcula la reducción con los totales publicados. En Luque cambian geometría efectiva, condiciones de operación y representación del terreno entre modelos. Las diferencias no se atribuyen exclusivamente a la zonificación.</p>
+<aside>En la vivienda de 80 m², la climatización abarca 64 m². Con las mismas 10 220 horas-zona programadas se registran 687,25 y 606,50 horas-zona fuera de consigna. La diferencia de 1359,22 kWh/año se calcula antes del redondeo. No se ha demostrado equivalencia de servicio ni calibración con mediciones.</aside>
+<h2>Índice general</h2>
+<ol>
+<li><a href="manual-usuario.html">Manual de usuario</a> · <a href="manual-usuario.pdf">PDF</a>. Preparación, carga de datos, lectura de resultados, advertencias y exportación.</li>
+<li><a href="guia-aplicacion.html">Guía práctica de evaluación energética de viviendas</a> · <a href="guia-aplicacion.pdf">PDF</a>. Los capítulos 1 a 9 describen la planta y el cómputo. Los capítulos 10 a 14 detallan horarios, caso convencional, resultados y comparabilidad.</li>
+<li><a href="memoria-validacion.html">Memoria metodológica e informe de validación</a> · <a href="memoria-validacion.pdf">PDF</a>. Los capítulos 1 a 6 desarrollan el balance. Los capítulos 7 a 10 precisan hipótesis, sistemas y servicio. Los capítulos 11 a 13 examinan las discrepancias y las pruebas pendientes.</li>
+<li><a href="documentacion/glosario.html">Glosario</a> y <a href="documentacion/referencias.html">referencias bibliográficas</a>. Anexos comunes. Los números entre corchetes identifican las fuentes.</li>
+<li><a href="DICCIONARIO_DATOS.md">Diccionario de datos</a> y <a href="documentacion/ecuaciones.csv">matriz de ecuaciones</a>. Identificadores de los archivos, unidades, expresiones, controles y correspondencia con la memoria. El diccionario se puede leer como texto.</li>
+<li><a href="casos/vivienda-80.json">Proyecto importable de 80 m²</a>. Contiene la serie climática. Las tablas de <a href="documentacion/datos/perfiles.csv">24 horas</a>, <a href="documentacion/datos/servicio.csv">servicio por zona</a> y <a href="documentacion/datos/mensual.csv">energía mensual</a> permiten verificar el ejercicio.</li>
+<li>Datos efectivos y resultados completos en formato estructurado. Abrir cada par con un lector de texto. Solo el proyecto del punto anterior se importa en la aplicación.
+<ul>
+<li>Vivienda didáctica · <a href="documentacion/datos/vivienda80-entradas.json">Entradas</a> · <a href="documentacion/datos/vivienda80-resultados.json">Resultados</a></li>
+<li>Luque en zona única · <a href="documentacion/datos/luque-unica-entradas.json">Entradas</a> · <a href="documentacion/datos/luque-unica-resultados.json">Resultados</a></li>
+<li>Luque por ambientes · <a href="documentacion/datos/luque-zonas-entradas.json">Entradas</a> · <a href="documentacion/datos/luque-zonas-resultados.json">Resultados</a></li>
+</ul></li>
+<li><a href="revision-tecnica/CONTROL-05.md">Registro de modificaciones y comprobaciones</a>. Alcance de esta revisión, controles de regresión y cuestiones que requieren una decisión técnica posterior.</li></ol>
+<h2>Hipótesis y puntos de contraste</h2>
+<p>Se utiliza un año meteorológico típico de Pettirossi, con las horas del archivo. La planta rectangular, los 100 kJ/(m²·K) de capacidad efectiva, los turnos diarios, la asignación fija de dos ocupantes por dormitorio y los equipos son hipótesis del ejercicio. La tabla 3.4 de [1] aporta las transmitancias propuestas. La descomposición de resistencias es una inferencia. Los valores convencionales se adoptaron por analogía con mejoras básicas. Se recomienda exigir evidencia local antes de fijar una referencia nacional.</p>
+<h3>Conservación y sensibilidad</h3>
+<ul>
+<li>El <a href="casos/banco-dos-zonas/COMPARACION.csv">banco estacionario de dos zonas</a> contrasta el reparto de 595,2 kWh térmicos en enero. Para 12 m² de pared con resistencia de 0,50 m²·K/W y películas de 1/3 m²·K/W por lado, la diferencia de 4 K transfiere 41,14 W. Verificar por separado los aportes de 400 W de cada zona y la cancelación del flujo interno.</li>
+<li>Luque · <a href="revision-tecnica/PRUEBAS_SENSIBILIDAD.csv">variaciones en zona única</a>, <a href="revision-tecnica/SENSIBILIDAD_V0.3.csv">variaciones por ambientes</a>, <a href="revision-tecnica/PASO_TERMICO_V0.3.csv">intervalo de integración</a> y <a href="revision-tecnica/MASA_LUQUE.csv">capacidad efectiva</a>. Distinguir la convergencia temporal de la fidelidad física.</li></ul>
+<h3>Comparación con EnergyPlus 25.1.0</h3>
+<p>En los <a href="revision-tecnica/COMPROBACION_ENERGYPLUS.csv">cuatro escenarios históricos</a> el consumo híbrido utiliza las eficiencias y el agua caliente de la calculadora. En la propuesta se obtienen 2896,12 frente a 1174,31 kWh térmicos de frío. Al duplicar el aislante de cubierta, las respuestas tienen signo opuesto. Las condiciones de borde, los controles y la distribución de la masa requieren investigación adicional.</p>
+<p>El <a href="revision-tecnica/PARTICIONES_EP.csv">estudio de particiones</a> reúne 16 simulaciones de dos recintos de 16 m² con uso parcial o turnos alternos. Cada par compara la cubierta original con 50 mm de poliestireno expandido. Los totales incluyen 1752 kWh/año de cargas fijas. Con uso parcial, eliminar el intercambio y la masa modifica la reducción total de +0,21 % a −0,54 %. Comprobar el signo de las alternativas antes de recomendar el desacoplamiento.</p>
+<p>El paquete incorpora en <code>Estudio/investigacion/motor-energyplus/resultados</code> el resumen, los datos mensuales y el manifiesto de los 69 ensayos de arranque y cubierta. Se estudió el volumen completo, sin el prorrateo 39/45. Los resultados del prototipo de dos nodos son exploratorios. No forman parte del cálculo distribuido. Las tablas externas son registros históricos, sin ajuste de los parámetros para reducir las diferencias.</p>
+<h2>Reproducción sin conexión</h2>
+<p>Extraer el paquete completo. Abrir la calculadora en el navegador y seleccionar la vivienda de ejemplo en Datos generales. También se puede importar el proyecto del punto 6 mediante Abrir. Contrastar los resultados con la guía, capítulos 13 y 14. Los archivos utilizan coma como delimitador y punto decimal. Los enlaces bibliográficos requieren conexión solo para consultar las fuentes externas.</p>
+<p>Para comprobar los resultados mediante cálculo independiente de la interfaz, trabajar en una copia de la carpeta extraída. Con Node.js 26, ejecutar desde esa copia los comandos siguientes. El segundo regenera el proyecto y los archivos de datos. Comparar los tres pares de resultados con los originales del paquete. Los identificadores de guardado carecen de efecto térmico.</p>
+<pre>node --test tests/*.test.cjs
+node scripts/reproducir-05.cjs
+node scripts/generar-resultados.cjs
+node scripts/revisar-multizona.cjs
+node scripts/masa.cjs</pre>
+<h3>Repetición opcional de las simulaciones externas</h3>
+<p>Los modelos de EnergyPlus en formato de entrada IDF y los programas se incluyen como material de auditoría. Para repetirlos se requiere Python 3.11, Node.js, EnergyPlus 25.1.0 y el <a href="https://climate.onebuilding.org/WMO_Region_3_South_America/PRY_Paraguay/AS_Asuncion/PRY_AS_Asuncion-Pettirossi.Intl.AP.862180_TMYx.2007-2021.zip">archivo meteorológico original de Pettirossi</a> de [2]. Extraer el archivo EPW como <code>pettirossi.epw</code>. Verificar su huella SHA-256 contra el campo <code>sha256</code> de las entradas. Utilizar rutas cortas sin acentos para las simulaciones y directorios de salida nuevos.</p>
+<pre>node scripts/generar-energyplus.cjs modelos control.json
+energyplus -w pettirossi.epw -d salidas/base modelos/base.idf</pre>
+<p>Repetir la segunda instrucción para <code>propuesta</code>, <code>propuesta-eps-cubierta-100mm</code> y <code>propuesta-vidrio-factor-060</code>, sustituyendo «base» tanto en la carpeta de salida como en el archivo. Revisar los avisos de cada simulación. Conservar los resultados en formato SQLite para su lectura.</p>
+<pre>python scripts/comparar_energyplus.py control.json salidas contraste.csv
+energyplus -w pettirossi.epw -d banco casos/banco-dos-zonas/banco.idf
+python scripts/banco_energyplus.py leer banco/eplusout.sql banco.csv
+python scripts/particiones.py pettirossi.epw particiones</pre>
+<p>Para el estudio de 69 ensayos, sustituir las rutas del ejecutable y del clima por rutas absolutas locales. La carpeta Estudio mantiene la formulación de investigación y sus propios programas.</p>
+<pre>python Estudio/investigacion/motor-energyplus/ejecutar.py --energyplus RUTA_EJECUTABLE --epw RUTA_EPW --trabajo ensayos --salida contraste69 --procesos 4</pre>
+<aside>La verificación informática y los contrastes parciales dejan pendientes la validación del método, la calibración con viviendas medidas y el eventual reconocimiento institucional. No se acredita conformidad con una norma ni se emite una certificación.</aside></main></html>

@@ -68,8 +68,8 @@ globalThis.Proyectos = (() => {
   }
   function memoriaCSV(r) {
     const filas = [["escenario", "mes", "horas", ...Motor.usos.map(k => k + "_kWh"),
-      "electricidad_kWh", "glp_kWh", "biomasa_kWh", "otro_kWh", "final_kWh", "demanda_frio_kWh",
-      "demanda_calor_kWh", "sol_vidrio_kWh", "sol_opaco_kWh", "internas_kWh", "transmision_kWh",
+      "electricidad_kWh", "glp_kWh", "biomasa_kWh", "otro_kWh", "final_kWh", "refrigeracion_entregada_kWh",
+      "calefaccion_entregada_kWh", "sol_vidrio_kWh", "sol_opaco_kWh", "internas_kWh", "transmision_kWh",
       "aire_kWh", "suelo_kWh", "exterior_C", "interior_C", "ACS_util_kWh", "ahorro_electrico_PYG"]];
     for (const escenario of ["base", "propuesta"]) {
       for (const m of r[escenario].meses) {

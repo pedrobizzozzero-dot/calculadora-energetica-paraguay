@@ -1,0 +1,28 @@
+Clave,Proceso,Expresión de control,Unidades,Capítulo de la memoria,Ejemplo o comprobación,Implementación para auditoría
+U01,"Conversión de energía, potencia, caudal y eficiencia","E=P*t/1000. 1 kWh=3,6 MJ. q=n*V/3600. COP=EER/3,412141633",P W. t h. q m³/s. V m³. EER Btu/(W·h),6,100 W ×10 h=1 kWh,src/unidades.js kWh mjAkWh renovacionesAM3s eerBtuACOP
+T01,Resistencias en serie,U=1/(Rsi+sum(d/lambda)+Rse),U W/(m²·K). R m²·K/W. d m. lambda W/(m·K),1,"Rsi 0,13+0,33+Rse 0,04=0,50 por tanto U=2",src/motor.js transmitancia
+T02,Descuento único de huecos y relación ventana-muro,A neta = A bruta − Σ A abertura. Relación ventana-muro (%) = 100 Σ A ventana / A bruta,Áreas en m² y relación en %,1,"10 − 2 − 1,5 = 6,5 m². Ventanas 2/10 = 20 %. Solo vidrio 1,6/10 = 16 %",src/motor.js areasNetas y src/fachadas.js resumen
+T03,Conductancias exterior y suelo,Henv=sum(U*A)+Hpuentes. Hsuelo=Ug*Ag,H W/K. U W/(m²·K). A m²,1,"U=1,2 y A=10 da H=12 W/K",src/motor.js hTransmision simular
+V01,Conductancia sensible por aire exterior,"Hv=1,2*1006*n*V/3600",rho kg/m³. cp J/(kg·K). n h^-1. V m³,3,"0,5 ren/h ×100 m³ da 16,77 W/K",src/motor.js hAire
+S01,Dirección del sol local,"Vector este,norte,cenit desde declinación y ángulo horario","Latitud, longitud, hora estándar del archivo, ángulos",2,"Equinoccio a 9 h cerca del ecuador, e>0. 15 h e<0",src/solar.js posicion
+S02,Irradiancia en plano inclinado,"Ib*max(0,cos theta)+Id*(1+cos beta)/2+albedo*Ig*(1-cos beta)/2",I W/m². beta °. albedo fracción,2,"Plano vertical, haz normal, directa 500, difusa 100, global 600 W/m² y reflectancia 0,2. Resultado 610 W/m²",src/solar.js normal incidente
+S03,Sol-aire simplificada,Φ = U A α I f / he. f = 1 sin entretecho,Φ W. I W/m². he W/(m²·K),3,"UA = 12 W/K, α = 0,5, I = 500 W/m², he = 25 W/(m²·K), f = 1. Resultado 120 W",src/motor.js solarOpaco
+S04,Entrada solar directa y difusa efectiva,Φ = A F g S I. F = 1 para factor solar del conjunto o fracción vidriada para factor del vidrio,Φ W. A m². I W/m². factores adimensionales,3,"2 × 0,8 × 0,7 × 0,5 × 500 = 280 W",src/motor.js solarVidrio
+H01,Balance de primer orden con masa agregada,C*dT/dt=B-H*T+P. C=c*A*1000,C J/K. B y P W. H W/K. t s,4,"H=100 W/K y Ti=20 To=30 sin otras cargas, 1000 W iniciales",src/motor.js simular
+H02,Integración y termostato ideal,a = (1−exp(−H Δt/C))/H. T libre = Ti + a (B−H Ti). P = (T objetivo − T libre)/a,"a K/W, Δt s, T °C, P W",4,"Ti=20 B=3000 H=100 C=360000, libre 30-10/e a una hora",src/motor.js pasoTermico
+H03,Energía sensible firmada y prorrateo,"Qfrio=max(-P,0)*h/1000*Aclim/Autil. calor análogo positivo",Q kWh. P W. h horas. áreas m²,4,"P=-1000 W 1 h y área 0,8 útil, 0,8 kWh frío",src/motor.js pasoTermico simular
+J01,Conversión útil a final,E = Q / COP por equipo. Reparto de Q proporcional a capacidad habilitada por servicio,E y Q kWh. COP W/W,6,3 kWh frío con COP 3 son 1 kWh final,src/motor.js rendimiento simular
+L01,Consumo y ganancia sensible,E=N*P*perfil*control*h/1000,E kWh. N unidades. P W. h horas,6,"5×18 W ×6 h=0,54 kWh/día",src/motor.js simular luzDia
+Q01,Consumo declarado o potencia efectiva,P=N*(Eanual*1000/hAnual o Pnom)*perfil,P W. Eanual kWh por unidad. hAnual h,6,"19,8×12=237,6 kWh/año de refrigerador",src/motor.js potenciaEquipo simular
+W01,Calor sensible en agua y respaldo,"Q=N*L*días*cp*max(0,Tuso-Tent)/3600. E=Q*(1-fsolar)/eta",Q y E kWh. L por persona-día. cp kJ/(kg·K),6,"80 L por día, diferencia de 20 K. Resultado 1,8604 kWh útiles",src/motor.js aguaCaliente
+E01,Energía de ventilación mecánica,E=Wfan*horas*fmec/1000,E kWh. Wfan W. fmec fracción,6,"50 W ×4 h a plena carga=0,2 kWh",src/motor.js simular
+A01,"Energía final anual, intensidad y fuentes",Ea=sum(Em). I=Ea/Ac,E kWh. Ac m². I kWh/(m²·año),6,2000 kWh/50 m²=40 kWh/(m²·año),src/motor.js simular
+A02,Ahorro porcentual sobre base,100*(Eb-Ep)/Eb,kWh/año y %,6,1000 a 800 kWh da 20 %,src/motor.js comparar
+K01,Ahorro eléctrico y retorno simple,M=(Eb_red-Ep_red)*tarifa. neto=sum(M)-mant. retorno=inversion/neto,"₲, ₲/kWh y años",6,200 kWh×500−10000=90000 ₲ netos. 270000/90000=3 años,src/motor.js comparar
+V02,Conversiones de caudal,"n = 3,6 q / V con q en L/s o n = q / V con q en m³/h",q L/s o m³/h. V m³. n h⁻¹,3,10 L/s /36 m³ = 1 ren/h,src/zonas.js ren/aire
+M01,Balance sensible con contactos equilibrados,C dT/dt = B−H T + ΣH_ij(T_j−T_i) + P,C J/K. H W/K. P y B W,5,Dos nodos adiabáticos: media conservada a 25 °C,src/multizona.js paso/preparar
+M02,Euler implícito acoplado,D_i=C_i/Δt+H_i+ΣH_ij. T_libre=(C_iT_i^n/Δt+B_i+ΣH_ijT_j)/D_i,Δt s. D W/K. T °C,5,"Dos zonas de 450 kJ/K a 30 y 20 °C, contacto 100 W/K y Δt de 900 s. Resultado 28,5714 y 21,4286 °C",src/multizona.js paso
+M03,Control sensible limitado,"P = mín(capacidad calor, máx(−capacidad frío, D (T objetivo − T libre))). Q = |P| Δt / 3600000","Potencia W, tiempo s, D W/K, temperatura °C, Q kWh térmicos",5,"D = 1000 W/K, libre 29 °C, consigna 24 °C, límite 1500 W. Resultado 27,5 °C",src/multizona.js paso/simular
+M04,Superficie y energía por zona,A_clim = Σ de áreas de nodos atendidos. E_uso = ΣE_zona. ganancia general distribuida por área,Áreas m². energía kWh,5,Dos equipos en un ambiente de 12 m²: se computan 12 m²,src/zonas.js areas; src/multizona.js simular
+M05,Selección de enlaces,H entre zonas = U A + ρ cp q. Sin contacto explícito en estándar,W/K,5,"U = 2 W/(m²·K), 12 m² sin aire. Enlace de 24 W/K en avanzada y cero en estándar",src/zonas.js contactos
+M06,Demanda no satisfecha por intervalo,"Σ máx(0, Q ideal − Q entregada)","kWh térmicos por zona, servicio e intervalo",5 y 10,"Ideal 2 y 0 kWh, entrega 1 y 1 kWh. Diferencia neta 0, indicador 1 kWh",src/multizona.js simular

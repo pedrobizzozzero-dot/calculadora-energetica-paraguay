@@ -3,7 +3,7 @@
 globalThis.LuqueAmbientes = () => {
   const d=Proyectos.duplicar(Proyectos.nuevo());
   const p=d.proyecto;
-  p.nombre="Modelo U · reconstrucción por ambientes";
+  p.nombre="Luque · reconstrucción por ambientes";
   p.modoTermico="ambientes";
   p.ambientes=[
     {...Zonas.nuevaHabitacion("d1","Dormitorio 1"),area:10,ocupantes:2},

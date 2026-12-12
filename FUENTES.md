@@ -1,5 +1,7 @@
 # Fuentes y condiciones de uso
 
+> Archivo interno de desarrollo. Para revisión externa se dispone del [índice de la edición 0.5](LEER-PRIMERO.html) y la [memoria metodológica e informe de validación](memoria-validacion.pdf). La [bibliografía de la edición 0.5](documentacion/referencias.html) precisa el origen de las transmitancias propuestas en la tabla 3.4 y la condición de referencia provisional de los valores de la página 114.
+
 Consulta de V0.1 en diciembre de 2026. La matriz CSV documenta institución, fecha, localización, estado, extracción, aplicación y condiciones. Los PDF de referencia y los IDF de terceros consultados quedan fuera del código fuente público. [Matriz de fuentes](revision-tecnica/MATRIZ_FUENTES.csv)
 
 - **Manual paraguayo (MUVH, BID, 2023).** Se consultó la copia de Paraguay GBC. El enlace de Drive suministrado exigió inicio de sesión. Se cruzaron zonificación y planta del capítulo 2, tabla 3.4, capítulo 4 (tablas 4.1 a 4.8 y figura 4.6), capítulo 7 y Anexo 13. Los planos de pág. 105, la tabla 3.4 y los gráficos de usos se revisaron visualmente. La fila urbana de tabla 4.3 es la referencia principal. El capítulo 7 agrega la perspectiva de tarifas e inversión, sin trasladar precios históricos al proyecto. [Biblioteca](https://www.paraguaygbc.org/biblioteca/c6c4dcaa-df1a-4cb2-b4c3-12df93f49b9b/)

@@ -64,13 +64,13 @@
         for(const x of base.climas??[]) if(x.nombre==="Split inverter") x.nombre="Split convencional";
         estado.base = base;
         if (!multi() && (!propuesta.muros.some(x=>x.area > 0) || !propuesta.cubiertas.some(x=>x.area > 0))) {
-          throw new Error("Completá los datos del proyecto y agregá superficies de muros y cubierta para calcular.");
+          throw new Error("Completar los datos del proyecto y agregar superficies de muros y cubierta para calcular.");
         }
       }
       resultado = Evaluacion.calcular(estado,comparados);
       errorCalculo = null;
     } catch (e) {
-      errorCalculo = e.message;
+      errorCalculo = e instanceof TypeError ? "Completar los datos de los ambientes y sus sistemas asociados." : e.message;
       resultado = null;
     }
   }
@@ -78,7 +78,7 @@
     const valor = get(ruta);
     const atributos = `data-ruta="${esc(ruta)}" aria-label="${esc(etiqueta)}"`;
     if (opcionesCampo) return `<select ${atributos}>${opciones(opcionesCampo)
-      .map(([x, label]) => `<option value="${esc(x)}"${String(x) === String(valor) ? " selected" : ""}>${esc(label)}</option>`).join("")}</select>`;
+      .map(([x, label]) => `<option value="${esc(x)}"${String(x) === String(valor) ? " selected" : ""}>${esc(ruta.endsWith(".perfil")?etiquetaPerfil(label):label)}</option>`).join("")}</select>`;
     const numerico = typeof valor === "number" || valor === null;
     return `<input ${atributos} type="${numerico ? "number" : "text"}" ${numerico ? 'step="any" inputmode="decimal"' : ""}
       value="${esc(valor)}">`;
@@ -88,6 +88,7 @@
   const campos = (prefijo, defs) => `<div class="campos">${defs.map(([k, l, h, o]) => campo(prefijo + "." + k, l, h, o)).join("")}</div>`;
   const eRuta = key => escenario + "." + key;
   const plantas = () => b().sistemas.map(s => [s.id,s.nombre]);
+  const etiquetaPerfil=k=>({despiertos:"Ocupación en vigilia",dormidos:"Ocupación durante el sueño",climatizacion:"Climatización de zona única",luzInterior:"Iluminación interior",luzExterior:"Iluminación exterior",cocina:"Cocción",television:"Televisión",continuo:"Servicio continuo",ventilacionMecanica:"Ventilación mecánica",noche:"Nocturno"})[k]??k;
   const perfiles = () => Object.keys(p().perfiles);
   const metadatos = ["publicado","calculado","supuesto fundamentado","ilustrativo","pendiente de verificación"];
   const tiposAbertura = ["ventana","puerta"];
@@ -103,11 +104,11 @@
     if (!resultado) return nota(esc(errorCalculo));
     const r = resultado;
     return `<div class="kpis${compactos ? " compactas" : ""}">
-      ${kpi("Caso base", n(r.base.anual.total,true), "kWh/año · energía final")}
+      ${kpi("Caso convencional", n(r.base.anual.total,true), "kWh/año · energía final")}
       ${kpi("Caso propuesto", n(r.propuesta.anual.total,true), "kWh/año · energía final")}
-      ${kpi("Ahorro energético", r.ahorroPct === null ? "—" : n(r.ahorroPct, true) + " %", n(r.reduccion,true) + " kWh/año de diferencia", "destacado")}
+      ${kpi("Reducción estimada", r.ahorroPct === null ? "—" : n(r.ahorroPct, true) + " %", n(r.reduccion,true) + " kWh/año de diferencia", "destacado")}
       ${compactos ? "" : kpi("Climatizada",n(comparados.proyecto.climatizada,true),"m² atendidos")}
-      ${compactos ? "" : kpi("Intensidad propuesta", n(r.propuesta.anual.intensidad, true), "kWh/m²·año · área construida")}
+      ${compactos ? "" : kpi("Intensidad propuesta", n(r.propuesta.anual.intensidad, true), "kWh/(m²·año) · área construida")}
     </div>`;
   }
   function mensual() {
@@ -154,7 +155,7 @@
   }
   function economia() {
     const ec = resultado.economia;
-    return tarjeta("Evaluación económica", ec.bruto === null ? `<p class="bajada">Ingresá una tarifa para calcular el ahorro eléctrico en guaraníes.</p>` :
+    return tarjeta("Evaluación económica", ec.bruto === null ? `<p class="bajada">Ingresar una tarifa para calcular el ahorro eléctrico en guaraníes.</p>` :
       tabla(["Indicador","Resultado"], [["Ahorro eléctrico anual", n(ec.bruto) + " Gs"],
         ["Ahorro anual neto", n(ec.neto) + " Gs"], ["Recuperación simple", ec.retorno === null ? "—" : n(ec.retorno, true) + " años"]]) +
         `<details><summary>Ahorro mensual</summary>${tabla(["Mes","Gs"], ec.mensual.map((v,i) => [mesCompleto[i], n(v)]))}</details>`,
@@ -182,12 +183,12 @@
     return cab + `<p class="contexto">${modoNombre()}${baseAuto()?" · Valores convencionales provisionales":""}</p>` + indicadores() + (resultado ?
       nota(esc(resultado.alertas.join(" ")))+panelAnual()+`<div class="dos">${mensual()}${porUsos()}</div>
 
-      <section class="tarjeta resumen-referencia"><div><h2>Referencia del Modelo U</h2>
+      <section class="tarjeta resumen-referencia"><div><h2>Vivienda urbana de Luque</h2>
       <p class="bajada">Manual paraguayo · Tabla 4.3 y figura 4.6</p></div>${boton("validacion","Ver comparación de Luque →","secundario")}</section>
       ${desglose("Demanda, entrega, consumo y horas por zona",resultadosZonas())}${desglose("Comparar parámetros y estrategias",estrategiasResumen())}${economia()}${detalles("Consultar memoria de cálculo detallada",memoria(),"memoria-datos")}` : "");
   }
   function tabs() {
-    return `<div class="tabs" role="group" aria-label="Escenario">${[["base","Caso base"],["propuesta","Caso propuesto"]].map(([x,l]) =>
+    return `<div class="tabs" role="group" aria-label="Escenario">${[["base","Caso convencional"],["propuesta","Caso propuesto"]].map(([x,l]) =>
       boton("escenario", l, "", `data-escenario="${x}" aria-pressed="${escenario === x}"`)).join("")}</div>`;
   }
   const detalles = (titulo, contenido, clase = "") => `<details class="${clase}"><summary>${titulo}</summary>${contenido}</details>`;
@@ -226,26 +227,26 @@
         esc(condiciones.find(([k])=>k===Zonas.condicion(p(),e(),a))?.[1]),
         editarResumen(ruta,i)])) +
       editorElementos("ambientes","ambiente",(a,r,i)=>
-        campos(r,[["nombre","Nombre"],["tipo","Tipo","",Zonas.tipos],["area","Área útil (m²)"],["altura","Altura (m)","Vacío usa altura general."],
-          ["planta","Nivel (1 = planta baja)"],["ocupantes","Ocupantes","Vacío reparte los ocupantes sin asignar por área."],
-          ["perfil","Perfil de ocupación","",[[ "residencial","Residencial: despierto y sueño"],...perfiles().map(x=>[x,x])]],
-          ["grupo","Grupo térmico","Usá el mismo nombre para agrupar ambientes que comparten operación."],
-          ["piso","Piso sobre terreno (m²)","Vacío usa el área útil en planta baja."]])
+        campos(r,[["nombre","Nombre"],["tipo","Tipo","",Zonas.tipos],["area","Área útil (m²)"],["altura","Altura (m)","Si se omite, se aplica la altura general."],
+          ["planta","Nivel (1 = planta baja)"],["ocupantes","Ocupantes","Sin valor específico, los ocupantes restantes se distribuyen según el área."],
+          ["perfil","Perfil de ocupación","",[[ "residencial","Residencial · vigilia y sueño"],...perfiles().map(x=>[x,etiquetaPerfil(x)])]],
+          ["grupo","Grupo térmico","Usar el mismo nombre para agrupar ambientes que comparten operación."],
+          ["piso","Piso sobre terreno (m²)","Si se omite, se usa el área útil en planta baja."]])
         + boton("duplicar-ambiente","Duplicar datos del ambiente","secundario",`data-indice="${i}"`), "",ruta),
-      "Editá nombre, tipo y superficie en la tabla. Desplegá el ambiente para definir altura, nivel, ocupación y grupo térmico.");
+      "Editar nombre, tipo y superficie en la tabla. Desplegar el ambiente para definir altura, nivel, ocupación y grupo térmico.");
   }
   function particiones() {
     return tarjeta("Particiones interiores",
       editorElementos("particiones","partición",(x,r)=>campos(r,[["nombre","Nombre"],["origen","Ambiente de origen","",nombresAmbientes()],
         ["destino","Ambiente contiguo","",nombresAmbientes()],["area","Superficie de contacto (m²)"],
         ["sistema","Sistema constructivo","",[["","U ingresada"],...sistemasPara("particion",x.sistema)]],
-        ["u","U directa (W/m²·K)"],["aireLs","Intercambio interior de aire (L/s)","Caudal bidireccional equivalente. Cero lo omite."]])
+        ["u","U directa (W/(m²·K))"],["aireLs","Intercambio interior de aire (L/s)","Caudal bidireccional equivalente. Cero lo omite."]])
         + `<div class="linea-botones">${editarSistema(r+".sistema","particion")}</div>`),
-      "Registrá cada pared compartida una vez. Transfiere calor entre zonas sin exposición exterior. Si los ambientes pertenecen al mismo grupo ya comparten temperatura.");
+      "Registrar cada pared compartida una vez. Transfiere calor entre zonas sin exposición exterior. Si los ambientes pertenecen al mismo grupo ya comparten temperatura.");
   }
   function murosResumen() {
     const geo=geometriaActual();
-    return tabla(["Muro exterior","Orientación","Bruta (m²)","Huecos (m²)","Neta (m²)","U (W/m²·K)",""],e().muros.map((x,i)=>{
+    return tabla(["Muro exterior","Orientación","Bruta (m²)","Huecos (m²)","Neta (m²)","Transmitancia U (W/(m²·K))",""],e().muros.map((x,i)=>{
       const ruta=eRuta("muros")+"."+i;
       return [esc(x.nombre),esc(orientarMuro(x)),control(ruta+".area","Superficie bruta de "+x.nombre),
         `<span data-huecos="${i}">${n(geo[i]?.aberturas,true)}</span>`,`<span data-neto="${i}">${n(geo[i]?.neto,true)}</span>`,uSistema(x.sistema),editarResumen(eRuta("muros"),i)];
@@ -255,7 +256,7 @@
     const x=get(ruta);
     const a=p().ambientes.find(a=>a.id===x.ambiente);
     const vol=a?Zonas.volumen(a,p()): multi()?Zonas.areas(p(),e()).volumen:Motor.volumenProyecto(p());
-    if (!(vol>0)) return "Completá el volumen interior para convertir caudales.";
+    if (!(vol>0)) return "Completar el volumen interior para convertir caudales.";
     try {
       const legado=x.ambiente?Zonas.aire(e().aire,Zonas.areas(p(),e()).volumen,e()):e();
       const r=Zonas.aire(x,vol,legado);
@@ -266,7 +267,7 @@
   }
   function caudales(ruta) {
     const x=get(ruta);
-    const defs=[["tipo","Aire exterior suministrado","",[["directa","Caudal directo conocido"],["mecanica","Mecánico programado"],["legado","Valores avanzados legados"]]]];
+    const defs=[["tipo","Aporte de aire exterior","",[["directa","Caudal directo conocido"],["mecanica","Mecánico programado"],["legado","Tasas de renovación por hora"]]]];
     if (x.tipo!=="legado") defs.push(["caudal","Caudal exterior"],["unidad","Unidad exterior","",Zonas.unidadesAire],
       ["infiltracion","Infiltración no controlada"],["unidadInf","Unidad de infiltración","",Zonas.unidadesAire]);
     defs.push(["minimo","Mínimo de diseño (L/s)","Referencia del proyecto. Solo comparativo."]);
@@ -274,8 +275,8 @@
   }
   function ventilacionGeneral() {
     return tarjeta("Ventilación exterior e infiltración", caudales(eRuta("aire")) +
-      (e().aire.tipo==="legado" ? desglose("Caudales del proyecto original",campos(escenario,[
-        ["higiene","Aporte directo legado (ren/h)"],["mecanica","Aporte mecánico adicional (ren/h)","Usar solo para un ingreso distinto."],
+      (e().aire.tipo==="legado" ? desglose("Tasas de renovación del proyecto",campos(escenario,[
+        ["higiene","Ventilación higiénica (ren/h)"],["mecanica","Aporte mecánico adicional (ren/h)","Usar solo para un ingreso distinto."],
         ["infiltracion","Infiltración (ren/h)"]]))+boton("aire-ejemplo","Aplicar ejemplo provisional de Luque") : "")+
       (multi()||e().aire.tipo!=="directa"?campos(escenario,[["ventiladorW","Potencia de ventilación mecánica (W)",
         "Se aplica al aporte mecánico con su perfil de Datos generales."]]):""),
@@ -310,7 +311,7 @@
         ${boton("elegir-plantilla","Elegir equipo de la biblioteca","secundario",`${botones} data-tipo="frio"`)}
         ${miembros.length>1?boton("separar-ambiente","Separar del grupo","",botones):""}</div></section>`;
     }).join("");
-    return tarjeta("Climatización por ambientes",resumen+recintos+(recintos?"":nota("Registrá los ambientes del proyecto.")));
+    return tarjeta("Climatización por ambientes",resumen+recintos+(recintos?"":nota("Registrar los ambientes del proyecto.")));
   }
   function editorEquipo(x,i) {
     const ruta=eRuta("climas")+"."+i;
@@ -334,8 +335,8 @@
   function aguaCalienteVista() {
     const acs=e().acs;
     const ruta=eRuta("acs");
-    const defs=[["tipoACS","Sistema","",tiposACS],["usuarios","Usuarios","Vacío usa los ocupantes del proyecto."],
-      ["litrosPersonaDia","Litros por persona y día"],["eficiencia",acs.tipoACS==="bomba"?"COP":"Eficiencia del equipo o respaldo"]];
+    const defs=[["tipoACS","Sistema","",tiposACS],["usuarios","Usuarios","Si se omite, se utiliza el número de ocupantes del proyecto."],
+      ["litrosPersonaDia","Litros por persona y día"],["eficiencia",acs.tipoACS==="bomba"?"COP":"Eficiencia del equipo o respaldo (1 = 100 %)"]];
     if (["solar","otro"].includes(acs.tipoACS)) defs.push(["energia","Fuente de respaldo","",Motor.flex]);
     if (acs.tipoACS==="solar") defs.push(["solar","Fracción solar útil (0–1)","0,50 cubre la mitad de la demanda útil con calor solar."],
       ["origenSolar","Origen de la fracción","",["Supuesto","Declarado","Calculado"]]);
@@ -348,29 +349,29 @@
     if (!resultado?.propuesta.zonas) return "";
     const prepararFila=(etiqueta,nombre,z)=>[etiqueta,nombre,n(z.area,true),n(z.capacidadW/1000,true),n(z.frioIdeal,true),
       n(z.calorIdeal,true),n(z.frio,true),n(z.calor,true),n(z.electricidad,true),n(z.picoDemandaW/1000,true),
-      n(z.horasProgramadas,true),n(z.horasFuncionamiento,true),n(z.horasInsatisfechas,true)];
-    const filas=[["Base",resultado.base],["Propuesta",resultado.propuesta]].flatMap(([etiqueta,s])=>{
+      n(z.horasProgramadas,true),n(z.horasFuncionamiento,true),n(z.horasInsatisfechas,true),n(z.noSatisfecha,true)];
+    const filas=[["Convencional",resultado.base],["Propuesta",resultado.propuesta]].flatMap(([etiqueta,s])=>{
       const totales=Object.fromEntries(["area","capacidadW","frioIdeal","calorIdeal","frio","calor","electricidad",
-        "horasProgramadas","horasFuncionamiento","horasInsatisfechas"].map(k=>[k,s.zonas.reduce((t,z)=>t+z[k],0)]));
+        "horasProgramadas","horasFuncionamiento","horasInsatisfechas","noSatisfecha"].map(k=>[k,s.zonas.reduce((t,z)=>t+z[k],0)]));
       totales.picoDemandaW=Math.max(0,...s.zonas.map(z=>z.picoDemandaW));
       return [...s.zonas.map(z=>prepararFila(etiqueta,esc(z.ambientes.join(", ")),z)),prepararFila(etiqueta,"Total",totales)];
     });
     return tarjeta("Desempeño térmico por ambiente", tabla(["Escenario","Ambiente o grupo","Área (m²)","Instalado (kW)",
-      "Demanda de frío (kWh)","Demanda de calor (kWh)","Frío entregado (kWh)","Calor entregado (kWh)","Electricidad HVAC (kWh)",
-      "Pico de demanda (kW)","Horas programadas","Horas en marcha","Horas fuera de consigna"],filas)
+      "Demanda de frío (kWh)","Demanda de calor (kWh)","Refrigeración entregada (kWh)","Calefacción entregada (kWh)","Electricidad de climatización (kWh)",
+      "Pico de demanda (kW)","Horas programadas","Horas en marcha","Horas fuera de consigna","Demanda no satisfecha (kWh térmicos)"],filas)
       +boton("exportar-zonas","Exportar resultados por zona CSV"),
-      "La demanda representa un equipo ideal durante el horario programado. Cada grupo aparece una vez. Las horas del total se suman por zona y el pico del total muestra el mayor pico individual.");
+      "La demanda ideal se simula en paralelo. La demanda no satisfecha se estima sumando las diferencias positivas entre demanda ideal y entrega por servicio en cada intervalo de 15 minutos. La entrega posterior no compensa el déficit anterior. Se contabiliza un desvío superior a 0,1 °C al final de cada intervalo activo. Las horas totales son horas-zona. El pico es el máximo individual.");
   }
   function edicion(cuerpo) {
-    if (p().tipoComparacion === "estrategia") return nota("Configurá el único cambio en Datos del proyecto → Parámetro de la estrategia.")
+    if (p().tipoComparacion === "estrategia") return nota("Configurar el único cambio en Datos generales → Parámetro de la estrategia.")
       + boton("pagina","Ir a la estrategia","primario",'data-pagina="proyecto"');
     const bloqueado = !seleccionTecnica();
-    return tabs() + (bloqueado ? nota("Seleccioná la propuesta para editarla. Podés ajustar la base en Datos del proyecto → Configuración avanzada.") : "")
+    return tabs() + (bloqueado ? nota("Seleccionar la propuesta para editarla. Es posible ajustar la base en Datos generales → Configuración avanzada.") : "")
       + `<fieldset ${bloqueado ? "disabled" : ""}>${cuerpo}</fieldset>`;
   }
   function perfilHorario(clave) {
-    return `<tr><th scope="row">${esc(clave)}</th>${p().perfiles[clave].map((_,i) =>
-      `<td>${control("proyecto.perfiles."+clave+"."+i, clave+" · "+i+":00")}</td>`).join("")}</tr>`;
+    return `<tr><th scope="row">${esc(etiquetaPerfil(clave))}</th>${p().perfiles[clave].map((_,i) =>
+      `<td>${control("proyecto.perfiles."+clave+"."+i, etiquetaPerfil(clave)+" · "+i+":00")}</td>`).join("")}</tr>`;
   }
   function estrategia() {
     const ensayo = p().ensayo;
@@ -381,8 +382,8 @@
     return tarjeta("Parámetro de la estrategia", `<div class="campos">
       ${campo("proyecto.ensayo.clave","Estrategia","",Object.entries(Evaluacion.ensayos).filter(([k])=>multi()?k!=="frio":k!=="frioZona").map(([k,v])=>[k,v[0]]))}
       ${elementos ? campo("proyecto.ensayo.indice","Elemento","",elementos.map((x,i)=>[i,x.nombre])) : ""}
-      ${campo("proyecto.ensayo.valor", "Nuevo valor", objetivo ? "Valor base " + n(objetivo.elemento[objetivo.campo],true) : "Agregá un elemento a la base personalizada.")}
-      </div>`, "La aplicación parte de una copia de la base y cambia únicamente este parámetro. Para cambiar la referencia pasá a Dos escenarios personalizados.");
+      ${campo("proyecto.ensayo.valor", "Nuevo valor", objetivo ? "Valor base " + n(objetivo.elemento[objetivo.campo],true) : "Agregar un elemento a la base personalizada.")}
+      </div>`, "La aplicación parte de una copia de la base y cambia únicamente este parámetro. Para cambiar la referencia pasar a Dos escenarios personalizados.");
   }
   function proyecto() {
     const datos = campos("proyecto", [
@@ -405,25 +406,25 @@
         ${boton("pagina","Consultar clima","", 'data-pagina="clima"')}</div>`) +
       tarjeta("Modelo térmico",campo("proyecto.modoTermico","Modalidad","",[
         ["ambientes","Por ambientes"],["global","Simplificada · una zona"]])
-        + (multi()?campo("proyecto.modoParticiones","Particiones interiores","Se aplica a la base y la propuesta. Podés cambiar sin borrar contactos.",[
+        + (multi()?campo("proyecto.modoParticiones","Particiones interiores","Se aplica a la base y la propuesta. Es posible cambiar sin borrar contactos.",[
           ["estandar","Estándar · zonas independientes"],["avanzada","Avanzada · intercambio entre zonas"]]):"")
         + `<p class="bajada">${multi()?(p().modoParticiones==="estandar"
-          ?"Experimental. Cada zona conserva su masa efectiva, envolvente y equipos. Si hay puertas abiertas o climatización parcial, contrastá con la modalidad avanzada."
-          :"En Ambientes y envolvente podés vincular zonas mediante paredes y caudales de aire. Cada grupo sigue compartiendo una temperatura.")
+          ?"Experimental. Cada zona conserva su masa efectiva, envolvente y equipos. Si hay puertas abiertas o climatización parcial, contrastar con la modalidad avanzada."
+          :"En Ambientes y envolvente se pueden vincular zonas mediante paredes y caudales de aire. Cada grupo sigue compartiendo una temperatura.")
         :"Representa la vivienda como una zona. Para climatización parcial prorratea por superficie y usa capacidad ideal."}</p>`) +
-      tarjeta("Caso de comparación", campo("proyecto.tipoComparacion","¿Cómo querés comparar?","",modos)
+      tarjeta("Definición del caso convencional", campo("proyecto.tipoComparacion","Modalidad de comparación","",modos)
         + `<p class="bajada">${baseAuto() ? "La base sigue las áreas, orientaciones, ocupación y horarios de la propuesta. Usa supuestos convencionales provisionales de construcción, iluminación y eficiencia de equipos."
-          : p().tipoComparacion === "estrategia" ? "Cuantificá el efecto de un parámetro con los demás valores fijos."
-          : p().tipoComparacion === "personalizado" ? "Editá Base y Propuesta en Envolvente y Sistemas activos. Los datos generales y perfiles disponibles son compartidos."
+          : p().tipoComparacion === "estrategia" ? "Cuantificar el efecto de un parámetro con los demás valores fijos."
+          : p().tipoComparacion === "personalizado" ? "Editar Base y Propuesta en Envolvente y Sistemas activos. Los datos generales y perfiles disponibles son compartidos."
           : "El proyecto cargado conserva la base de origen."}</p>`
         + (p().tipoComparacion==="estrategia" && !p().ensayo ? boton("configurar-estrategia","Configurar estrategia individual") : "")) +
       estrategia() +
       tarjeta("Ocupación y operación", `<p>Perfiles editables de presencia y sueño. En el modelo por ambientes cada equipo usa sus propios turnos.</p>
         ${boton("restaurar-perfiles","Cargar perfiles residenciales de Luque")}
         ${desglose("Configuración avanzada", campos("proyecto", [["zona","Zona bioclimática"],...(multi()?[]:[["volumen","Volumen interior (m³)","Vacío para calcular superficie útil × altura."]]),
-          ["rotacion","Rotación adicional (°)","Sentido horario. Se suma a la orientación ingresada."],...(multi()?[]:[["piso","Piso sobre terreno (m²)","Vacío usa la superficie útil en una planta. Con más niveles ingresá la planta en contacto."]]),
+          ["rotacion","Rotación adicional (°)","Sentido horario. Se suma a la orientación ingresada."],...(multi()?[]:[["piso","Piso sobre terreno (m²)","Vacío usa la superficie útil en una planta. Con más niveles ingresar la planta en contacto."]]),
           ["consignaFrio","Refrigeración (°C)"],["consignaCalor","Calefacción (°C)"],["sensibleDespierto","Ganancia despierto (W/persona)"],["sensibleDormido","Ganancia dormido (W/persona)"]])
-        + detalles("Perfiles de 24 horas", `<p class="bajada">Fracciones de 0 a 1. Usá 0 o 1 para climatización.</p>${ocupacion}${boton("agregar-perfil","+ Agregar perfil")}`)
+        + detalles("Perfiles de 24 horas", `<p class="bajada">Fracciones de 0 a 1. Usar 0 o 1 para climatización.</p>${ocupacion}${boton("agregar-perfil","+ Agregar perfil")}`)
         + boton("personalizar-base","Editar base como escenario personalizado"))}`) +
       tarjeta("Tarifa y costos", campos("proyecto",[["tarifa","Tarifa eléctrica (Gs/kWh)"],["inversion","Inversión adicional (Gs)"],
         ["mantenimiento","Mantenimiento incremental (Gs/año)"]])) +
@@ -454,7 +455,7 @@
   const sistemasPara = (tipo,actual) => plantas().filter(([id])=>id===actual || !tipoSistema(sistema(id)) || tipoSistema(sistema(id)) === tipo);
   function aislamiento(id) {
     const s = sistema(id);
-    if (!s || s.modo !== "capas") return "U declarada · verificá el aislamiento en la ficha.";
+    if (!s || s.modo !== "capas") return "U declarada · verificar el aislamiento en la ficha.";
     return s.capas.map(c => {
       const mat = b().materiales.find(m=>m.id===c.material);
       const esp = c.espesor ?? mat?.espesor;
@@ -491,16 +492,16 @@
       ["sistema","Sistema constructivo","",sistemasPara(tipo,x.sistema)],["absortancia","Absortancia solar (0–1)","Menor en colores más claros."]])
       + (multi()?asignarAmbiente(ruta):"")
       + `<div class="campos">${!cubierta||x.pendiente!==0?orientacion(ruta+".azimut"):""}</div>
-        <p class="bajada"><strong>U ${uSistema(x.sistema)} W/m²·K</strong> · Reflectancia <span data-reflectancia="${ruta}.absortancia">${n(1-x.absortancia,true)}</span> · ${aislamiento(x.sistema)}${cubierta ? "" : ` · Área neta <span data-neto="${i}">${n(geometriaActual()[i]?.neto,true)}</span> m²`}</p>
+        <p class="bajada"><strong>U ${uSistema(x.sistema)} W/(m²·K)</strong> · Reflectancia <span data-reflectancia="${ruta}.absortancia">${n(1-x.absortancia,true)}</span> · ${aislamiento(x.sistema)}${cubierta ? "" : ` · Área neta <span data-neto="${i}">${n(geometriaActual()[i]?.neto,true)}</span> m²`}</p>
         <div class="linea-botones">${editarSistema(ruta+".sistema",tipo)}</div>`
       + (!cubierta ? `<p class="bajada">Aberturas asociadas ${aberturas.length ? aberturas.map(([a,j])=>
         boton("ver-abertura",esc(a.nombre),"",`data-indice="${j}"`)).join(" ") : "ninguna"} ${boton("agregar-abertura-muro","+ Asociar abertura","",`data-indice="${i}"`)}</p>` : "")
       + (cubierta ? detalles("Proyección y entretecho", campo(ruta+".proyeccion","Proyección horizontal (m²)")+
         boton("calcular-faldon","Calcular superficie real","secundario",`data-lista="${ruta}"`)+
-        campos(ruta,[["cielorraso","Cielorraso (informativo)","Incluí sus capas en el sistema constructivo.",["No","Sí"]],
+        campos(ruta,[["cielorraso","Cielorraso (informativo)","Incluir sus capas en el sistema constructivo.",["No","Sí"]],
           ["entretecho","Condición del conjunto","",[["","Sin entretecho"],["ventilado","Entretecho ventilado"],["cerrado","Entretecho no ventilado"]]]])+
-        (x.entretecho?campo(ruta+".factorEntretecho","Factor solar efectivo (0–1)","Ingresá un factor justificado y una U equivalente. El entretecho no se simula como zona."): "")) : "")
-      + desglose("Coeficientes avanzados", campos(ruta,[["hExterior","Transferencia exterior (W/m²·K)","Interviene en la ganancia solar opaca."],
+        (x.entretecho?campo(ruta+".factorEntretecho","Factor solar efectivo (0–1)","Ingresar un factor justificado y una U equivalente. El entretecho no se simula como zona."): "")) : "")
+      + desglose("Coeficientes avanzados", campos(ruta,[["hExterior","Transferencia exterior (W/(m²·K))","Interviene en la ganancia solar opaca."],
         ["emisividad","Emisividad (0–1)","Informativa en esta versión."]]));
   }
   function abertura(x,ruta) {
@@ -509,27 +510,27 @@
     return campos(ruta,[["nombre","Ubicación o nombre"],["muro","Muro y orientación","",muros],["tipo","Tipo de abertura","",tiposAbertura],
       ["area","Superficie total (m²)"],...(x.tipo==="puerta"?[["clasePuerta","Acristalamiento de puerta","",[["opaca","Opaca"],["parcial","Parcialmente vidriada"],["total","Completamente vidriada"]]]]:[]),["vidrio","Tipo de vidrio","",opcionesVidrio],
       ["marco","Marco (descriptivo)"],["sistemaAbertura","Sistema de biblioteca (opcional)","",[["","U ingresada"],...sistemasPara("abertura",x.sistemaAbertura)]],
-      ["u","Transmitancia (W/m²·K)","U ingresada si el sistema está vacío."],
+      ["u","Transmitancia (W/(m²·K))","U ingresada si el sistema está vacío."],
       ["factorSolar","Factor solar (0–1)"],["alcanceSolar","Factor solar declarado para","",[["vidrio","Solo el vidrio"],["conjunto","Toda la abertura"]]],["proteccion","Protección solar","",["Sin protección","Alero","Persiana","Otra"]],
       ["sombra","Factor de sombreado (0–1)","1 deja pasar toda la radiación solar modelada. La protección elegida describe el elemento."]])
-      + (multi()? `<p class="bajada">Ambiente heredado del muro · ${esc(p().ambientes.find(a=>a.id===e().muros.find(m=>m.id===x.muro)?.ambiente)?.nombre ?? "Por asignar")}</p>` : "")
+      + (multi()? `<p class="bajada">Ambiente del muro exterior asociado · ${esc(p().ambientes.find(a=>a.id===e().muros.find(m=>m.id===x.muro)?.ambiente)?.nombre ?? "Por asignar")}</p>` : "")
       + boton("elegir-abertura","Elegir ficha de abertura","secundario",`data-lista="${ruta}"`)
-      + (x.sistemaAbertura ? `<p class="bajada">U aplicada de biblioteca ${uSistema(x.sistemaAbertura)} W/m²·K</p>` : "")
+      + (x.sistemaAbertura ? `<p class="bajada">Transmitancia térmica (U) de biblioteca ${uSistema(x.sistemaAbertura)} W/(m²·K)</p>` : "")
       + desglose("Parámetros avanzados del vidrio", campo(ruta+".fraccionVidrio","Fracción del hueco ocupada por vidrio","El factor declarado para el conjunto se aplica al hueco total. Solo el factor del vidrio usa esta fracción."));
   }
   function envolvente() {
-    return encabezado("Ambientes y envolvente","Asigná cada superficie al espacio que recibe sus cargas.") +
-      (multi()?registroAmbientes()+pista("¿Qué es una zona térmica?","Una temperatura común para ambientes integrados. Escribí el mismo grupo en sus fichas. Sin grupo se calculan por separado."):"") + edicion(
+    return encabezado("Ambientes y envolvente","Asignar cada superficie al espacio que recibe sus cargas.") +
+      (multi()?registroAmbientes()+pista("¿Qué es una zona térmica?","Una temperatura común para ambientes integrados. Escribir el mismo grupo en sus fichas. Sin grupo se calculan por separado."):"") + edicion(
       (multi()&&p().ambientes.length?matriz():"")+
       tarjeta("Muros exteriores", murosResumen()+editorElementos("muros","muro",(x,r,i)=>opaco(x,r,i,false)),
-        "La superficie bruta incluye los huecos. Si una fachada toca varios ambientes, cargá sus partes sin repetir el total.") +
+        "La superficie bruta incluye los huecos. Si una fachada toca varios ambientes, cargar sus partes sin repetir el total.") +
       tarjeta("Cubiertas",editorElementos("cubiertas","cubierta",(x,r,i)=>opaco(x,r,i,true)),
-        "Cargá un faldón por superficie y ambiente. Una losa plana usa 0°. Distribuí su área entre ambientes.") +
+        "Cargar un faldón por superficie y ambiente. Una losa plana usa 0°. Distribuir su área entre ambientes.") +
       `<div id="aberturas">${tarjeta("Ventanas y puertas exteriores",editorElementos("aberturas","abertura",abertura))}</div>` +
       (multi() && p().modoParticiones==="avanzada"?particiones():"") +
       tarjeta("Pisos y masa térmica",campos(escenario,[["sistemaPiso","Sistema de piso (opcional)","",[["","U efectiva ingresada"],...sistemasPara("piso",e().sistemaPiso)]],
-        ["uPiso","U efectiva al terreno (W/m²·K)","Aproximación editable."]]) +
-        desglose("Masa térmica, puentes y entorno", campos(escenario,[["capacidad","Capacidad efectiva (kJ/m²·K)","Incluye aire, mobiliario y masa interior efectiva por m² de piso. Evitá sumarla dos veces."],
+        ["uPiso","U efectiva al terreno (W/(m²·K))","Aproximación editable."]]) +
+        desglose("Masa térmica, puentes y entorno", campos(escenario,[["capacidad","Capacidad efectiva (kJ/(m²·K))","Incluye aire, mobiliario y masa interior efectiva por m² de piso. Evitar sumarla dos veces."],
           ["puentesWK","Puentes térmicos (W/K)","Cero los omite del balance."]])+campo("proyecto.albedo","Albedo del entorno","Fracción solar reflejada por el entorno.")))) +
       boton("pagina","Continuar a sistemas activos →","primario",'data-pagina="activos"');
   }
@@ -557,17 +558,17 @@
         ["potenciaEquipo","Potencia nominal (kW)","Informativa en zona única."]])+
         "<p>El horario de climatización se comparte entre escenarios. Editalo en Datos generales.</p>"),
       "La electricidad depende de la carga sensible y la eficiencia. La modalidad simplificada usa capacidad ideal.");
-    return encabezado("Sistemas activos","Asigná equipos y horarios antes de revisar los consumos generales.") +
+    return encabezado("Sistemas activos","Asignar equipos y horarios antes de revisar los consumos generales.") +
       edicion((multi()?resumenEquipos()+desglose("Editar climatización por ambiente",climatizacionAmbientes()):tradicional())+
       desglose("Ventilación e infiltración",ventilacionGeneral()+(multi()?ventilacionAmbientes():""))+
       tarjeta("Iluminación",editorElementos("luces","luminaria",(x,r)=>equiposCampos(x,r,true),plantillaBoton("luces","Elegir luminaria")),
-        "Mantené un servicio de iluminación equivalente para comparar consumos.") +
+        "Mantener un servicio de iluminación equivalente para comparar consumos.") +
       tarjeta("Electrodomésticos",editorElementos("equipos","equipo",(x,r)=>equiposCampos(x,r,false),plantillaBoton("equipos","Elegir electrodoméstico")),
         "La etiqueta anual prevalece sobre potencia por horas. Las ganancias generales se distribuyen por área útil en el modelo por ambientes.") +
       tarjeta("Ventiladores de circulación",editorElementos("ventiladores","ventilador",(x,r)=>
         campos(r,[["nombre","Nombre"],["cantidad","Cantidad"],["potencia","Potencia eléctrica (W)"],["perfil","Perfil","",perfiles()]])
         + (multi()?asignarAmbiente(r,true):"")+horarioSimple(r,x),plantillaBoton("ventiladores","Elegir ventilador")),
-        "Consumen electricidad y disipan calor interior. El caudal exterior se carga en Ventilación y climatización.") +
+        "Consumen electricidad y disipan calor interior. El caudal exterior se carga en Sistemas activos.") +
       aguaCalienteVista()) + boton("pagina","Ver resultados →","primario",'data-pagina="resultados"');
   }
   const fuentesCampos = [["fuente","Fuente y observaciones"],["estado","Estado de revisión","",metadatos],["fecha","Fecha (AAAA-MM-DD)"]];
@@ -581,7 +582,7 @@
         + desglose("Fuente y revisión",campos(ruta,fuentesCampos))
         + boton("quitar","Quitar material","quitar",`data-lista="biblioteca.materiales" data-indice="${i}"`), "elemento");
     }).join("");
-    const sistemas = tabla(["Sistema","Tipo","U (W/m²·K)",""],b().sistemas.map((s,i)=>[
+    const sistemas = tabla(["Sistema","Tipo","Transmitancia U (W/(m²·K))",""],b().sistemas.map((s,i)=>[
       esc(s.nombre),esc(({muro:"Muro",cubierta:"Cubierta",piso:"Piso",abertura:"Ventana o puerta",particion:"Partición interior"})[tipoSistema(s)] ?? "General"),uSistema(s.id),
       boton("sistema-biblioteca","Editar","",`data-indice="${i}" aria-label="Editar ${esc(s.nombre)}"`)]));
     const fichas = Object.keys(equipoLabels).map(tipo => {
@@ -590,28 +591,28 @@
         boton("editar-plantilla","Editar ficha","",`data-tipo="${tipo}" data-indice="${i}"`)]);
       return detalles(equipoLabels[tipo],tabla(["Equipo","Dato energético",""],filas)+boton("editar-plantilla","+ Crear ficha","secundario",`data-tipo="${tipo}"`),"elemento");
     }).join("");
-    return encabezado("Biblioteca técnica","Materiales, sistemas constructivos y equipos que podés seleccionar en la evaluación.") +
+    return encabezado("Biblioteca técnica","Materiales, sistemas constructivos y equipos que se pueden seleccionar en la evaluación.") +
       tarjeta("Materiales",material+boton("agregar","+ Agregar material","secundario",'data-lista="biblioteca.materiales"')) +
       tarjeta("Sistemas constructivos",sistemas+boton("sistema-biblioteca","+ Crear sistema","secundario"),
-        "Definí un sistema mediante capas o ingresá una transmitancia medida o calculada.") +
-      tarjeta("Aberturas", tabla(["Ficha","U (W/m²·K)","Factor solar",""],b().aberturas.map((x,i)=>[esc(x.nombre),n(x.u,true),n(x.factorSolar,true),
+        "Definir un sistema mediante capas o ingresar una transmitancia medida o calculada.") +
+      tarjeta("Aberturas", tabla(["Ficha","Transmitancia U (W/(m²·K))","Factor solar",""],b().aberturas.map((x,i)=>[esc(x.nombre),n(x.u,true),n(x.factorSolar,true),
         boton("editar-abertura","Editar ficha","",`data-indice="${i}"`)]))+boton("editar-abertura","+ Crear ficha","secundario")) +
       tarjeta("Equipos",fichas) + referenciaEditable();
   }
   function referenciaEditable() {
     const ruta="biblioteca.convencional";
     const opaco=(k,t)=>detalles(t,campos(ruta+"."+k,[["sistema","Sistema","",sistemasPara(k,get(ruta+"."+k+".sistema"))],
-      ["absortancia","Absortancia"],["hExterior","Coef. exterior (W/m²·K)"],["emisividad","Emisividad informativa"]]));
-    const abertura=k=>detalles(k==="ventana"?"Ventana convencional":"Puerta convencional",campos(ruta+"."+k,[["u","U (W/m²·K)"],
+      ["absortancia","Absortancia"],["hExterior","Coef. exterior (W/(m²·K))"],["emisividad","Emisividad informativa"]]));
+    const abertura=k=>detalles(k==="ventana"?"Ventana convencional":"Puerta convencional",campos(ruta+"."+k,[["u","Transmitancia U (W/(m²·K))"],
       ["factorSolar","Factor del vidrio"],["sombra","Multiplicador de sombra"]]));
     return tarjeta("Parámetros convencionales provisionales",campo(ruta+".fuente","Procedencia")
       +opaco("muro","Muro convencional")+opaco("cubierta","Cubierta convencional")+abertura("ventana")+abertura("puerta")
       +detalles("Eficiencias y parámetros térmicos",campos(ruta+".termicos",[
         ["modoFrio","Unidad de frío","",Motor.tiposEficiencia],["eficienciaFrio","Eficiencia de frío"],
         ["modoCalor","Unidad de calor","",Motor.tiposEficiencia],["eficienciaCalor","Eficiencia de calor"],
-        ["capacidad","Masa efectiva (kJ/m²·K)"],["uPiso","U de suelo (W/m²·K)"],["puentesWK","Puentes (W/K)"]])
+        ["capacidad","Masa efectiva (kJ/(m²·K))"],["uPiso","U de suelo (W/(m²·K))"],["puentesWK","Puentes (W/K)"]])
         +campos(ruta+".luz",[["potencia","Potencia luminaria (W)"],["control","Fracción tras control"]])
-        +campos(ruta+".acs",[["eficiencia","Eficiencia ACS"],["solar","Fracción solar ACS"],["energia","Fuente ACS","",Motor.flex]]))
+        +campos(ruta+".acs",[["eficiencia","Eficiencia de agua caliente"],["solar","Fracción solar de agua caliente"],["energia","Fuente de agua caliente","",Motor.flex]]))
       +detalles("Caudales del ejemplo de Luque",campos(ruta+".aire",[["higiene","Aire directo (ren/h)"],["infiltracion","Infiltración (ren/h)"],
         ["mecanica","Aire mecánico adicional (ren/h)"]])
         + "<p>Se aplican al elegir el ejemplo de Luque en Ventilación. La base automática conserva los caudales de la propuesta.</p>")
@@ -651,13 +652,13 @@
   function clima() {
     const c=estado.clima;
     const datos=estadisticas(c);
-    return encabezado("Datos climáticos","Revisá la estación y la serie que utiliza este proyecto.") +
+    return encabezado("Datos climáticos","Revisar la estación y la serie que utiliza este proyecto.") +
       tarjeta("Estación meteorológica",selectorEstacion()+`
         <p class="bajada">${esc(c.periodo)} · ${n(c.latitud,true)}°, ${n(c.longitud,true)}° · UTC${n(c.utc)} · ${n(c.elevacionM)} m</p>
-        <p>Verificá que la serie represente el sitio. Las series integradas usan registros horarios TMYx 2007–2021.</p>`) +
+        <p>Verificar que la serie represente el sitio. Las series integradas usan registros horarios TMYx 2007–2021.</p>`) +
       tarjeta("Qué representa la serie", `<p><strong>EPW</strong> es un formato de clima horario para simulación. Un <strong>año meteorológico típico</strong> reúne meses representativos de varios años.
       <strong>TMYx</strong> identifica la serie típica elaborada por Climate.OneBuilding a partir de observaciones y radiación de reanálisis.</p>
-      <p>El motor usa temperatura exterior, radiación global horizontal, directa normal y difusa horizontal, además de temperatura del suelo. La humedad, rocío, presión y viento se conservan como información climática. El balance es de calor sensible.</p>`) +
+      <p>El cálculo utiliza temperatura exterior, radiación global horizontal, directa normal y difusa horizontal, además de temperatura del suelo. La humedad, rocío, presión y viento se conservan como información climática. El balance es de calor sensible.</p>`) +
       `<div class="clima-grid">${graficoClima("Temperatura exterior media","°C",datos.map(f=>f[0]))}
       ${graficoClima("Humedad relativa media","%",datos.map(f=>f[1]))}
       ${graficoClima("Radiación global horizontal","kWh/m² por mes",datos.map(f=>f[2]))}
@@ -668,7 +669,7 @@
       tarjeta("Valores mensuales", detalles("Temperatura, humedad y viento",tabla(["Mes","Temperatura (°C)","Humedad (%)","Viento (m/s)"],
         datos.map((fila,i)=>[mesCompleto[i],n(fila[0],true),n(fila[1],true),n(fila[9],true)])))) +
       tarjeta("Intercambio y datos de origen",desglose("Importar, exportar y ajustar temperaturas de terreno",
-        `<p>${esc(c.fuente)} · ${esc(c.observaciones)}</p><p>Importá JSON horario de 8760 registros. El repositorio incluye un conversor de EPW a JSON.</p>
+        `<p>${esc(c.fuente)} · ${esc(c.observaciones)}</p><p>Importar JSON horario de 8760 registros. Seleccionar un archivo climático en el formato de la aplicación.</p>
         <div class="linea-botones">${boton("importar-clima","Importar clima JSON")}${boton("exportar-clima","Exportar clima JSON")}${boton("original-clima","Restaurar Pettirossi")}</div>
         ${tabla(["Mes","Temperatura del terreno (°C)"],c.terreno05mC.map((_,i)=>[mesCompleto[i],control("clima.terreno05mC."+i,"Terreno "+mesCompleto[i])]))}`));
   }
@@ -678,13 +679,15 @@
       ${boton("guardar-predeterminados","Usar como predeterminado")}${boton("restaurar-predeterminados","Restaurar predeterminados")}
       ${boton("exportar-proyecto","Respaldar proyecto JSON")}${boton("exportar-biblioteca","Exportar biblioteca")}
       ${boton("importar-biblioteca","Importar biblioteca")}</div>`) +
-      tarjeta("Cuándo revisar un supuesto",`<p>Los 100 kJ/m²·K de masa efectiva y 0,65 W/m²·K hacia el suelo provienen del prototipo de Luque. Ajustalos cuando tengas una estimación documentada. El albedo 0,20 y el coeficiente externo constante son aproximaciones. La emisividad se registra como metadato; el balance solar omite el intercambio infrarrojo.</p>
-      <p>Si la cubierta tiene un entretecho, ingresá valores equivalentes del conjunto verificados por proyecto. El modelo por ambientes no calcula confort ni calidad de aire.</p>`);
+      tarjeta("Cuándo revisar un supuesto",`<p>Los 100 kJ/(m²·K) de masa efectiva y 0,65 W/(m²·K) hacia el suelo provienen del prototipo de Luque. Ajustalos cuando tengas una estimación documentada. El albedo 0,20 y el coeficiente externo constante son aproximaciones. La emisividad se registra como metadato; el balance solar omite el intercambio infrarrojo.</p>
+      <p>Si la cubierta tiene un entretecho, ingresar valores equivalentes del conjunto verificados por proyecto. El modelo por ambientes no calcula confort ni calidad de aire.</p>`);
   }
+  let documento="guia-aplicacion";
   function ayuda() {
-    return encabezado("Manual de usuario","Guía práctica para evaluar una vivienda.") +
-      `<div class="linea-botones">${boton("manual-descargar","Descargar manual HTML","primario")}${boton("imprimir","Imprimir guía")}</div>
-      <style>${ManualUsuario.estilo}</style><article class="manual">${ManualUsuario.contenido}</article>`;
+    return encabezado("Documentación técnica","Edición 0.5 · Evaluación residencial experimental")+
+      `<div class="linea-botones">${Object.entries(ManualUsuario.titulos).map(([key,label])=>boton("publicacion",label,documento===key?"primario":"",`data-doc="${key}"`)).join("")}</div>
+       <div class="linea-botones">${boton("manual-descargar","Descargar documento HTML")}${boton("imprimir","Imprimir o guardar PDF")}</div>
+       <style>${ManualUsuario.estilo}</style><article class="manual">${ManualUsuario.docs[documento]}</article>`;
   }
   function validacion() {
     const ref = ReferenciaManual;
@@ -696,17 +699,17 @@
     referenciaMultizona ??= Evaluacion.calcular(LuqueAmbientes());
     const dif = (calculado, publicado) => n(calculado-publicado,true);
     const f = (label, ref, dato, extra = "") => [label,n(ref,true),n(dato,true),Number.isFinite(dato) ? dif(dato,ref) + extra : "—"];
-    return encabezado("Casos de estudio","Vivienda urbana Modelo U · Luque, Paraguay") +
-      tarjeta("Modelo U de Luque",`<p>Vivienda unifamiliar de 50,42 m², reconstruida a partir del Manual de Construcción Sostenible para la Vivienda Social en Paraguay.
+    return encabezado("Casos de estudio","Vivienda urbana histórica · Luque, Paraguay") +
+      tarjeta("Vivienda urbana de Luque",`<p>Vivienda unifamiliar de 50,42 m², reconstruida a partir del Manual de Construcción Sostenible para la Vivienda Social en Paraguay.
         La propuesta combina aislamiento de muro y cubierta, cambios de equipos y aporte solar para agua caliente.</p>
         <div class="linea-botones">${boton("caso","Abrir copia editable","primario")}
         ${boton("caso-ambientes","Abrir reconstrucción experimental por ambientes")}</div>`) +
       tarjeta("Totales anuales del manual",
         tabla(["Indicador","Manual","Calculado","Diferencia"], [
-          f("Caso base (kWh/año)",ra,r?.base.anual.total),f("Caso propuesto (kWh/año)",rz,r?.propuesta.anual.total),
-          f("Reducción (kWh/año)",ra-rz,r?.reduccion),f("Ahorro (%)",100*(ra-rz)/ra,r?.ahorroPct," pp"),
-          f("Intensidad base (kWh/m²·año)",ra/ref.area,r?.base.anual.intensidad),
-          f("Intensidad propuesta (kWh/m²·año)",rz/ref.area,r?.propuesta.anual.intensidad),
+          f("Caso convencional (kWh/año)",ra,r?.base.anual.total),f("Caso propuesto (kWh/año)",rz,r?.propuesta.anual.total),
+          f("Reducción (kWh/año)",ra-rz,r?.reduccion),f("Reducción (%)",100*(ra-rz)/ra,r?.ahorroPct," pp"),
+          f("Intensidad base (kWh/(m²·año))",ra/ref.area,r?.base.anual.intensidad),
+          f("Intensidad propuesta (kWh/(m²·año))",rz/ref.area,r?.propuesta.anual.intensidad),
           ...(r ? [["Desviación relativa base","—","—",n(100*(r.base.anual.total/ra-1),true)+" %"],
             ["Desviación relativa propuesta","—","—",n(100*(r.propuesta.anual.total/rz-1),true)+" %"]] : []),
         ]) + `<p class="bajada">Regresión V0.2–V0.3 simplificada · 3.908,61 y 3.016,71 kWh/año · 22,82 %.</p><p class="bajada">Manual de Construcción Sostenible para la Vivienda Social en Paraguay, tabla 4.3 (pág. 183) y tabla 4.8 (pág. 199).</p>`,
@@ -722,7 +725,7 @@
       tarjeta("Reconstrucción experimental por ambientes",tabla(["Indicador","V0.2 / V0.3 global","V0.3 por ambientes"],[
         ["Base (kWh/año)",n(r.base.anual.total,true),n(referenciaMultizona.base.anual.total,true)],
         ["Propuesta (kWh/año)",n(r.propuesta.anual.total,true),n(referenciaMultizona.propuesta.anual.total,true)],
-        ["Ahorro (%)",n(r.ahorroPct,true),n(referenciaMultizona.ahorroPct,true)],
+        ["Reducción (%)",n(r.ahorroPct,true),n(referenciaMultizona.ahorroPct,true)],
       ]),"La reconstrucción redistribuye la envolvente y usa hipótesis adicionales de área de suelo, horarios y equipos. Hay horas activas fuera de consigna.") +
       estrategiasResumen(original.base,original.propuesta,original.biblioteca,original.proyecto);
   }
@@ -752,10 +755,10 @@
       ["Equipos",equipos.reduce((v,x)=>v+x.cantidad,0),"instalados"],
       ["Capacidad",equipos.reduce((v,x)=>v+x.cantidad*Zonas.capacidadW(x.capacidad,x.unidad)/1000,0),"kW térmicos"],
       ["Climatizada",completos?a.climatizada:null,"m² útiles"],
-      ["COP mínimo",equipos.length?Math.min(...equipos.map(x=>{try{return Zonas.copFrio(x)}catch{return NaN}})):null,"frío"]]:
+      ["Coeficiente de rendimiento (COP) mínimo",equipos.length?Math.min(...equipos.map(x=>{try{return Zonas.copFrio(x)}catch{return NaN}})):null,"frío"]]:
       [["Área útil",completos?a.util:null,"m² interiores"],["Ambientes",p().ambientes.length,"registrados"],
        ["Climatizada",completos?a.climatizada:null,"m² atendidos"],["Volumen",completos&&a.volumen>0?a.volumen:null,"m³ interiores"],
-       ["WWR",f.neto>=0?f.wwr:null,"% de ventanas"]];
+       ["Relación ventana-muro (WWR)",f.neto>=0?f.wwr:null,"% de ventanas"]];
     return `<div class="cifras">${items.map(([k,v,u])=>kpi(k,Number.isFinite(v)?n(v,true):"—",u)).join("")}</div>`+
       (!resultado?nota(esc(errorCalculo)):"");
   }
@@ -769,13 +772,13 @@
       return [["M","C","V","P","S"][i]+"01",["Muros","Cubiertas","Ventanas","Puertas","Piso"][i],control(piso?escenario+".sistemaPiso":ruta+t,t,opciones),u,
         hueco?boton("pagina","Fichas","","data-pagina=biblioteca"):editarSistema(piso?escenario+".sistemaPiso":ruta+t,t)];
     });
-    return encabezado("Sistemas constructivos","Definí los valores comunes antes de medir las fachadas.")+edicion(
-      tarjeta("Sistemas predeterminados",tabla(["Rol","Elemento","Sistema o ficha","U (W/m²·K)","Biblioteca"],filas)+
-      campo(escenario+".uPiso","U del piso sin ficha (W/m²·K)")+
+    return encabezado("Sistemas constructivos","Definir los valores comunes antes de medir las fachadas.")+edicion(
+      tarjeta("Sistemas predeterminados",tabla(["Identificador","Elemento","Sistema o ficha","Transmitancia U (W/(m²·K))","Biblioteca"],filas)+
+      campo(escenario+".uPiso","U del piso sin ficha (W/(m²·K))")+
       pista("¿Qué indica la transmitancia U?","El flujo térmico por m² y grado de diferencia. A menor U, mayor resistencia térmica.")+
       boton("pagina","Biblioteca y sistemas personalizados","","data-pagina=biblioteca"),
       "Muros, cubiertas y aberturas se aplican a elementos nuevos. Los existentes conservan sus excepciones. El piso es común a toda la vivienda.")+
-      tarjeta("Sistemas disponibles",tabla(["Código","Nombre","U (W/m²·K)","Referencia"],b().sistemas.map(x=>[esc(x.id),esc(x.nombre),uSistema(x.id),esc(x.fuente)]))))+
+      tarjeta("Sistemas disponibles",tabla(["Código","Nombre","Transmitancia U (W/(m²·K))","Referencia"],b().sistemas.map(x=>[esc(x.id),esc(x.nombre),uSistema(x.id),esc(x.fuente)]))))+
       boton("pagina","Continuar a ambientes →","primario","data-pagina=envolvente");
   }
   function matriz(){
@@ -796,17 +799,17 @@
     const sectores=giros.map(g=>[rumbo(g),Fachadas.resumen(s,orientados(g))]);
     const max=Math.max(1,...sectores.map(x=>x[1].bruto));
     return tarjeta("Fachadas por ambiente",`<div class="linea-botones">${["muro","ventana","puerta"].map((t,i)=>boton("matriz-tipo",["Muros","Ventanas","Puertas"][i],t===tipo?"primario":"",`data-tipo="${t}"`)).join("")}
-      ${tipo==="muro"?boton("medida",largo?"Usar áreas":"Usar longitudes"):""}${boton("diagonal",diagonales?"4 rumbos":"8 rumbos")}</div>
+      ${tipo==="muro"?boton("medida",largo?"Usar áreas":"Usar longitudes"):""}${boton("diagonal",diagonales?"4 orientaciones":"8 orientaciones")}</div>
       <p>${largo?"Longitud en m × altura del ambiente":"Superficie en m²"} · Ejes del plano · Giro del proyecto ${n(p().rotacion,true)}°</p>`+
       tabla(["Ambiente",...angulos.map(x=>x[1])],filas)+
-      pista("Orientación, superficie y WWR","Usá la normal exterior del muro. El norte vale 0° y el este 90°. Medí el muro bruto con huecos. WWR = ventanas completas con marco / fachada bruta. Las puertas se descuentan del opaco.")+
-      `<p class="bajada">Usá ↗ para las excepciones. Para dividir una cara, agregá otro tramo abajo con la misma orientación. Las celdas con varios tramos muestran la suma y se editan en el detalle. Los azimuts libres se editan en Muros exteriores.</p>`)+
+      pista("Orientación, superficie y WWR","Usar la normal exterior del muro. El norte vale 0° y el este 90°. Medir el muro bruto con huecos. WWR = ventanas completas con marco / fachada bruta. Las puertas se descuentan del opaco.")+
+      `<p class="bajada">Usar ↗ para las excepciones. Para dividir una cara, agregar otro tramo abajo con la misma orientación. Las celdas con varios tramos muestran la suma y se editan en el detalle. Los azimuts libres se editan en Muros exteriores.</p>`)+
       tarjeta("Balance de superficies",`<div class="dos"><div>${barras(sectores.map(([r,v])=>[r,v.bruto,v.ventanas]),max,"m²")}</div><p>Fachada bruta en verde oscuro y ventanas en lima. Orientaciones reales después del giro.</p></div>`+
-      tabla(["Ambiente o rumbo","Bruta m²","Ventanas m²","Puertas m²","Neta m²","WWR %"],[
+      tabla(["Ambiente u orientación","Bruta m²","Ventanas m²","Puertas m²","Neta m²","WWR %"],[
         ...p().ambientes.map(a=>resumen(a.nombre,s.muros.filter(m=>m.ambiente===a.id))),
         ...giros.map(g=>resumen(rumbo(g),orientados(g))),resumen("Vivienda",s.muros)]))+
       (p().niveles===1?tarjeta("Una planta",boton("losa","Crear cubiertas planas faltantes")+" "+boton("terreno","Todo el piso sobre terreno"),
-      "Aplicá solo si el área real coincide con la útil. Se conservan las cubiertas ya registradas. La opción de terreno reemplaza las áreas individuales. Verificá aleros y espesores."):"");
+      "Aplicar solo si el área real coincide con la útil. Se conservan las cubiertas ya registradas. La opción de terreno reemplaza las áreas individuales. Verificar aleros y espesores."):"");
   }
   function barras(filas,max,unidad){
     return filas.map(([nombre,v,w])=>`<div class="renglon"><strong>${esc(nombre)}</strong><span>${n(v,true)}${w!=null?" / "+n(w,true):""} ${unidad}</span>
@@ -822,8 +825,17 @@
   }
   function panelAnual(){
     const {base,propuesta}=resultado;
+    const servicio=propuesta.zonas?desglose("Comparabilidad del servicio de climatización",
+      tabla(["Indicador","Convencional","Propuesta"],[
+        ["Superficie climatizada (m²)",z=>z.horasProgramadas?z.area:0],
+        ["Disponibilidad (horas-zona)",z=>z.horasProgramadas],["Funcionamiento (horas-zona)",z=>z.horasFuncionamiento],
+        ["Demanda ideal (kWh térmicos)",z=>z.frioIdeal+z.calorIdeal],["Entrega (kWh térmicos)",z=>z.frio+z.calor],
+        ["Demanda no satisfecha (kWh térmicos)",z=>z.noSatisfecha],["Fuera de consigna (horas-zona)",z=>z.horasInsatisfechas],
+        ["Electricidad para climatización (kWh)",z=>z.electricidad]
+      ].map(([k,f])=>[k,...[base,propuesta].map(s=>n(s.zonas.reduce((a,z)=>a+f(z),0),true))]))+
+      "<p>El cálculo ideal conserva su propia evolución térmica. La demanda no satisfecha es un indicador de comparación por intervalo. No equivale a restar los totales anuales. Las horas simultáneas se suman por zona.</p>"):"";
     const zonas=propuesta.zonas?.map(z=>[z.ambientes.join(" + "),z.frioIdeal+z.calorIdeal])??[];
-    return `<div class="dos">${tarjeta("Energía final anual",barras([["Convencional",base.anual.total],["Propuesta",propuesta.anual.total]],Math.max(1,base.anual.total,propuesta.anual.total),"kWh"))}
+    return servicio+`<div class="dos">${tarjeta("Energía final anual",barras([["Convencional",base.anual.total],["Propuesta",propuesta.anual.total]],Math.max(1,base.anual.total,propuesta.anual.total),"kWh"))}
       ${zonas.length?tarjeta("Demanda útil por zona",barras(zonas,Math.max(1,...zonas.map(x=>x[1])),"kWh"),"Frío y calor ideales · propuesta"):""}</div>`+
       (baseAuto()?desglose("Evaluar estrategias por separado",boton("ensayar","Simular cada medida frente a la base")+`<div id="medidas"></div>`):"");
   }
@@ -833,7 +845,7 @@
       const r=Evaluacion.calcular(estado,{proyecto,base,propuesta:{...base,[k]:propuesta[k]}});
       return [nombre,r.reduccion];
     });
-    document.querySelector("#medidas").innerHTML="<p>Ahorro anual individual. Los efectos interactúan y no se suman. Revisá el servicio térmico.</p>"+barras(filas.map(([t,v])=>[t+(v<0?" · aumento":" · ahorro"),Math.abs(v)]),Math.max(1,...filas.map(x=>Math.abs(x[1]))),"kWh");
+    document.querySelector("#medidas").innerHTML="<p>Reducción anual estimada por medida. Los efectos interactúan y no se suman. Revisar el servicio térmico.</p>"+barras(filas.map(([t,v])=>[t+(v<0?" · aumento":" · ahorro"),Math.abs(v)]),Math.max(1,...filas.map(x=>Math.abs(x[1]))),"kWh");
   }
 
   const vistas = { proyecto, sistemas, envolvente, activos:climatizacion, resultados, validacion, biblioteca, clima, ayuda, avanzada };
@@ -913,7 +925,7 @@
       case "muros": return { ...conSistemas,absortancia:CasoLuque.base.muros[0].absortancia,sistema:sistemasPara("muro")[0]?.[0] ?? "",id:"m-"+Date.now(),nombre:"Muro "+(lista.length+1) };
       case "cubiertas": return { ...conSistemas,absortancia:CasoLuque.base.cubiertas[0].absortancia,sistema:sistemasPara("cubierta")[0]?.[0] ?? "",nombre:"Cubierta "+(lista.length+1),pendiente:0,tipoCubierta:"Plana",cielorraso:"No",entretecho:"",factorEntretecho:null,proyeccion:null };
       case "aberturas":
-        if (!e().muros.length) throw new Error("Agregá primero un muro exterior.");
+        if (!e().muros.length) throw new Error("Agregar primero un muro exterior.");
         return {nombre:"Abertura "+(lista.length+1),muro:e().muros[0].id,tipo:"ventana",area:0,
           u:5.7,fraccionVidrio:0.8,factorSolar:0.8,sombra:1,vidrio:"simple",sistemaAbertura:"",proteccion:"Sin protección",alcanceSolar:"vidrio",clasePuerta:"opaca"};
       case "ambientes": return Zonas.nuevaHabitacion(idNuevo("amb"),"Ambiente "+(lista.length+1));
@@ -937,21 +949,21 @@
   function borrar(ruta, i) {
     const fila = get(ruta)[i];
     if (ruta.endsWith(".muros") && e().aberturas.some(a => a.muro === fila.id)) {
-      throw new Error("Reasigná o quitá las aberturas de ese muro antes de eliminarlo.");
+      throw new Error("Reasignar o quitar las aberturas de ese muro antes de eliminarlo.");
     }
     if (ruta === "biblioteca.sistemas" && [estado.base,estado.propuesta]
       .some(s => s.sistemaPiso===fila.id || s.patron?.muro===fila.id || s.patron?.cubierta===fila.id || s.aberturas.some(x=>x.sistemaAbertura===fila.id)
         || [...s.muros,...s.cubiertas,...s.particiones].some(x => x.sistema === fila.id))) {
-      throw new Error("El sistema está en uso. Reasigná las superficies antes de eliminarlo.");
+      throw new Error("El sistema está en uso. Reasignar las superficies antes de eliminarlo.");
     }
     if (ruta==="proyecto.ambientes" && [estado.base,estado.propuesta].some(s=>
       [...s.muros,...s.cubiertas,...s.luces,...s.equipos,...s.ventiladores,...s.aireAmbientes].some(x=>x.ambiente===fila.id) ||
       s.particiones.some(x=>x.origen===fila.id||x.destino===fila.id) ||
       s.climas.some(x=>Zonas.ambienteEquipo(p(),x)?.id===fila.id))) {
-      throw new Error("Reasigná las superficies, cargas y equipos antes de quitar el ambiente.");
+      throw new Error("Reasignar las superficies, cargas y equipos antes de quitar el ambiente.");
     }
     if (ruta === "biblioteca.materiales" && b().sistemas.some(s => s.capas.some(c => c.material === fila.id))) {
-      throw new Error("El material está en uso. Reasigná las capas antes de eliminarlo.");
+      throw new Error("El material está en uso. Reasignar las capas antes de eliminarlo.");
     }
     get(ruta).splice(i,1);
   }
@@ -962,15 +974,15 @@
       const piso=amb?.piso ?? p().piso ?? (p().niveles===1?p().util:null);
       const V=amb?.volumen ?? (p().util>0 ? Motor.volumenProyecto(p()) : null);
       const diferencia=amb && p().util && Math.abs(amb.util-p().util)>Math.max(1,0.05*p().util);
-      if(amb&&(!p().ambientes.length||p().ambientes.some(x=>!(x.area>0)))) el.textContent="Cargá los ambientes y sus áreas en la etapa 3 para obtener las superficies y el volumen.";
+      if(amb&&(!p().ambientes.length||p().ambientes.some(x=>!(x.area>0)))) el.textContent="Cargar los ambientes y sus áreas en la etapa 3 para obtener las superficies y el volumen.";
       else el.textContent=(amb?`Útil registrada ${n(amb.util,true)} m² · Climatizada ${n(amb.climatizada,true)} m² · `:"")
         +"Volumen interior "+n(V,true)+" m³ · Piso sobre terreno "+n(piso,true)+" m²"
-        +(diferencia?" · Revisá la diferencia frente al área útil general guardada.":"")
+        +(diferencia?" · Revisar la diferencia frente al área útil general guardada.":"")
         +(amb&&amb.util>p().construida&&p().construida>0?" · El área útil registrada supera la construida.":"");
     }
     const a=panel.querySelector("[data-ubicacion-aviso]");
     if (a) a.textContent=p().climaUbicacion===p().ubicacion && p().ubicacion ?
-      "Estación confirmada para "+p().ubicacion+"." : "Verificá la representatividad. Cambiar la ubicación conserva la estación.";
+      "Estación confirmada para "+p().ubicacion+"." : "Verificar la representatividad. Cambiar la ubicación conserva la estación.";
     panel.querySelectorAll("[data-vol-amb]").forEach(node=>{
       node.textContent=n(Zonas.volumen(p().ambientes[Number(node.dataset.volAmb)],p()),true);
     });
@@ -984,6 +996,7 @@
     panel.querySelectorAll(".tabla").forEach((x,i)=>{x.scrollLeft=scroll[i]??0;});
   }
   function preparar(d) {
+    if(d.proyecto.nombre==="Casa Patio · 80 m²") d.proyecto.nombre="Vivienda didáctica de 80 m²";
     d.proyecto.tipologia ??= "Vivienda unifamiliar";
     d.proyecto.modoTermico ??= "global";
     d.proyecto.ambientes ??= [];
@@ -1040,7 +1053,7 @@
     const s=estado.borrador;
     modal(sistemaEdicion.indice==null ? "Crear sistema constructivo" : "Editar sistema constructivo",campos("borrador",[
       ["nombre","Nombre"],["tipo","Aplicación","",[["","General"],["muro","Muro"],["cubierta","Cubierta"],["piso","Piso"],["particion","Partición interior"],["abertura","Ventana o puerta"]]],
-      ["modo","Definición","",[["directa","U directa"],["capas","Capas y resistencias"]]],...(s.modo==="directa" ? [["u","U (W/m²·K)"]] : [])])
+      ["modo","Definición","",[["directa","U directa"],["capas","Capas y resistencias"]]],...(s.modo==="directa" ? [["u","Transmitancia U (W/(m²·K))"]] : [])])
       + (s.modo==="capas" ? tabla(["Material","Espesor (m)","R directa (m²·K/W)",""],s.capas.map((_,i)=>{
         const ruta="borrador.capas."+i;
         return [control(ruta+".material","Material", [["","R declarada"], ...b().materiales.map(m=>[m.id,m.nombre])]),
@@ -1082,7 +1095,7 @@
     const {tipo,indice}=plantillaEdicion;
     const filas=structuredClone(bibliotecaActiva(tipo));
     const x=estado.borrador;
-    if (!quitar && !x.nombre.trim()) throw new Error("Ingresá el nombre del equipo.");
+    if (!quitar && !x.nombre.trim()) throw new Error("Ingresar el nombre del equipo.");
     if (quitar) filas.splice(indice,1);
     else if (indice==null) filas.push(x);
     else filas[indice]=x;
@@ -1106,7 +1119,7 @@
   let siguientePerfil = 0;
   function editarHorario(el) {
     const horas=el.valueAsNumber;
-    if (!(horas>=0 && horas<=24)) throw new Error("Ingresá entre 0 y 24 horas diarias.");
+    if (!(horas>=0 && horas<=24)) throw new Error("Ingresar entre 0 y 24 horas diarias.");
     const ruta=el.dataset.horario;
     const esClima=!ruta.includes(".");
     if (esClima && !Number.isInteger(horas)) throw new Error("Climatización usa horas enteras.");
@@ -1151,9 +1164,9 @@
       ["Electrodomésticos",...[base,z].map(s=>s.equipos.map(x=>esc(x.nombre)+" ×"+n(x.cantidad,true)+(x.anual!=null ? " · "+n(x.anual,true)+" kWh/año" : " · "+n(x.potencia,true)+" W")).join("<br>") || "—")],
       ["Agua caliente",...[base,z].map(s=>n(s.acs.litrosPersonaDia,true)+" L/persona·día · "+n(s.acs.usoC,true)+" °C · "+n(100*s.acs.solar,true)+" % solar · "+esc(s.acs.energia))],
     ];
-    return tarjeta("Estrategias y parámetros compartidos",tabla(["Parámetro","Caso base","Caso propuesto","Relación"],
+    return tarjeta("Estrategias y parámetros compartidos",tabla(["Parámetro","Caso convencional","Caso propuesto","Relación"],
       filas.map(([k,a,z])=>[k,a,z,a===z?"Coincide":"Cambia"])),
-      "El clima y el registro de ocupación se comparten. Revisá las diferencias de envolvente, equipos, horario y consigna antes de comparar.");
+      "El clima y el registro de ocupación se comparten. Revisar las diferencias de envolvente, equipos, horario y consigna antes de comparar.");
   }
 
   function prepararACS(x) {
@@ -1195,7 +1208,7 @@
     estado.borrador.fecha ??=b().consulta??"";
     if (indice==null) estado.borrador.nombre="Nueva abertura";
     modal("Ficha de abertura",campos("borrador",[["nombre","Nombre"],["tipo","Tipo","",tiposAbertura],
-      ["u","Transmitancia (W/m²·K)"],["factorSolar","Factor solar"],["alcanceSolar","Alcance","",[["vidrio","Solo vidrio"],["conjunto","Abertura completa"]]],
+      ["u","Transmitancia (W/(m²·K))"],["factorSolar","Factor solar"],["alcanceSolar","Alcance","",[["vidrio","Solo vidrio"],["conjunto","Abertura completa"]]],
       ["fraccionVidrio","Fracción vidriada"]])+desglose("Procedencia",campos("borrador",fuentesCampos))+
       `<div class="linea-botones">${boton("guardar-ficha-abertura","Guardar ficha","primario")}
         ${indice==null?"":boton("quitar-ficha-abertura","Quitar ficha","quitar")}</div>`);
@@ -1209,7 +1222,7 @@
   }
   function ambienteClima(id) {
     const ambiente=p().ambientes.find(x=>x.id===id);
-    if (!ambiente) throw new Error("Elegí un ambiente registrado.");
+    if (!ambiente) throw new Error("Seleccionar un ambiente registrado.");
     return ambiente;
   }
   function agregarEquipo(ambiente,ficha={}) {
@@ -1224,7 +1237,7 @@
     const ambiente=ambienteClima(id);
     if (condicion==="compartido") {
       const destinos=p().ambientes.filter(x=>Zonas.claveZona(x)!==Zonas.claveZona(ambiente));
-      if (!destinos.length) throw new Error("Registrá otro ambiente para compartir la climatización.");
+      if (!destinos.length) throw new Error("Registrar otro ambiente para compartir la climatización.");
       modal("Compartir climatización",`<div class="linea-botones">${destinos.map(x=>boton("compartir-clima",esc(x.nombre),"",
         `data-ambiente="${esc(id)}" data-destino="${esc(x.id)}"`)).join("")}</div>`);
       return;
@@ -1251,7 +1264,8 @@
     actualizarVista();
   }
   const acciones = {
-    capitulo:el=>{abrirPagina("ayuda");document.getElementById("guia"+el.dataset.cap)?.scrollIntoView();},
+    publicacion:el=>{documento=el.dataset.doc;abrirPagina("ayuda");},
+    capitulo:el=>{documento="guia-aplicacion";abrirPagina("ayuda");document.getElementById("guia"+el.dataset.cap)?.scrollIntoView();},
     ejemplo:()=>{estado=preparar(Fachadas.ejemplo());escenario="propuesta";calcular();abrirPagina("proyecto");},
     ensayar,
     "matriz-tipo":el=>{tipoMatriz=el.dataset.tipo; actualizarVista();},
@@ -1259,7 +1273,7 @@
     diagonal:()=>{diagonales=!diagonales;actualizarVista();},
     "detalle-celda":el=>{for(const i of el.dataset.indices.split(",")) verFila(eRuta(el.dataset.clave),Number(i));},
     losa:()=>{
-      if(p().ambientes.some(a=>!(a.area>0))) throw Error("Completá las superficies útiles.");
+      if(p().ambientes.some(a=>!(a.area>0))) throw Error("Completar las superficies útiles.");
       for(const a of p().ambientes) if(!e().cubiertas.some(c=>c.ambiente===a.id)) e().cubiertas.push(Fachadas.techo(a,e()));
       actualizarVista();
     },
@@ -1273,7 +1287,7 @@
     },
     "calcular-faldon": el=>{
       const x=get(el.dataset.lista);
-      if (!(x.proyeccion>=0&&x.proyeccion!==null&&x.pendiente>=0&&x.pendiente<90)) throw new Error("Ingresá proyección y una pendiente menor que 90°.");
+      if (!(x.proyeccion>=0&&x.proyeccion!==null&&x.pendiente>=0&&x.pendiente<90)) throw new Error("Ingresar proyección y una pendiente menor que 90°.");
       x.area=x.proyeccion/Math.cos(Unidades.grados(x.pendiente));
       actualizarVista();
     },
@@ -1306,7 +1320,7 @@
       equipoParaCopiar=Number(el.dataset.indice);
       const original=e().climas[equipoParaCopiar];
       const disponibles=p().ambientes.filter(x=>Zonas.claveZona(x)!==Zonas.zonaEquipo(p(),original));
-      if (!disponibles.length) throw new Error("Registrá un ambiente de otra zona para copiar este equipo.");
+      if (!disponibles.length) throw new Error("Registrar un ambiente de otra zona para copiar este equipo.");
       modal("Copiar equipo y horario",`<div class="linea-botones">${disponibles.map(a=>boton("copiar-zona-destino",esc(a.nombre),"",`data-ambiente="${esc(a.id)}"`)).join("")}</div>`);
     },
     "copiar-zona-destino": el=>{
@@ -1332,7 +1346,7 @@
     "guardar-ficha-abertura": ()=>{
       const x=estado.borrador;
       if (!x.nombre.trim()||![x.u,x.factorSolar,x.fraccionVidrio].every(Number.isFinite)||x.u<0
-          ||[x.factorSolar,x.fraccionVidrio].some(v=>v<0||v>1)) throw new Error("Completá los datos de la abertura.");
+          ||[x.factorSolar,x.fraccionVidrio].some(v=>v<0||v>1)) throw new Error("Completar los datos de la abertura.");
       if (fichaAberturaIndice==null) b().aberturas.push(x);
       else b().aberturas[fichaAberturaIndice]=x;
       dialogo.close(); actualizarVista();
@@ -1340,12 +1354,12 @@
     "quitar-ficha-abertura": ()=>{b().aberturas.splice(fichaAberturaIndice,1);dialogo.close();actualizarVista();},
     "exportar-zonas": ()=>{
       verificar();
-      const columnas=["escenario","zona","ambientes","area_m2","equipos","capacidad_W","frio_util_kWh","calor_util_kWh",
-        "electricidad_HVAC_kWh","pico_frio_W","pico_calor_W","horas_no_satisfechas","desviacion_max_C","intercambio_kWh",
-        "demanda_frio_kWh","demanda_calor_kWh","pico_demanda_W","horas_programadas","horas_en_marcha"];
+      const columnas=["escenario","zona","ambientes","area_m2","equipos","capacidad_W","refrigeracion_entregada_kWh","calefaccion_entregada_kWh",
+        "electricidad_climatizacion_kWh","pico_frio_W","pico_calor_W","horas_no_satisfechas","desviacion_max_C","intercambio_kWh",
+        "demanda_frio_kWh","demanda_calor_kWh","pico_demanda_W","horas_programadas","horas_en_marcha","demanda_no_satisfecha_kWh"];
       const filas=["base","propuesta"].flatMap(k=>resultado[k].zonas.map(z=>[k,z.nombre,z.ambientes.join(", "),z.area,z.equipos,z.capacidadW,
         z.frio,z.calor,z.electricidad,z.picoFrioW,z.picoCalorW,z.horasInsatisfechas,z.desviacionMaxC,z.intercambio,
-        z.frioIdeal,z.calorIdeal,z.picoDemandaW,z.horasProgramadas,z.horasFuncionamiento]));
+        z.frioIdeal,z.calorIdeal,z.picoDemandaW,z.horasProgramadas,z.horasFuncionamiento,z.noSatisfecha]));
       guardarArchivo(nombreArchivo()+"-zonas.csv",Proyectos.csv([columnas,...filas]),"text/csv;charset=utf-8");
     },
     pagina: el => abrirPagina(el.dataset.pagina),
@@ -1355,9 +1369,9 @@
     guardar: () => { verificar(); Proyectos.guardar(localStorage,estado); anunciar("Proyecto guardado en este navegador."); },
     abrir: () => {
       let lista = [];
-      try { lista = Proyectos.leer(localStorage).proyectos; } catch { anunciar("Guardado local inaccesible. Podés importar un JSON.",true); }
+      try { lista = Proyectos.leer(localStorage).proyectos; } catch { anunciar("Guardado local inaccesible. Es posible importar un JSON.",true); }
       modal("Abrir proyecto", `<div class="linea-botones">${boton("nuevo","Nuevo proyecto")}
-        ${boton("caso","Abrir copia del Modelo U")}${boton("duplicar","Duplicar proyecto actual")}
+        ${boton("caso","Abrir vivienda histórica de Luque")}${boton("duplicar","Duplicar proyecto actual")}
         ${boton("importar-proyecto","Importar JSON","primario")}${boton("configuracion","Configuración general")}</div>
         ${lista.length ? tabla(["Proyectos guardados",""],lista.map((a,i)=>[esc(a.proyecto.nombre),
           boton("abrir-guardado","Abrir","",`data-indice="${i}"`)])) : "<p class='bajada'>Todavía no hay proyectos guardados en este navegador.</p>"}`);
@@ -1392,7 +1406,7 @@
       const d = Proyectos.abrir(Proyectos.leer(localStorage).proyectos[Number(el.dataset.indice)]);
       estado = preparar(d.estado);
       dialogo.close(); recalcular(); abrirPagina("resultados");
-      if (d.motorOrigen !== (multi()?Multizona.version:Motor.version)) anunciar("Proyecto guardado con otra versión del motor. Revisá el cálculo actual.", true);
+      if (d.motorOrigen !== (multi()?Multizona.version:Motor.version)) anunciar("Proyecto guardado con otra versión del motor. Revisar el cálculo actual.", true);
     },
     "agregar-perfil": () => modal("Agregar perfil", `<label class="campo">Nombre del perfil
       <input id="nuevo-perfil" type="text" maxlength="40" placeholder="Ejemplo: cocina_nueva"></label>
@@ -1400,14 +1414,14 @@
     "crear-perfil": () => {
       const nombre = dialogo.querySelector("#nuevo-perfil").value.trim();
       if (!Motor.nombrePerfilValido(nombre) || Object.hasOwn(p().perfiles,nombre)) {
-        anunciar("Usá un ID único que empiece con letra y contenga letras, números, guiones o subguiones.",true);
+        anunciar("Usar un identificador único que empiece con letra y contenga letras, números, guiones o subguiones.",true);
         return;
       }
       p().perfiles[nombre] = Array(24).fill(0);
       dialogo.close(); recalcular();
       const seccion=[...panel.querySelectorAll("details")].find(el => el.querySelector('[data-accion="agregar-perfil"]') && el.querySelector("summary")?.textContent==="Perfiles de 24 horas");
       if (seccion) { seccion.open=true; seccion.parentElement.closest("details").open=true; }
-      anunciar("Perfil agregado. Ingresá sus fracciones horarias.");
+      anunciar("Perfil agregado. Ingresar sus fracciones horarias.");
     },
     "configurar-estrategia": () => cambiarModo("estrategia"),
     "personalizar-base": () => { cambiarModo("personalizado"); escenario="base"; abrirPagina("envolvente"); },
@@ -1474,16 +1488,16 @@
       dialogo.close(); actualizarVista();
     },
     "manual-descargar": () => {
-      if (ManualUsuario.contenido.includes('src="recursos/')) {
+      if (!globalThis.ImagenesGuia) {
         const link=document.createElement("a");
-        link.href="manual-usuario.html";link.download="Manual-de-usuario.html";link.click();
-      } else guardarArchivo("Manual-de-usuario.html",ManualUsuario.html().replace("<body>",()=>"<body>"+document.querySelector("#licencia").outerHTML),"text/html;charset=utf-8");
+        link.href=documento+".html";link.download=documento+".html";link.click();
+      } else guardarArchivo(documento+".html",ManualUsuario.html(documento).replace("<body>",()=>"<body>"+document.querySelector("#licencia").outerHTML),"text/html;charset=utf-8");
     },
     imprimir: () => {
       if (pagina!=="ayuda") return window.print();
       const guia=window.open();
-      if (!guia) throw Error("Habilitá la ventana de impresión o descargá el manual HTML.");
-      guia.document.write(ManualUsuario.html());
+      if (!guia) throw Error("Habilitar la ventana de impresión o descargar el manual HTML.");
+      guia.document.write(ManualUsuario.html(documento));
       guia.document.close();
       guia.onload=()=>guia.print();
     },
@@ -1516,7 +1530,7 @@
     const el = ev.target.closest("[data-accion]");
     if (!el || el.disabled) return;
     try { acciones[el.dataset.accion]?.(el); }
-    catch (e) { anunciar(e.message,true); }
+    catch (e) { anunciar(e instanceof SyntaxError || e instanceof TypeError ? "Verificar los datos del proyecto y el formato del archivo seleccionado." : e.message,true); }
   });
   document.querySelector("#menu").addEventListener("click", e => {
     const abierto = document.querySelector("#lateral").classList.toggle("abierto");
@@ -1575,7 +1589,7 @@
         const W=Zonas.capacidadW(x.capacidad,anterior);
         if (Number.isFinite(W)) x.capacidad=valor==="kW"?W/1000:W/Zonas.capacidadW(1,"BTU/h");
       }
-      if (ruta==="proyecto.ubicacion" && anterior!==valor && p().climaUbicacion!==valor) anunciar("Ubicación cambiada. Confirmá la estación representativa.");
+      if (ruta==="proyecto.ubicacion" && anterior!==valor && p().climaUbicacion!==valor) anunciar("Ubicación cambiada. Confirmar la estación representativa.");
       if (ruta.endsWith(".clasePuerta")) {
         const x=get(ruta.slice(0,-12));
         x.fraccionVidrio={opaca:0,parcial:0.5,total:1}[valor];
@@ -1601,9 +1615,9 @@
       if (/\.(ensayo\.(clave|indice)|sistema|sistemaPiso|sistemaAbertura|vidrio|perfil|tipo|muro|pendiente|entretecho|modo|zona|grupo|clasePuerta)$/.test(ruta)
         || ruta.includes(".climas.")) actualizarVista();
       else recalcular(false);
-    } catch (e) { anunciar(e.message,true); }
+    } catch (e) { anunciar(e instanceof SyntaxError || e instanceof TypeError ? "Verificar los datos del proyecto y el formato del archivo seleccionado." : e.message,true); }
   }
-  // El recálculo reemplaza el panel entero. Mantené la navegación de planilla.
+  // El recálculo reemplaza el panel entero. Mantener la navegación de planilla.
   panel.addEventListener("keydown",ev=>{
     if(!ev.target.dataset.celda || !["Tab","Enter"].includes(ev.key)) return;
     const ids=[...panel.querySelectorAll("[data-celda]:not([readonly])")].map(x=>x.dataset.celda);
@@ -1643,7 +1657,7 @@
         if (dialogo.open) dialogo.close();
         recalcular(); anunciar(esClima ? "Clima importado." : "Biblioteca importada.");
       }
-    } catch (e) { anunciar(e.message,true); }
+    } catch (e) { anunciar(e instanceof SyntaxError || e instanceof TypeError ? "Verificar los datos del proyecto y el formato del archivo seleccionado." : e.message,true); }
   });
 
   estado=preparar(estado);

@@ -1,5 +1,13 @@
 # Versiones
 
+## 0.5 experimental · 12 de diciembre de 2026
+
+- Revisión de la terminología y de los mensajes de la aplicación portátil. Se conservan ecuaciones, entradas térmicas y esquema de intercambio.
+- Manual, guía ilustrada y memoria con informe de validación, en HTML y PDF, con anexos de glosario y bibliografía. Capturas reales de la edición.
+- Documentación de la vivienda de 80 m², perfiles horarios, comparación del servicio por zona e indicador de diferencias positivas por intervalo. Se distinguen las resistencias inferidas de los valores publicados.
+- Expediente de revisión autónomo con fuentes de reproducción, observaciones abiertas y contrastes históricos. [Registro de controles](revision-tecnica/CONTROL-05.md).
+- 38 pruebas aprobadas y 2366 valores numéricos históricos reproducidos sin diferencias.
+
 ## 0.3.1 · 2026-12-11
 
 - Registro de ambientes con envolvente y condición de climatización. Asignación y copia de cada equipo desde el ambiente correspondiente.

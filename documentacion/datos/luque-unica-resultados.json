@@ -1,0 +1,928 @@
+{
+  "version": "0.1.0",
+  "base": {
+    "meses": [
+      {
+        "mes": 1,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 206.1736887699864,
+          "calefaccion": 0,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 422.46490703482954,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 577.2863285559641,
+          "calor": 0,
+          "solarVidrio": 213.57122349324007,
+          "solarOpaco": 327.4894852070763,
+          "internas": 212.84897260273897,
+          "transmision": -54.94672664955355,
+          "aire": -10.42715960567361,
+          "suelo": -22.43618517556466,
+          "exteriorC": 28.071505376344103,
+          "interiorC": 28.530152652194893,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 422.46490703482516
+      },
+      {
+        "mes": 2,
+        "horas": 672,
+        "consumo": {
+          "refrigeracion": 166.76692167826974,
+          "calefaccion": 0,
+          "iluminacion": 21.167999999999992,
+          "equipos": 111.68087671232757,
+          "acs": 62.51093333333333,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 362.1267317239325,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 466.94738069915394,
+          "calor": 0,
+          "solarVidrio": 176.5313905255904,
+          "solarOpaco": 267.6931775672933,
+          "internas": 192.2506849315062,
+          "transmision": -78.1633055610784,
+          "aire": -14.832935683149099,
+          "suelo": -4.693572511907852,
+          "exteriorC": 27.440773809523822,
+          "interiorC": 28.163116983633618,
+          "acsUtil": 62.51093333333333
+        },
+        "total": 362.1267317239307
+      },
+      {
+        "mes": 3,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 155.78921089150083,
+          "calefaccion": 0,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 372.08042915634223,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 436.2097904962027,
+          "calor": 0,
+          "solarVidrio": 197.04274492589926,
+          "solarOpaco": 277.2817358431638,
+          "internas": 212.84897260273897,
+          "transmision": -145.1751909990882,
+          "aire": -27.549682749735684,
+          "suelo": -11.841408757200991,
+          "exteriorC": 26.463844086021478,
+          "interiorC": 27.675639763997363,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 372.0804291563396
+      },
+      {
+        "mes": 4,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 84.1658092417597,
+          "calefaccion": 1.2000435196047339,
+          "iluminacion": 22.679999999999986,
+          "equipos": 119.6580821917795,
+          "acs": 66.976,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 294.6799349531443,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 235.66426587692726,
+          "calor": 3.6001305588142016,
+          "solarVidrio": 187.31147877393875,
+          "solarOpaco": 238.78876188002792,
+          "internas": 205.98287671232805,
+          "transmision": -311.90701323794946,
+          "aire": -59.19013574555656,
+          "suelo": 4.335071565026289,
+          "exteriorC": 23.185972222222226,
+          "interiorC": 25.8762837479265,
+          "acsUtil": 66.976
+        },
+        "total": 294.6799349531439
+      },
+      {
+        "mes": 5,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 34.96828814800741,
+          "calefaccion": 19.168524142287676,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 270.4280305551343,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 97.9112068144208,
+          "calor": 57.50557242686305,
+          "solarVidrio": 173.63718796387698,
+          "solarOpaco": 201.4844608424453,
+          "internas": 212.84897260273897,
+          "transmision": -453.810502333813,
+          "aire": -86.11895243088229,
+          "suelo": -6.068974819449754,
+          "exteriorC": 19.610887096774192,
+          "interiorC": 23.398900748167396,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 270.42803055513383
+      },
+      {
+        "mes": 6,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 16.964630385224687,
+          "calefaccion": 20.101764359358825,
+          "iluminacion": 22.679999999999986,
+          "equipos": 119.6580821917795,
+          "acs": 66.976,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 246.38047693636335,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 47.50096507862911,
+          "calor": 60.30529307807643,
+          "solarVidrio": 139.37958777707715,
+          "solarOpaco": 152.4986237539561,
+          "internas": 205.98287671232805,
+          "transmision": -398.4535936853788,
+          "aire": -75.61395318979287,
+          "suelo": -33.77589462492539,
+          "exteriorC": 18.93458333333333,
+          "interiorC": 22.371390619010796,
+          "acsUtil": 66.976
+        },
+        "total": 246.38047693636298
+      },
+      {
+        "mes": 7,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 32.73234250181432,
+          "calefaccion": 51.56033446003424,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 300.5838952266876,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 91.65055900508008,
+          "calor": 154.68100338010262,
+          "solarVidrio": 156.93328371571036,
+          "solarOpaco": 175.27828458538391,
+          "internas": 212.84897260273897,
+          "transmision": -467.120633573756,
+          "aire": -88.64479648518832,
+          "suelo": -64.55696198682209,
+          "exteriorC": 18.228494623655912,
+          "interiorC": 22.127609623694546,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 300.58389522668733
+      },
+      {
+        "mes": 8,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 43.26764924120475,
+          "calefaccion": 29.75793047055389,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 289.31679797659785,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 121.14941787537336,
+          "calor": 89.27379141166172,
+          "solarVidrio": 181.6691254051288,
+          "solarOpaco": 218.9483423950821,
+          "internas": 212.84897260273897,
+          "transmision": -402.9623388846328,
+          "aire": -76.46957114341127,
+          "suelo": -91.95716210285232,
+          "exteriorC": 19.4877688172043,
+          "interiorC": 22.85134641808037,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 289.3167979765974
+      },
+      {
+        "mes": 9,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 79.31609304250132,
+          "calefaccion": 8.008316426379704,
+          "iluminacion": 22.679999999999986,
+          "equipos": 119.6580821917795,
+          "acs": 66.976,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 296.63849166066103,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 222.08506051900372,
+          "calor": 24.02494927913911,
+          "solarVidrio": 183.1945102847547,
+          "solarOpaco": 245.9903238984295,
+          "internas": 205.98287671232805,
+          "transmision": -241.87354773997362,
+          "aire": -45.899987869354206,
+          "suelo": -120.79793918541414,
+          "exteriorC": 22.95305555555556,
+          "interiorC": 25.03930294862531,
+          "acsUtil": 66.976
+        },
+        "total": 296.6384916606605
+      },
+      {
+        "mes": 10,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 99.26521987258954,
+          "calefaccion": 0.03486897760396162,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 315.5913071150327,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 277.9426156432512,
+          "calor": 0.10460693281188486,
+          "solarVidrio": 188.03904712206096,
+          "solarOpaco": 265.7255639319077,
+          "internas": 212.84897260273897,
+          "transmision": -199.7236857019328,
+          "aire": -37.90127046384064,
+          "suelo": -106.30173043500993,
+          "exteriorC": 24.382526881720427,
+          "interiorC": 26.049645743127893,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 315.5913071150323
+      },
+      {
+        "mes": 11,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 123.25018994616096,
+          "calefaccion": 0,
+          "iluminacion": 22.679999999999986,
+          "equipos": 119.6580821917795,
+          "acs": 66.976,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 332.564272137941,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 345.10053184925073,
+          "calor": 0,
+          "solarVidrio": 192.89780670406734,
+          "solarOpaco": 297.50881877245087,
+          "internas": 205.98287671232805,
+          "transmision": -186.1551769099711,
+          "aire": -35.32639448101597,
+          "suelo": -77.20245278369708,
+          "exteriorC": 25.67611111111111,
+          "interiorC": 27.281767273860993,
+          "acsUtil": 66.976
+        },
+        "total": 332.5642721379404
+      },
+      {
+        "mes": 12,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 189.46322783543826,
+          "calefaccion": 0,
+          "iluminacion": 23.435999999999982,
+          "equipos": 123.64668493150546,
+          "acs": 69.20853333333334,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 405.75444610028023,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 530.4970379392257,
+          "calor": 0,
+          "solarVidrio": 210.47142999447277,
+          "solarOpaco": 318.7334988601967,
+          "internas": 212.84897260273897,
+          "transmision": -63.39162447671614,
+          "aire": -12.0297354617214,
+          "suelo": -53.95152224415764,
+          "exteriorC": 27.82352150537636,
+          "interiorC": 28.352659411323604,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 405.75444610027705
+      }
+    ],
+    "anual": {
+      "consumo": {
+        "refrigeracion": 1232.123271554458,
+        "calefaccion": 129.83178235582304,
+        "iluminacion": 275.93999999999977,
+        "equipos": 1455.8399999999835,
+        "acs": 814.8746666666666,
+        "ventiladores": 0
+      },
+      "fuentes": {
+        "electricidad": 3908.609720576946,
+        "glp": 0,
+        "biomasa": 0,
+        "otro": 0
+      },
+      "total": 3908.609720576931,
+      "intensidad": 77.521017861502,
+      "frio": 3449.9451603524826,
+      "calor": 389.49534706746897
+    },
+    "geometria": [
+      {
+        "id": "n",
+        "bruto": 19.2,
+        "aberturas": 2.96,
+        "neto": 16.24,
+        "vidrio": 1.008,
+        "wwr": 0.052500000000000005
+      },
+      {
+        "id": "e",
+        "bruto": 20.25,
+        "aberturas": 1.2,
+        "neto": 19.05,
+        "vidrio": 0.96,
+        "wwr": 0.047407407407407405
+      },
+      {
+        "id": "s",
+        "bruto": 19.2,
+        "aberturas": 3.9000000000000004,
+        "neto": 15.299999999999999,
+        "vidrio": 1.6800000000000002,
+        "wwr": 0.08750000000000001
+      },
+      {
+        "id": "o",
+        "bruto": 20.25,
+        "aberturas": 0,
+        "neto": 20.25,
+        "vidrio": 0,
+        "wwr": 0
+      }
+    ],
+    "h": {
+      "envolvente": 161.0238,
+      "suelo": 32.773,
+      "aire": 30.557250000000007,
+      "mecanica": 0
+    },
+    "u": {
+      "muro-base": 1.22,
+      "techo-base": 0.719,
+      "muro-eps": 0.529,
+      "techo-eps": 0.687
+    },
+    "capacidadJk": 4500000,
+    "fraccionClimatizada": 0.8666666666666667
+  },
+  "propuesta": {
+    "meses": [
+      {
+        "mes": 1,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 137.16064951675114,
+          "calefaccion": 0,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 319.96360111492504,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 493.7783382603032,
+          "calor": 0,
+          "solarVidrio": 160.17841761992995,
+          "solarOpaco": 160.89121140674652,
+          "internas": 216.1969726027388,
+          "transmision": 27.78729786343431,
+          "aire": 7.692731622113697,
+          "suelo": -3.0023946607678456,
+          "exteriorC": 28.071505376344103,
+          "interiorC": 27.733134186512686,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 319.9636011149233
+      },
+      {
+        "mes": 2,
+        "horas": 672,
+        "consumo": {
+          "refrigeracion": 112.1301322561263,
+          "calefaccion": 0,
+          "iluminacion": 22.17600000000001,
+          "equipos": 111.68087671232757,
+          "acs": 31.255466666666663,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 277.2424756351207,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 403.6684761220539,
+          "calor": 0,
+          "solarVidrio": 132.39854289419287,
+          "solarOpaco": 131.1789244366096,
+          "internas": 195.27468493150604,
+          "transmision": -2.7296099141588,
+          "aire": -0.7556746469514147,
+          "suelo": 10.404450901171064,
+          "exteriorC": 27.440773809523822,
+          "interiorC": 27.47757410548231,
+          "acsUtil": 62.51093333333333
+        },
+        "total": 277.24247563512057
+      },
+      {
+        "mes": 3,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 105.2577413245541,
+          "calefaccion": 0,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 288.06069292272673,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 378.927868768395,
+          "calor": 0,
+          "solarVidrio": 147.78205869442445,
+          "solarOpaco": 135.40045102890633,
+          "internas": 216.1969726027388,
+          "transmision": -50.97414358181024,
+          "aire": -14.111858165164222,
+          "suelo": 2.570811750539733,
+          "exteriorC": 26.463844086021478,
+          "interiorC": 27.084565888450197,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 288.0606929227262
+      },
+      {
+        "mes": 4,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 55.68765969476665,
+          "calefaccion": 0,
+          "iluminacion": 23.760000000000005,
+          "equipos": 119.6580821917795,
+          "acs": 33.488,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 232.59374188654635,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 200.47557490115997,
+          "calor": 0,
+          "solarVidrio": 140.483609080454,
+          "solarOpaco": 115.98640266739379,
+          "internas": 209.2228767123279,
+          "transmision": -193.11671007504688,
+          "aire": -53.4630977669762,
+          "suelo": 10.477385276895435,
+          "exteriorC": 23.185972222222226,
+          "interiorC": 25.615978274930942,
+          "acsUtil": 66.976
+        },
+        "total": 232.59374188654616
+      },
+      {
+        "mes": 5,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 22.47073990160203,
+          "calefaccion": 7.7148004941070605,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 212.9884919938815,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 80.89466364576728,
+          "calor": 27.773281778785396,
+          "solarVidrio": 130.22789097290766,
+          "solarOpaco": 97.3356409204263,
+          "internas": 216.1969726027388,
+          "transmision": -300.62518170525317,
+          "aire": -83.22611479077649,
+          "suelo": -2.9663733753017474,
+          "exteriorC": 19.610887096774192,
+          "interiorC": 23.27165688183287,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 212.9884919938812
+      },
+      {
+        "mes": 6,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 10.649164105413721,
+          "calefaccion": 8.020769590174737,
+          "iluminacion": 23.760000000000005,
+          "equipos": 119.6580821917795,
+          "acs": 33.488,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 195.57601588736833,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 38.33699077948941,
+          "calor": 28.874770524629056,
+          "solarVidrio": 104.53469083280795,
+          "solarOpaco": 73.4563543889836,
+          "internas": 209.2228767123279,
+          "transmision": -266.75260360060315,
+          "aire": -73.84871314529117,
+          "suelo": -31.882654494401496,
+          "exteriorC": 18.93458333333333,
+          "interiorC": 22.291156884495084,
+          "acsUtil": 66.976
+        },
+        "total": 195.57601588736796
+      },
+      {
+        "mes": 7,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 19.916460595760583,
+          "calefaccion": 26.696786856937628,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 229.41619905087052,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 71.69925814473814,
+          "calor": 96.10843268497544,
+          "solarVidrio": 117.69996278678279,
+          "solarOpaco": 84.52903311733706,
+          "internas": 216.1969726027388,
+          "transmision": -304.7332759848603,
+          "aire": -84.36341381591629,
+          "suelo": -59.96513012302387,
+          "exteriorC": 18.228494623655912,
+          "interiorC": 21.93928945095375,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 229.41619905087032
+      },
+      {
+        "mes": 8,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 25.83438255947471,
+          "calefaccion": 14.231224907463629,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 222.86855906511073,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 93.00377721410896,
+          "calor": 51.232409666869096,
+          "solarVidrio": 136.25184405384658,
+          "solarOpaco": 106.10273539203058,
+          "internas": 216.1969726027388,
+          "transmision": -251.2838469706275,
+          "aire": -69.56628907271548,
+          "suelo": -84.55331315365345,
+          "exteriorC": 19.4877688172043,
+          "interiorC": 22.547699822469482,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 222.86855906511045
+      },
+      {
+        "mes": 9,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 47.54907576951705,
+          "calefaccion": 3.213504087206282,
+          "iluminacion": 23.760000000000005,
+          "equipos": 119.6580821917795,
+          "acs": 33.488,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 227.6686620485032,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 171.1766727702614,
+          "calor": 11.568614713942617,
+          "solarVidrio": 137.3958827135658,
+          "solarOpaco": 119.83206579126772,
+          "internas": 209.2228767123279,
+          "transmision": -134.77610736525378,
+          "aire": -37.31188358542825,
+          "suelo": -111.58709914918374,
+          "exteriorC": 22.95305555555556,
+          "interiorC": 24.648956218583674,
+          "acsUtil": 66.976
+        },
+        "total": 227.66866204850282
+      },
+      {
+        "mes": 10,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 62.31279464281569,
+          "calefaccion": 0,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 245.1157462409883,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 224.32606071413662,
+          "calor": 0,
+          "solarVidrio": 141.02928534154555,
+          "solarOpaco": 129.96353892335182,
+          "internas": 216.1969726027388,
+          "transmision": -102.41702852411878,
+          "aire": -28.35348430936055,
+          "suelo": -96.06162062012879,
+          "exteriorC": 24.382526881720427,
+          "interiorC": 25.629678438918262,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 245.11574624098782
+      },
+      {
+        "mes": 11,
+        "horas": 720,
+        "consumo": {
+          "refrigeracion": 80.25840961793779,
+          "calefaccion": 0,
+          "iluminacion": 23.760000000000005,
+          "equipos": 119.6580821917795,
+          "acs": 33.488,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 257.16449180971756,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 288.930274624576,
+          "calor": 0,
+          "solarVidrio": 144.67335502805045,
+          "solarOpaco": 146.01399799215264,
+          "internas": 209.2228767123279,
+          "transmision": -80.95114867022892,
+          "aire": -22.410795906908373,
+          "suelo": -63.350325643027446,
+          "exteriorC": 25.67611111111111,
+          "interiorC": 26.69472716544393,
+          "acsUtil": 66.976
+        },
+        "total": 257.1644918097173
+      },
+      {
+        "mes": 12,
+        "horas": 744,
+        "consumo": {
+          "refrigeracion": 125.25077383443391,
+          "calefaccion": 0,
+          "iluminacion": 24.552000000000003,
+          "equipos": 123.64668493150546,
+          "acs": 34.60426666666667,
+          "ventiladores": 0
+        },
+        "fuentes": {
+          "electricidad": 308.0537254326071,
+          "glp": 0,
+          "biomasa": 0,
+          "otro": 0
+        },
+        "memoria": {
+          "frio": 450.90278580396165,
+          "calor": 0,
+          "solarVidrio": 157.85357249585445,
+          "solarOpaco": 156.47976142363535,
+          "internas": 216.1969726027388,
+          "transmision": 19.69171309006091,
+          "aire": 5.451521940923962,
+          "suelo": -35.202673808617824,
+          "exteriorC": 27.82352150537636,
+          "interiorC": 27.58373178487708,
+          "acsUtil": 69.20853333333334
+        },
+        "total": 308.05372543260603
+      }
+    ],
+    "anual": {
+      "consumo": {
+        "refrigeracion": 804.4779838191537,
+        "calefaccion": 59.87708593588933,
+        "iluminacion": 289.08000000000004,
+        "equipos": 1455.8399999999835,
+        "acs": 407.4373333333333,
+        "ventiladores": 0
+      },
+      "fuentes": {
+        "electricidad": 3016.7124030883665,
+        "glp": 0,
+        "biomasa": 0,
+        "otro": 0
+      },
+      "total": 3016.71240308836,
+      "intensidad": 59.83166210012614,
+      "frio": 2896.1207417489513,
+      "calor": 215.55750936920163
+    },
+    "geometria": [
+      {
+        "id": "n",
+        "bruto": 19.2,
+        "aberturas": 2.96,
+        "neto": 16.24,
+        "vidrio": 1.008,
+        "wwr": 0.052500000000000005
+      },
+      {
+        "id": "e",
+        "bruto": 20.25,
+        "aberturas": 1.2,
+        "neto": 19.05,
+        "vidrio": 0.96,
+        "wwr": 0.047407407407407405
+      },
+      {
+        "id": "s",
+        "bruto": 19.2,
+        "aberturas": 3.9000000000000004,
+        "neto": 15.299999999999999,
+        "vidrio": 1.6800000000000002,
+        "wwr": 0.08750000000000001
+      },
+      {
+        "id": "o",
+        "bruto": 20.25,
+        "aberturas": 0,
+        "neto": 20.25,
+        "vidrio": 0,
+        "wwr": 0
+      }
+    ],
+    "h": {
+      "envolvente": 110.37736000000001,
+      "suelo": 32.773,
+      "aire": 30.557250000000007,
+      "mecanica": 0
+    },
+    "u": {
+      "muro-base": 1.22,
+      "techo-base": 0.719,
+      "muro-eps": 0.529,
+      "techo-eps": 0.687
+    },
+    "capacidadJk": 4500000,
+    "fraccionClimatizada": 0.8666666666666667
+  },
+  "reduccion": 891.8973174885709,
+  "ahorroPct": 22.81878676177785,
+  "economia": {
+    "mensual": null,
+    "bruto": null,
+    "neto": null,
+    "retorno": null
+  },
+  "alertas": [
+    "Balance sensible. Carga latente y ventilación pasiva sin modelar.",
+    "La energía de climatización se prorratea por superficie climatizada.",
+    "Ingresar la tarifa eléctrica para obtener el análisis económico."
+  ]
+}

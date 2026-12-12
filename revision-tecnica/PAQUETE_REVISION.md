@@ -1,5 +1,7 @@
 # Paquete de revisión técnica independiente · V0.1
 
+> Archivo interno de desarrollo. Para revisión externa se dispone del [índice de la edición 0.5](../LEER-PRIMERO.html) y la [memoria metodológica e informe de validación](../memoria-validacion.pdf). Para generar el expediente autónomo se utiliza el programa scripts/paquete-revision.py. Este archivo conserva la organización histórica.
+
 ## Objeto y estado
 
 Evaluar la factibilidad de una calculadora paraguaya de energía final para viviendas unifamiliares. La prueba usa dos escenarios del Modelo U de Luque, publicados como caso de interés en el Manual de Construcción Sostenible para la Vivienda Social en Paraguay (MUVH/BID/ARKÉ, 2023). Se trata de una reconstrucción con datos faltantes y contraste con un motor físico externo.

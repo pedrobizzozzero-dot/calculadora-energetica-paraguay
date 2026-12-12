@@ -1,4 +1,4 @@
-﻿from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright
 from pathlib import Path
 import sys,json
 def abrir(mobile=False):
@@ -34,6 +34,9 @@ with sync_playwright() as w:
                     pg.locator('[data-accion="matriz-tipo"]').first.evaluate('el=>scrollTo(0,el.closest("section").getBoundingClientRect().top+scrollY-80)')
                     captura('matriz')
             elif p=="envolvente": captura("movil")
+    if "--solo-capturas" in sys.argv:
+        assert not errores, errores
+        sys.exit(0)
     pg=abrir()
     print('fuentes',pg.evaluate('[...document.fonts].map(f=>[f.family,f.status])'))
     ir('envolvente')
@@ -78,13 +81,16 @@ with sync_playwright() as w:
     print(texto()[:340])
     assert '25,39' in texto()
     for k in ['biblioteca','validacion','clima','avanzada','ayuda']: ir(k)
-    print("Manual",pg.locator('.guia img').count())
-    assert pg.evaluate('[...document.querySelectorAll(".guia img")].every(i=>i.naturalWidth>0)')
-    with pg.expect_download() as get:
-        click('manual-descargar')
-    manual=get.value.path()
-    print(manual.stat().st_size)
-    assert 'src="recursos/' not in manual.read_text(encoding="utf8")
+    for clave, paginas in [('manual-usuario',7),('guia-aplicacion',17),('memoria-validacion',16)]:
+        pg.locator(f'[data-doc="{clave}"]').click()
+        assert pg.locator('.guia .hoja').count()==paginas
+        assert pg.evaluate('[...document.querySelectorAll(".guia img")].every(i=>i.naturalWidth>0)')
+        with pg.expect_download() as get:
+            click('manual-descargar')
+        archivo=get.value.path()
+        assert get.value.suggested_filename==clave+'.html'
+        assert 'src="recursos/' not in archivo.read_text(encoding="utf8")
+        print(clave, paginas, archivo.stat().st_size)
     ir('validacion')
     click('caso-ambientes')
     print(texto()[:245])

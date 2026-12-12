@@ -1,55 +1,51 @@
-# Calculadora Energética Paraguay
+# Calculadora energética para viviendas en Paraguay
 
-**Interfaz 0.4 experimental · motor 0.3.1.** Evaluación de energía final de viviendas paraguayas. Incluye un balance sensible de zona única y una extensión por ambientes con intercambio entre zonas, horarios independientes y límite de capacidad.
+**Edición experimental 0.5 · modelo de cálculo 0.3.1.** Evaluación de energía final anual, climatización sensible y estrategias residenciales. La referencia convencional es provisional. No existe calibración con consumos medidos ni reconocimiento normativo.
 
-## Abrir y evaluar
+## Uso local
 
-Abrí [Calculadora-GBC.html](Calculadora-GBC.html) localmente o index.html conservando las carpetas. No se necesita servidor ni internet. En una sesión nueva se muestra el caso de 80 m². Guardá el trabajo antes de cargar otro caso.
+Descargar [la calculadora portátil](Calculadora-GBC.html) y abrirla en un navegador. El archivo contiene datos, tipografía, imágenes, documentación y programas. Funciona sin servidor ni conexión. Guardar el proyecto antes de cambiar de caso. También se puede abrir `index.html` conservando sus carpetas.
 
-1. **Datos generales** · Elegí Cargar vivienda de ejemplo o Nuevo proyecto. Confirmá ubicación, estación, ocupación y modalidad.
-2. **Sistemas constructivos** · Definí predeterminados para los elementos nuevos. En Biblioteca técnica se editan materiales y fichas.
-3. **Ambientes y envolvente** · Registrá áreas útiles y grupos. Completá la matriz por orientación, primero muros y luego huecos. Revisá cubierta y piso.
-4. **Sistemas activos** · Asigná equipos y turnos. Comprobá ventilación, iluminación, electrodomésticos y ACS.
-5. **Resultados** · Compará energía final, demanda por zona y horas fuera de consigna. Exportá el proyecto JSON y la memoria CSV.
+1. **Datos generales**. Seleccionar un proyecto nuevo o la vivienda de ejemplo. Confirmar ubicación, estación, ocupación y modalidad.
+2. **Sistemas constructivos**. Establecer los componentes que se utilizarán al registrar elementos.
+3. **Ambientes y envolvente**. Completar áreas y fachadas por orientación. Descontar las aberturas una sola vez. Verificar cubiertas y pisos.
+4. **Sistemas activos**. Asignar equipos, turnos y consignas. Documentar ventilación, iluminación, aparatos y agua caliente.
+5. **Resultados**. Comparar consumo y condiciones de servicio. Exportar el proyecto y la memoria de cálculo.
 
-[Proyecto de 80 m²](casos/vivienda-80.json) · [Manual HTML](manual-usuario.html) · [PDF](Manual-Casa-80.pdf) · [Pruebas y límites](revision-tecnica/INTERFAZ-04.md) · [Memoria](METODOLOGIA.md) · [Validación](VALIDACION.md)
+## Publicaciones
 
-### Reproducir la edición
+- [Índice y resumen ejecutivo](LEER-PRIMERO.html)
+- [Manual de usuario](manual-usuario.html) · [PDF](manual-usuario.pdf)
+- [Guía práctica de evaluación energética de viviendas](guia-aplicacion.html) · [PDF](guia-aplicacion.pdf)
+- [Memoria metodológica e informe de validación](memoria-validacion.html) · [PDF](memoria-validacion.pdf)
+- [Glosario](documentacion/glosario.html) · [Referencias bibliográficas](documentacion/referencias.html) · [Diccionario](DICCIONARIO_DATOS.md) · [Matriz de ecuaciones](documentacion/ecuaciones.csv)
+- [Proyecto de 80 m²](casos/vivienda-80.json) · [Entradas y resultados](documentacion/datos) · [Registro de revisión](revision-tecnica/CONTROL-05.md)
 
-El navegador ejecuta solamente HTML, CSS y JS locales. La generación usa Node 20 o posterior. Las comprobaciones visuales opcionales necesitan Python, Playwright, Chrome y, para el PDF, PyMuPDF y Pillow. Ejecutá desde la raíz. Usá --capturas solo si querés regenerar las imágenes de la guía.
+La vivienda de 80 m² arroja 5352,60 y 3993,37 kWh/año. La reducción estimada del 25,39 % corresponde a niveles de servicio diferentes. Los casos históricos de Luque arrojan 3908,61 y 3016,71 kWh/año en zona única, y 3787,91 y 2982,49 kWh/año en la reconstrucción por ambientes. Los valores publicados de 5318 y 3311 kWh/año son referencias externas.
+
+## Reproducción y mantenimiento
+
+Desde la raíz de la copia de desarrollo, con Node.js 26 y Python 3.11, utilizar lo siguiente. Para capturas y PDF se necesitan Chrome, Playwright, PyMuPDF y Pillow. La segunda generación del archivo portátil incorpora las capturas nuevas.
 
     node --test tests/*.test.cjs
+    node scripts/reproducir-05.cjs
+    node scripts/revisar-multizona.cjs
     node scripts/ilustraciones.cjs
     node scripts/empaquetar.cjs Calculadora-GBC.html
-    python scripts/probar-interfaz.py --capturas
+    python scripts/probar-interfaz.py --capturas --solo-capturas
     node scripts/empaquetar.cjs Calculadora-GBC.html
-    python scripts/imprimir-manual.py
+    python scripts/imprimir-manual.py --vista
+    python scripts/probar-interfaz.py
+    python scripts/paquete-revision.py ../Revision-tecnica-05.zip
 
-El segundo empaquetado incorpora las capturas nuevas. Para probar sin cambiar recursos, ejecutá python scripts/probar-interfaz.py sin argumentos. La guía se mantiene en src/ayuda.js y los gráficos en scripts/ilustraciones.cjs.
+La creación del paquete requiere Git y el objeto de investigación `667ee326cc457dce3a0c4d95be71e2a4c547b945`. En una copia con historial limitado, obtener la rama `investigacion/motor-energyplus` antes de generarlo. Indicar otro nombre si el ZIP ya existe. La lectura del paquete y el cálculo no requieren Git. En una copia extraída se incluyen las fuentes necesarias para la reproducción energética. Las herramientas editoriales permanecen en la copia de desarrollo.
 
-## Datos y resultados
+Para verificar la regresión, extraer la edición `f73e424` en otra carpeta y ejecutar `node scripts/comparar-edicion.cjs ruta-de-la-edicion-04` después de regenerar los datos. El control compara cada valor numérico anterior de los tres proyectos, sin redondear.
 
-| Indicador del Modelo U | Manual | Calculadora |
-|---|---:|---:|
-| Consumo convencional (kWh/año) | 5.318 | 3.908,61 |
-| Consumo propuesto (kWh/año) | 3.311 | 3.016,71 |
-| Reducción (kWh/año) | 2.007 | 891,90 |
-| Ahorro | 37,74 % | 22,82 % |
+## Archivo de desarrollo
 
-La tabla corresponde al motor global y se reprodujo con igualdad exacta. La diferencia relativa de la base es −26,50 % y la de la propuesta −8,89 %. La comparación del caso reconstruido y las corridas externas están en [VALIDACION.md](VALIDACION.md). El balance es sensible y horario, con masa agregada de una zona, datos Pettirossi TMYx 2007–2021 y resultados mensuales y anuales. La reconstrucción por ambientes arroja 3.787,91 y 2.982,49 kWh/año (21,26 % de ahorro) y registra horas con demanda sensible no satisfecha. Su uso es exploratorio. [Metodología](METODOLOGIA.md) · [Paquete para revisión](revision-tecnica/PAQUETE_REVISION.md)
+La guía anterior [Manual-Casa-80.pdf](Manual-Casa-80.pdf) corresponde exclusivamente a 0.4. Se conserva como antecedente. La fuente común de las tres publicaciones es `src/ayuda.js`. Los documentos históricos de ingeniería y mantenimiento permanecen separados de la edición para revisión externa.
 
-## Mantener y volver a ejecutar
+[Metodología interna](METODOLOGIA.md) · [Contrastes históricos](VALIDACION.md) · [Estudio de particiones](revision-tecnica/PARTICIONES.md) · [Fuentes](FUENTES.md) · [Historial](CHANGELOG.md) · [Factibilidad](FACTIBILIDAD.md) · [Banco de dos zonas](casos/banco-dos-zonas/README.md) · [Modelos de Luque](casos/vivienda-urbana-luque/energyplus/README.md)
 
-- `src/` contiene las unidades, la proyección solar, el motor, la persistencia y la interfaz. `data/` y `casos/` contienen las entradas y las referencias externas.
-- `node --test tests/*.test.cjs` ejecuta los chequeos numéricos y de proyectos (Node.js 20+).
-- `node scripts/generar-resultados.cjs` regenera la comparación, la sensibilidad, la irradiación y la memoria mensual.
-- `node scripts/empaquetar.cjs Calculadora.html` genera un archivo portátil con los mismos datos y cálculos. La sección de ayuda y el [manual independiente](manual-usuario.html) se generan desde `src/ayuda.js`.
-- `python scripts/procesar_epw.py archivo.epw --fuente URL --periodo PERIODO --salida rutas-clima --json clima.json` prepara un EPW horario. Importá el JSON en **Administración técnica → Importar clima JSON**. Si omitís `--salida`, el script actualiza los datos climáticos incorporados a la aplicación. Elegí `--estacion pettirossi|encarnacion|mariscal` según el archivo que estés regenerando.
-- `node scripts/revisar-multizona.cjs` regenera la comparación, las diez sensibilidades y el contraste de tamaños de paso de V0.3.
-- El [banco de dos zonas](casos/banco-dos-zonas/README.md) describe la corrida estacionaria en EnergyPlus y cómo reproducirla.
-- La carpeta [EnergyPlus](casos/vivienda-urbana-luque/energyplus/README.md) contiene los archivos y comandos de comprobación independiente.
-- [Diccionario](DICCIONARIO_DATOS.md) · [Factibilidad](FACTIBILIDAD.md) · [Fuentes](FUENTES.md) · [Cambios](CHANGELOG.md)
-
-## Particiones experimentales
-
-En Datos generales → Por ambientes, elegí Estándar o Avanzada. [Ensayos, límites y reproducción](revision-tecnica/PARTICIONES.md).
+Para incorporar otro clima sin sustituir los datos de origen, utilizar `python scripts/procesar_epw.py archivo.epw --fuente URL --periodo PERIODO --salida rutas-clima --json clima.json`. La ubicación escrita no cambia automáticamente la estación.

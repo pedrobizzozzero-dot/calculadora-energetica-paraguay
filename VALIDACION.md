@@ -1,5 +1,7 @@
 # Informe de validación
 
+> Archivo interno de desarrollo. Para revisión externa se dispone del [índice de la edición 0.5](LEER-PRIMERO.html) y la [memoria metodológica e informe de validación](memoria-validacion.pdf). Se conservaron los resultados de Luque. El ejercicio de 80 m² y las diferencias de servicio se presentan por separado en los capítulos 10 y 11.
+
 ## V0.3, comparación y verificación
 
 | Serie | Base (kWh/año) | Propuesta (kWh/año) | Ahorro |

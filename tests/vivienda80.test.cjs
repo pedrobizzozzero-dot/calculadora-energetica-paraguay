@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 const { test }=require("node:test");
 const assert=require("node:assert/strict");
 const {Proyectos}=require("./cargar.cjs");
@@ -37,4 +37,20 @@ test("JSON distribuido · comparación automática, balance y exportación",()=>
   assert.ok(Proyectos.memoriaCSV(r).length>100);
   d.propuesta.muros[0].area++;
   cerca(Evaluacion.escenarios(d).base.muros[0].area,11.8);
+});
+
+test("Servicio por intervalos · demanda no satisfecha y horas-zona",()=>{
+  const r=Evaluacion.calcular(Fachadas.ejemplo());
+  for(const [escenario,horas,marcha,diferencia] of [[r.base,687.25,5894.75,2809.9958614814595],[r.propuesta,606.5,6038,2518.530323773027]]){
+    const suma=k=>escenario.zonas.reduce((t,z)=>t+z[k],0);
+    cerca(suma("horasProgramadas"),10220);
+    cerca(suma("horasFuncionamiento"),marcha);
+    cerca(suma("horasInsatisfechas"),horas);
+    cerca(suma("noSatisfecha"),diferencia);
+    for(const z of escenario.zonas){
+      const ideal=z.frioIdeal+z.calorIdeal;
+      assert.ok(z.noSatisfecha>=Math.max(0,ideal-z.frio-z.calor)-1e-6 && z.noSatisfecha<=ideal+1e-6);
+      if(!z.horasProgramadas) cerca(z.noSatisfecha,0);
+    }
+  }
 });

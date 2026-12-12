@@ -11,13 +11,16 @@ globalThis.Motor = (() => {
   const escalar = (s, f) => s.reduce((a, x) => a + f(x), 0);
   const num = (x, path, min = 0, max = Infinity) => {
     if (!Number.isFinite(x) || x < min || x > max) {
-      throw new Error(`${path}: se requiere un número entre ${min} y ${max === Infinity ? "el máximo finito" : max}.`);
+      const medida=min===1e-9?"mayor que cero":"igual o superior a "+min.toLocaleString("es-PY");
+      const rango=max===Infinity?medida:"entre "+min.toLocaleString("es-PY")+" y "+max.toLocaleString("es-PY");
+      if(path==="Superficie útil") throw new Error("Superficie útil pendiente. Registrar un área mayor que cero en Ambientes y envolvente o en Datos generales para el modelo de zona única.");
+      throw new Error(path+". Se requiere un valor "+rango+".");
     }
     return x;
   };
   const positivo = (x, k, min = 1e-9) => num(x, k, min);
   const texto = (x, k) => {
-    if (typeof x !== "string" || !x.trim()) throw new Error(`${k}: se requiere texto.`);
+    if (typeof x !== "string" || !x.trim()) throw new Error(`${k}. Completar este campo.`);
     return x;
   };
   const lista = (x, k, max = 200) => {
@@ -25,11 +28,11 @@ globalThis.Motor = (() => {
     return x;
   };
   const objeto = (x, k) => {
-    if (!x || typeof x !== "object" || Array.isArray(x)) throw new Error(`${k}: se requiere un objeto.`);
+    if (!x || typeof x !== "object" || Array.isArray(x)) throw new Error(`${k}. Verificar que la ficha del proyecto esté completa.`);
     return x;
   };
   const opcion = (x, k, valores) => {
-    if (!valores.includes(x)) throw new Error(`${k}: elegí ${valores.join(" / ")}.`);
+    if (!valores.includes(x)) throw new Error(`${k}: seleccionar ${valores.join(" / ")}.`);
     return x;
   };
 
@@ -53,8 +56,8 @@ globalThis.Motor = (() => {
   function areasNetas(muros, aberturas) {
     const totales = new Map();
     for (const m of muros) {
-      texto(m.id, "ID de muro");
-      if (totales.has(m.id)) throw new Error(`ID de muro repetido: ${m.id}.`);
+      texto(m.id, "Identificador de muro");
+      if (totales.has(m.id)) throw new Error(`Registro de muro repetido. Revisar las fachadas en Ambientes y envolvente.`);
       totales.set(m.id, { bruto: num(m.area, "Área de muro"), descuento: 0, vidrio: 0 });
     }
     for (const a of aberturas) {
@@ -80,7 +83,7 @@ globalThis.Motor = (() => {
   const factorCubierta = x => x.entretecho ? x.factorEntretecho : 1;
   const volumenProyecto = p => p.volumen ?? p.util * p.altura;
   const perfil = (p, k) => {
-    if (!Object.hasOwn(p.perfiles, k)) throw new Error(`Perfil inexistente: ${k}.`);
+    if (!Object.hasOwn(p.perfiles, k)) throw new Error(`Perfil horario inexistente. Revisar los perfiles de 24 horas y las asignaciones en Sistemas activos.`);
     return p.perfiles[k];
   };
 
@@ -126,12 +129,12 @@ globalThis.Motor = (() => {
       for (const fila of lista(b[clave], clave)) {
         texto(fila.nombre, "Nombre");
         texto(fila.id, "Identificador");
-        if (ids.has(fila.id)) throw new Error(`Identificador repetido: ${fila.id}.`);
+        if (ids.has(fila.id)) throw new Error(`Registro repetido en la Biblioteca técnica. Revisar las fichas del proyecto.`);
         ids.add(fila.id);
         if (clave === "sistemas") transmitancia(fila, b.materiales);
         else {
           for (const k of ["lambda", "densidad", "calor", "espesor", "r"]) {
-            if (fila[k] !== null) num(fila[k], k, k === "lambda" ? 1e-9 : 0);
+            if (fila[k] !== null) num(fila[k], {lambda:"Conductividad térmica",densidad:"Densidad",calor:"Calor específico",espesor:"Espesor",r:"Resistencia térmica"}[k], k === "lambda" ? 1e-9 : 0);
           }
         }
       }
@@ -174,7 +177,7 @@ globalThis.Motor = (() => {
         if (!Array.isArray(h) || h.length !== camposClima.length) throw new Error(`Mes ${i + 1}, fila ${j + 1}: columnas incompletas.`);
         h.forEach((x, k) => {
           if (!Number.isFinite(x) || x < limites[k][0] || x > limites[k][1]) {
-            throw new Error(`Dato climático inválido en mes ${i + 1}, hora ${j + 1}: ${camposClima[k]}.`);
+            throw new Error(`Dato climático inválido en el mes ${i + 1}, hora ${j + 1}. Revisar ${["la temperatura exterior","el punto de rocío","la humedad relativa","la presión","la irradiación global horizontal","la irradiación directa normal","la irradiación difusa horizontal","la dirección del viento","la velocidad del viento"][k]}.`);
           }
         });
       });
@@ -186,7 +189,7 @@ globalThis.Motor = (() => {
 
   function validarProyecto(p) {
     objeto(p, "Proyecto");
-    for (const k of ["id", "nombre", "ubicacion", "zona"]) texto(p[k], k);
+    for (const k of ["id", "nombre", "ubicacion", "zona"]) texto(p[k], {id:"Identificación del proyecto",nombre:"Nombre del proyecto",ubicacion:"Ubicación",zona:"Zona bioclimática"}[k]);
     opcion(p.tipoComparacion, "Comparación", ["fijo", "personalizado", "estrategia"]);
     positivo(p.construida, "Superficie construida");
     positivo(p.util, "Superficie útil");
@@ -208,8 +211,8 @@ globalThis.Motor = (() => {
     num(p.mantenimiento, "Costo anual de mantenimiento adicional");
     for (const [k, v] of Object.entries(objeto(p.perfiles, "Perfiles"))) {
       if (!nombrePerfilValido(k)) throw new Error("El nombre de perfil debe iniciar con letra y usar hasta 40 letras, números, guiones o subguiones.");
-      if (!Array.isArray(v) || v.length !== 24) throw new Error(`${k}: se requieren 24 valores horarios.`);
-      v.forEach(x => num(x, k, 0, 1));
+      if (!Array.isArray(v) || v.length !== 24) throw new Error(`Perfil horario incompleto. Registrar un valor para cada una de las 24 horas.`);
+      v.forEach((x,hora) => num(x, "Perfil horario de las "+hora+" h", 0, 1));
     }
     const despiertos = perfil(p, "despiertos");
     const dormidos = perfil(p, "dormidos");
@@ -385,7 +388,7 @@ globalThis.Motor = (() => {
     const ga = validarEscenario(a, p, b);
     const gz = validarEscenario(z, p, b);
     if (p.perfiles.climatizacion.some(x => x !== 0 && x !== 1)) {
-      throw new Error("El mando de climatización es binario. Usá 0 o 1 por hora.");
+      throw new Error("El mando de climatización es binario. Usar 0 o 1 por hora.");
     }
     const posiciones = c.meses.flatMap(m => m).map((_, i) =>
       Solar.posicion(Math.floor(i / 24) + 1, i % 24 + 0.5, c));
@@ -396,7 +399,7 @@ globalThis.Motor = (() => {
 
   function compararResultados(p,base,propuesta,c,multi=false) {
     if (!Number.isFinite(base.anual.total) || !Number.isFinite(propuesta.anual.total)) {
-      throw new Error("El rango de los parámetros supera la capacidad numérica. Revisá unidades y magnitudes.");
+      throw new Error("El rango de los parámetros supera la capacidad numérica. Revisar unidades y magnitudes.");
     }
     const reduccion = base.anual.total - propuesta.anual.total;
     const economia = p.tarifa === null ? null : base.meses.map((m, i) =>
@@ -407,10 +410,10 @@ globalThis.Motor = (() => {
     const alertas = ["Balance sensible. Carga latente y ventilación pasiva sin modelar."];
     if (!multi && p.niveles !== 1) alertas.push("Los niveles se registran como metadato. Toda la geometría se agrupa en una zona.");
     if (p.piso === 0) alertas.push("Sin intercambio con terreno: el área de piso se fijó en cero.");
-    if (p.util > p.construida) alertas.push("La superficie útil excede la construida. Revisá las definiciones.");
+    if (p.util > p.construida) alertas.push("La superficie útil excede la construida. Revisar las definiciones.");
     if (!multi && p.climatizada < p.util) alertas.push("La energía de climatización se prorratea por superficie climatizada.");
-    if (c.id !== "862180") alertas.push("Estación alternativa. Verificá que represente el emplazamiento.");
-    if (p.tarifa === null) alertas.push("Ingresá la tarifa eléctrica para obtener el análisis económico.");
+    if (c.id !== "862180") alertas.push("Estación alternativa. Verificar que represente el emplazamiento.");
+    if (p.tarifa === null) alertas.push("Ingresar la tarifa eléctrica para obtener el análisis económico.");
     return { version, base, propuesta, reduccion, ahorroPct: base.anual.total ? 100 * reduccion / base.anual.total : null,
       economia: { mensual: economia, bruto: ahorroBruto, neto: ahorroNeto, retorno }, alertas };
   }

@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 globalThis.Fachadas=(()=>{
   const rumbos=["Norte","Este","Sur","Oeste"];
   const total=xs=>xs.reduce((t,x)=>t+x.area,0);
@@ -20,16 +20,16 @@ globalThis.Fachadas=(()=>{
     return tipo==="muro"?ms:e.aberturas.filter(x=>x.tipo===tipo&&ms.some(m=>m.id===x.muro));
   }
   function asignar(e,b,a,az,tipo,area,id){
-    if(!Number.isFinite(area)||area<0) throw Error("Ingresá una superficie positiva o cero.");
+    if(!Number.isFinite(area)||area<0) throw Error("Ingresar una superficie positiva o cero.");
     const ms=tramos(e,a.id,az,"muro"), xs=tramos(e,a.id,az,tipo);
-    if(xs.length>1 || (!xs.length&&ms.length>1)) throw Error("Hay varios tramos. Distribuí las áreas en el detalle.");
+    if(xs.length>1 || (!xs.length&&ms.length>1)) throw Error("Hay varios tramos. Distribuir las áreas en el detalle.");
     const nombre=a.nombre+" · "+(rumbos[az/90]??az+"°");
     const muro=tipo==="muro"?xs[0]:ms.find(m=>m.id===xs[0]?.muro)??ms[0];
     const huecos=e.aberturas.filter(x=>muro && x.muro===muro.id);
     if(tipo==="muro"){
-      if(total(huecos)>area+1e-8||(!area&&huecos.length)) throw Error("Reducí o quitá primero las aberturas de esa fachada.");
+      if(total(huecos)>area+1e-8||(!area&&huecos.length)) throw Error("Reducir o quitar primero las aberturas de esa fachada.");
     }else if(area && (!muro||area+total(huecos.filter(x=>x!==xs[0]))>muro.area+1e-8)){
-      throw Error("Cargá primero un muro con área suficiente para todas sus aberturas.");
+      throw Error("Cargar primero un muro con área suficiente para todas sus aberturas.");
     }
     const lista=tipo==="muro"?e.muros:e.aberturas;
     if(xs.length){
@@ -46,7 +46,7 @@ globalThis.Fachadas=(()=>{
   }
   function ejemplo(){
     const d=LuqueAmbientes(), p=d.proyecto, e=d.propuesta;
-    Object.assign(p,{nombre:"Casa Patio · 80 m²",ubicacion:"Luque, Paraguay",climaUbicacion:"Luque, Paraguay",tipologia:"Vivienda unifamiliar",
+    Object.assign(p,{nombre:"Vivienda didáctica de 80 m²",ubicacion:"Luque, Paraguay",climaUbicacion:"Luque, Paraguay",tipologia:"Vivienda unifamiliar",
       construida:80,util:80,piso:80,altura:2.7,climatizada:64,modoParticiones:"estandar",baseAutomatica:true,inversion:0,mantenimiento:0});
     p.ambientes=[["d1","Dormitorio principal",16,"Dormitorio",2],["bath","Baño en suite",4,"Baño",0],["d2","Dormitorio secundario",16,"Dormitorio",2],
       ["sala","Cocina, sala, estar y comedor",32,"Sala",0],["lav","Lavadero",12,"Lavadero",0]].map(([id,nombre,area,tipo,ocupantes])=>({...Zonas.nuevaHabitacion(id,nombre),area,tipo,ocupantes}));

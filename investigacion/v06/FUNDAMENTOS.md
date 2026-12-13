@@ -1,6 +1,7 @@
 # Fundamentos del modelo térmico experimental para viviendas
 
-**Informe técnico V0.6 · 13 de diciembre de 2026**  
+**Informe técnico V0.6 · 13 de diciembre de 2026**
+
 Ámbito de aplicación previsto · estimación comparativa de cargas sensibles en viviendas sencillas en Paraguay. Estado · investigación, sin sustitución del cálculo de la edición 0.5.
 
 ## 1. Qué necesita distinguir el cálculo
@@ -85,4 +86,4 @@ La función desdeFicha reconoce capas con espesor, conductividad, densidad y cal
 
 Para dos cuerpos aislados, la media ponderada se conserva y la diferencia decae con Hm (1/Ca + 1/Cm). Partiendo de 25 y 32 °C, con 72 y 1800 kJ/K y 90 W/K, al cabo de una hora se obtienen 31,6683 y 31,7333 °C. Al fijar el aire en 24 °C durante dos horas, el frío es [Ca (Ta − 24) + Cm (Tm − 24)(1 − exp(−7200 Hm/Cm))]/3 600 000 = 1,32234 kWh. En un ciclo de 22 horas libres y dos de control con 100 W continuos, el punto fijo devuelve la masa a 32,8804 °C y extrae 2,4 kWh por día. Se usa paso de un segundo.
 
-La prueba refinada de dos cuerpos se realiza sobre A, compartida con B. La de C comprueba equilibrio, conservación de masa y resistencia, escalón y potencia limitada. Los controles estacionarios usan una rama común sin capacidad de pared. Su éxito no demuestra por separado la precisión transitoria de la cadena completa. La prueba temporal de cuatro frente a ocho pasos de [PROTOCOLO.md](PROTOCOLO.md) usa las formulaciones completas.
+La prueba refinada de dos cuerpos se realiza sobre A, compartida con B. La de C comprueba equilibrio, conservación de masa y resistencia, escalón y potencia limitada. Se agregaron después del contraste ensayos de perfil estacionario y relajación de capa en [capas.test.cjs](capas.test.cjs). Los controles estacionarios usan una rama común sin capacidad de pared. Su éxito no demuestra por separado la precisión transitoria de la cadena completa. La prueba temporal de cuatro frente a ocho pasos de [PROTOCOLO.md](PROTOCOLO.md) usa las formulaciones completas.

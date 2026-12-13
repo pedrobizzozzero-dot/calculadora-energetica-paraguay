@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-PY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V0.6 · Evaluación experimental del modelo térmico</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#19334c;font:17px/1.55 Arial,Helvetica,sans-serif}header{background:#103a37;color:#fff}
+main,header>div,footer{width:min(100% - 36px,1050px);margin:auto}header>div{padding:44px 0 52px}h1,h2,p,h3{margin:0 0 .7em}h1{font-size:clamp(34px,5vw,55px);line-height:1.07;letter-spacing:-1.4px;max-width:810px}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.17;letter-spacing:-.6px}h3{font-size:20px}header p{max-width:815px;margin-bottom:0;color:#e5f2ed;font-size:19px}
+.sub{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#bade7e;margin-bottom:24px}
+nav{margin:23px 0;display:flex;flex-wrap:wrap;gap:10px 20px}a{color:#046757;text-underline-offset:4px;font-weight:600}section{background:white;padding:clamp(18px,4vw,40px);margin:19px 0;border:1px solid #dbe4df;border-radius:12px}p{max-width:850px}section>p:last-child{margin-bottom:0}
+.k{font-size:13px;color:#007862;letter-spacing:1.6px;font-weight:700;text-transform:uppercase;margin:0 0 12px}
+.avis{padding:17px 20px;border-left:4px solid #b64d26;background:#fdf4ec;margin:16px 0 0}
+figure{max-width:860px;margin:14px auto 20px}svg{width:100%;display:block}figcaption,small,footer{color:#4b6571;font-size:15px}
+.desplazar,figure{overflow-x:auto}table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%}th,td{text-align:right;white-space:nowrap;padding:9px 12px;border-bottom:1px solid #d8e4df}th{background:#edf3f0;font-weight:600}th:first-child,td:first-child{text-align:left}.filaC{background:#e5f5ee;color:#005647;font-weight:bold}footer{padding:8px 0 48px}label{font-weight:bold}select{border:1px solid #98b9af;border-radius:6px;background:white;width:min(100%,480px);padding:10px;color:#173747;font-size:16px;margin-bottom:16px}li+li{margin-top:10px}#meses{margin:auto;max-width:840px}article{padding-top:15px}
+@media(max-width:630px){svg{min-width:650px}header>div{padding:30px 0}.sub{letter-spacing:1px}p{font-size:16px}}
+@media print{body{background:white;font-size:12pt}header{background:white;color:#19334c}header p,.sub{color:#19334c}nav{display:none}section{border:0;padding:10px 0}figure,table,.avis{break-inside:avoid}h2{break-after:avoid}a{color:inherit}figure,.desplazar{overflow:visible}svg{min-width:0}}
+</style></head><body>
+<header><div><div class="sub">Paraguay &nbsp; / &nbsp; Viviendas &nbsp; / &nbsp; Investigación V0.6 &nbsp; / &nbsp; 13 dic 2026</div>
+<h1>¿Cómo cambia el consumo al representar la masa de los cerramientos?</h1>
+<p>La alternativa por capas reproduce mejor el arranque y la electricidad anual. Quedan dos problemas que impiden sustituir la edición 0.5.</p></div></header>
+<main>
+<nav><a href="#decision">Decisión</a><a href="#arranque">Arranque</a><a href="#medidas">Cubierta y vidrio</a><a href="#ahorro">Ahorro</a><a href="#casos">Explorar casos</a><a href="#fuentes">Archivos</a></nav>
+<section id="decision"><div class="k">01 &nbsp; / &nbsp; Resultado de la comparación</div><h2>Continuar la investigación con la alternativa C</h2>
+<p>En los doce casos reservados de Itapúa y Boquerón, el error medio absoluto de la electricidad de climatización fue <strong>2,84 %</strong> para C y <strong>63,15 %</strong> para el núcleo de un nodo R. Son discrepancias entre simulaciones de prototipos bajo iguales horarios. No representan el error de facturación de viviendas paraguayas.</p>
+<figure>@@G1@@</figure>
+<p>Se fijaron las reglas antes de los ensayos. Se ejecutaron 7 controles, 15 variantes de un recinto y 21 escenarios de viviendas de dos zonas. Se agregó después un diagnóstico al oeste con igual área de vidrio. No se calibraron parámetros para estas viviendas.</p>
+<div class="avis"><strong>Decisión de uso.</strong> Ninguna formulación satisface todas las condiciones. C invierte el efecto del aislamiento sobre el frío de una vivienda liviana y subestima la penalización de una abertura al oeste. La aplicación distribuida conserva su cálculo original.</div></section>
+<section id="arranque"><div class="k">02 &nbsp; / &nbsp; Operación intermitente</div><h2>El aire llega a la consigna mientras los sólidos siguen calientes</h2>
+<p>El equipo se habilita a las 21 h. Si el aire y toda la masa comparten temperatura, el cálculo retira gran parte del calor de una sola vez. Con la capacidad repartida entre materiales, el equipo sigue extrayendo calor en las horas siguientes.</p>
+<figure>@@G2@@</figure>
+<p>EnergyPlus entrega 55,10 kWh de frío en la segunda semana. R entrega 24,78 y C entrega 55,33 kWh. En funcionamiento continuo los valores respectivos son 106,29, 191,74 y 116,92 kWh. La coincidencia depende del régimen.</p></section>
+<section id="medidas"><div class="k">03 &nbsp; / &nbsp; Límites de la simplificación</div><h2>Un ahorro eléctrico puede ocultar un error de signo</h2>
+<figure>@@G3@@</figure>
+<p>En D2 solo se climatiza el dormitorio. Con más aislante, ambas herramientas reducen la calefacción. El ahorro eléctrico compartido es de 6,45 kWh/año en EnergyPlus y 3,19 en C. En refrigeración discrepan incluso en la dirección del cambio. Reducir el paso de cálculo de 15 a 3,75 minutos mantiene el resultado.</p>
+<article><h3>La orientación del vidrio exige un control adicional</h3>
+<p>Al conservar el 20 % de la fachada, el vidrio cambia de 3 a 2,4 m². Por eso se hizo una comprobación adicional con 3 m² tanto al norte como al oeste. La demanda anual de frío sube 155,72 kWh en EnergyPlus y 107,23 en C. Se deben comprobar por separado la radiación incidente y el comportamiento angular del vidrio.</p></article></section>
+<section id="ahorro"><div class="k">04 &nbsp; / &nbsp; Evaluación independiente del desarrollo</div><h2>Las ocho medidas reservadas</h2><p>En cada vivienda se ensayaron por separado el aumento del aislamiento y una cubierta más clara. Se mantuvieron constantes el uso, las consignas, las eficiencias y el resto de los materiales.</p>
+<figure>@@G4@@</figure>
+<p>El error absoluto medio en el porcentaje de ahorro fue de 0,037 puntos porcentuales en estos ocho pares. El porcentaje toma como denominador la electricidad de climatización sensible, iluminación y aparatos del estado inicial de cada modelo. Quedan fuera agua caliente, humedad y energía virtual.</p></section>
+<section id="casos"><div class="k">05 &nbsp; / &nbsp; Explorador de resultados</div><h2>Comparación anual y mensual</h2>
+<p>Elegí una de las 36 simulaciones anuales de la matriz o el diagnóstico adicional. Los códigos D y R identifican escenarios de vivienda. La fila R es el modelo térmico de referencia.</p>
+<label for="caso">Caso &nbsp; </label><select id="caso"></select>
+<div class="desplazar"><table><thead><tr><th>Modelo</th><th>Frío</th><th>Calor</th><th>Climatización</th><th>Final</th><th>Inicio</th><th>Error clima</th></tr></thead><tbody id="resumen"></tbody></table></div>
+<p><small>Frío y calor en kWh térmicos. Climatización y final en kWh eléctricos. Inicio indica la parte del frío en las dos primeras horas. Error clima compara la electricidad de climatización con EnergyPlus. Un guion indica que la razón no aplica.</small></p>
+<h3>Demanda mensual de frío en kWh térmicos</h3><div class="desplazar" id="meses"></div>
+<p><small>Las líneas parten del mes de enero. En evolución libre la demanda es cero en todos los modelos.</small></p></section>
+<section id="fuentes"><div class="k">06 &nbsp; / &nbsp; Trazabilidad</div><h2>Cómo continuar la revisión</h2>
+<p>Los enlaces de esta sección requieren la carpeta del estudio. Los gráficos y el explorador funcionan sin conexión dentro de este archivo.</p>
+<ul><li><a href="README.md">Informe técnico y pasos de reproducción</a> y <a href="FUNDAMENTOS.md">fundamentos y ecuaciones</a>.</li>
+<li><a href="respuesta-25.csv">Respuesta a las 25 observaciones</a>, <a href="PROTOCOLO.md">criterios previos</a> y <a href="matriz.csv">matriz de casos</a>.</li>
+<li><a href="resultados/periodos.csv">Totales</a>, <a href="resultados/mensual.csv">series mensuales</a>, <a href="resultados/pares.csv">medidas</a> y <a href="resultados/criterios.csv">comprobaciones</a>.</li>
+<li><a href="DICCIONARIO.md">Variables y límites de comparación</a>, <a href="entradas/">modelos de EnergyPlus</a> y <a href="horarios/">series horarias comprimidas</a>.</li></ul></section>
+</main><footer>Edición experimental V0.6 · Simulación sensible · EnergyPlus 25.1.0 · Sin certificación ni contraste con mediciones de campo</footer>
+<script>
+const datos=@@DATOS@@;
+const modelos=['EP','R','A','B','C'],color=['#19334c','#b64d26','#7653af','#3378b2','#007862'];
+const selector=document.getElementById('caso'),fmt=t=>t==null?'—':t.toLocaleString('es-PY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const casas={D1:'Pettirossi · mixta · losa',D2:'Pettirossi · parcial · liviana',D3:'Pettirossi · continua · cerámica',R1:'Encarnación · parcial · cerámica',R2:'Encarnación · mixta · liviana',R3:'Mariscal · continua · losa',R4:'Mariscal · mixta · cerámica'};
+for(const k in datos){
+ const [id,medida]=k.split('_');
+ const nombre=casas[id]?casas[id]+' · '+(medida==='eps'?'100 mm':medida==='color'?'clara':'inicial'):k==='oeste_3m2'?'diagnóstico adicional': 'recinto de ensayo';
+ selector.add(new Option(k+'   /   '+nombre,k));
+}
+function mostrar(){
+ const r=datos[selector.value];
+ document.getElementById('resumen').innerHTML=modelos.map(m=>'<tr class="fila'+m+'"><td>'+(m==='EP'?'EnergyPlus':m)+'</td>'+r[m].slice(0,6).map((v,j)=>'<td>'+fmt(v)+(j>3&&v!=null?' %':'')+'</td>').join('')+'</tr>').join('');
+ const tope=Math.max(4,Math.ceil(Math.max(...modelos.flatMap(m=>r[m][6]))/4)*4);
+ const x=i=>67+63*i,y=z=>273-211*z/tope;
+ let g='<svg viewBox="0 0 800 320" role="img" aria-label="Perfil mensual de frío" font-family="Arial" font-size="14" fill="#19334c">';
+ for(let i=0;i<5;i++){
+   const v=tope*i/4;
+   g+='<path stroke="#dce5e2" d="M60 '+y(v)+' H775"/><text x="49" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>';
+ }
+ 'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ').forEach((mes,i)=>g+='<text x="'+x(i)+'" y="300" text-anchor="middle">'+mes+'</text>');
+ modelos.forEach((m,i)=>{
+ const u=66+145*i;
+ g+='<line x1="'+u+'" x2="'+(u+24)+'" y1="24" y2="24" stroke="'+color[i]+'" stroke-width="4"/><text x="'+(u+32)+'" y="29">'+(m==='EP'?'EnergyPlus':m)+'</text>';
+ g+='<polyline fill="none" stroke="'+color[i]+'" stroke-width="'+(m==='EP'?4:2.5)+'" '+(m==='C'?'stroke-dasharray="6,4"':'')+' points="'+r[m][6].map((v,j)=>[x(j),y(v)].join(',')).join(' ')+'"/>';
+ r[m][6].forEach((v,j)=>g+='<circle fill="'+color[i]+'" cx="'+x(j)+'" cy="'+y(v)+'" r="3"><title>'+m+' · '+fmt(v)+' kWh</title></circle>');
+ });
+ document.getElementById('meses').innerHTML=g+'</svg>';
+}
+selector.value='R2';selector.onchange=mostrar;mostrar();
+</script></body></html>

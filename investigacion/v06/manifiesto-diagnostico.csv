@@ -1,0 +1,2 @@
+caso,serie,version,clima,sha256_epw,sha256_idf,horas,avisos,severos,segundos
+oeste_3m2,diagnostico,"EnergyPlus, Version 25.1.0-68a4a7c774",AS.epw,73be086ea6ac602a31489c232023e847e60fbbaf651c4242e4e245972c92347d,7778ca2551970efea06adc526ae64a3796aaecec4b2294dc36a23e302a758556,8760,0,0,1.608

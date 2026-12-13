@@ -19,7 +19,8 @@ def evaluar(c,m,prev=False):
                 tabla.setdefault(r['zona'],[]).append(r)
     for u,z in zs.items():
         if prev:
-            ep=[x for x in leer(ROOT.parents[2]/'ep06'/id/'ep.csv') if x['zona']==u]
+            with gzip.open(ROOT.parent/'v06'/'horarios'/(id+'.csv.gz'),'rt',encoding='utf8') as f:
+                ep=[{k:x['EP_'+k] for k in ('frio','calor','aire','ir')} for x in csv.DictReader(f) if x['zona']==u]
         else:ep=leer(work/id/(u+'.csv'))
         rows=ep if m=='EP' else tabla[u]
         assert len(rows)==len(ep)==24*c['dias']

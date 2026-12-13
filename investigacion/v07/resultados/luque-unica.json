@@ -1,0 +1,562 @@
+{
+ "m": "C2",
+ "nuevo": {
+  "base": {
+   "meses": [
+    {
+     "mes": 1,
+     "frio": 610.7798684299114,
+     "calor": 0,
+     "clima": 218.135667296397,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 154.34003561536747,
+     "intercambio": 0,
+     "otros": 216.29121826483876,
+     "total": 434.42688556123574
+    },
+    {
+     "mes": 2,
+     "frio": 497.7467901617965,
+     "calor": 0,
+     "clima": 177.76671077206998,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 364,
+     "arranque": 126.44336982846858,
+     "intercambio": 0,
+     "otros": 195.35981004566094,
+     "total": 373.1265208177309
+    },
+    {
+     "mes": 3,
+     "frio": 442.2496454332582,
+     "calor": 0,
+     "clima": 157.9463019404494,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 118.56587341157805,
+     "intercambio": 0,
+     "otros": 216.2912182648388,
+     "total": 374.2375202052882
+    },
+    {
+     "mes": 4,
+     "frio": 195.38145056184092,
+     "calor": 0,
+     "clima": 69.77908948637172,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 61.53980435042931,
+     "intercambio": 0,
+     "otros": 209.31408219177948,
+     "total": 279.0931716781512
+    },
+    {
+     "mes": 5,
+     "frio": 34.876001035930955,
+     "calor": 1.498440670827556,
+     "clima": 12.9551948792988,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 12.128770688780397,
+     "intercambio": 0,
+     "otros": 216.29121826483873,
+     "total": 229.24641314413753
+    },
+    {
+     "mes": 6,
+     "frio": 6.830657337087724,
+     "calor": 7.22752597024045,
+     "clima": 4.848695800944811,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 4.623788074568048,
+     "intercambio": 0,
+     "otros": 209.31408219177945,
+     "total": 214.16277799272427
+    },
+    {
+     "mes": 7,
+     "frio": 41.331884666105246,
+     "calor": 57.86789434879211,
+     "clima": 34.05068549701589,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 15.39593862027317,
+     "intercambio": 0,
+     "otros": 216.29121826483873,
+     "total": 250.3419037618546
+    },
+    {
+     "mes": 8,
+     "frio": 43.57465441152481,
+     "calor": 34.51224742319962,
+     "clima": 27.066459049944445,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 15.996475079893257,
+     "intercambio": 0,
+     "otros": 216.29121826483873,
+     "total": 243.3576773147832
+    },
+    {
+     "mes": 9,
+     "frio": 160.47272528618026,
+     "calor": 0.3099817850956802,
+     "clima": 57.41501486390584,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 44.45543105328689,
+     "intercambio": 0,
+     "otros": 209.31408219177948,
+     "total": 266.7290970556853
+    },
+    {
+     "mes": 10,
+     "frio": 218.12317042401028,
+     "calor": 0,
+     "clima": 77.90113229428947,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 61.00486637703763,
+     "intercambio": 0,
+     "otros": 216.2912182648388,
+     "total": 294.1923505591283
+    },
+    {
+     "mes": 11,
+     "frio": 318.2979116840411,
+     "calor": 0,
+     "clima": 113.6778256014432,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 94.70038823122314,
+     "intercambio": 0,
+     "otros": 209.31408219177945,
+     "total": 322.99190779322265
+    },
+    {
+     "mes": 12,
+     "frio": 545.5997534162469,
+     "calor": 0,
+     "clima": 194.85705479151673,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 143.16965118716826,
+     "intercambio": 0,
+     "otros": 216.2912182648388,
+     "total": 411.1482730563555
+    }
+   ],
+   "anual": {
+    "frio": 3115.2645128479344,
+    "calor": 101.41609019815542,
+    "clima": 1146.3998322736475,
+    "fuera": 0,
+    "Kh": 0,
+    "programadas": 4745,
+    "arranque": 852.3643925180743,
+    "intercambio": 0,
+    "total": 3693.054498940298,
+    "otros": 2546.6546666666504
+   },
+   "zona": [
+    {
+     "id": "unica",
+     "nombre": "Zona única",
+     "frio": 3115.264512847941,
+     "calor": 101.41609019815552,
+     "clima": 1146.3998322736472,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 4745,
+     "arranque": 852.3643925180729,
+     "intercambio": 0
+    }
+   ],
+   "max": 1.6052581486292183e-10
+  },
+  "propuesta": {
+   "meses": [
+    {
+     "mes": 1,
+     "frio": 501.5963490404497,
+     "calor": 0,
+     "clima": 139.33231917790266,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 127.30597692542457,
+     "intercambio": 0,
+     "otros": 182.80295159817214,
+     "total": 322.1352707760748
+    },
+    {
+     "mes": 2,
+     "frio": 413.971394553778,
+     "calor": 0,
+     "clima": 114.9920540427161,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 364,
+     "arranque": 105.33455578750363,
+     "intercambio": 0,
+     "otros": 165.11234337899427,
+     "total": 280.10439742171036
+    },
+    {
+     "mes": 3,
+     "frio": 368.92927139580127,
+     "calor": 0,
+     "clima": 102.48035316550032,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 99.2761683408267,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 285.28330476367245
+    },
+    {
+     "mes": 4,
+     "frio": 165.84414238066094,
+     "calor": 0,
+     "clima": 46.06781732796143,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 52.46202890112123,
+     "intercambio": 0,
+     "otros": 176.9060821917795,
+     "total": 222.9738995197409
+    },
+    {
+     "mes": 5,
+     "frio": 22.311654177199944,
+     "calor": 0,
+     "clima": 6.197681715888876,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 7.963522322538947,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 189.000633314061
+    },
+    {
+     "mes": 6,
+     "frio": 2.797002789303248,
+     "calor": 1.4990062705604639,
+     "clima": 1.1933358499621423,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 2.3879793572608516,
+     "intercambio": 0,
+     "otros": 176.9060821917795,
+     "total": 178.09941804174164
+    },
+    {
+     "mes": 7,
+     "frio": 25.71313445250324,
+     "calor": 27.679970305138852,
+     "clima": 14.831417988233937,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 10.651371440469479,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 197.63436958640605
+    },
+    {
+     "mes": 8,
+     "frio": 21.668671197128987,
+     "calor": 14.479522104662639,
+     "clima": 10.041164806053224,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 8.964168495009465,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 192.84411640422533
+    },
+    {
+     "mes": 9,
+     "frio": 114.53091298584603,
+     "calor": 0,
+     "clima": 31.814142496068342,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 33.0189867153487,
+     "intercambio": 0,
+     "otros": 176.9060821917795,
+     "total": 208.72022468784783
+    },
+    {
+     "mes": 10,
+     "frio": 165.95518075515085,
+     "calor": 0,
+     "clima": 46.098661320875266,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 47.292830299194875,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 228.90161291904738
+    },
+    {
+     "mes": 11,
+     "frio": 254.0818033092622,
+     "calor": 0,
+     "clima": 70.57827869701728,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 390,
+     "arranque": 77.05499608250369,
+     "intercambio": 0,
+     "otros": 176.9060821917795,
+     "total": 247.48436088879677
+    },
+    {
+     "mes": 12,
+     "frio": 443.91069975154414,
+     "calor": 0,
+     "clima": 123.30852770876216,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 403,
+     "arranque": 117.29815681642373,
+     "intercambio": 0,
+     "otros": 182.80295159817211,
+     "total": 306.11147930693426
+    }
+   ],
+   "anual": {
+    "frio": 2501.3102167886286,
+    "calor": 43.65849868036196,
+    "clima": 706.9357542969418,
+    "fuera": 0,
+    "Kh": 0,
+    "programadas": 4745,
+    "arranque": 689.0107414836259,
+    "intercambio": 0,
+    "total": 2859.2930876302585,
+    "otros": 2152.3573333333165
+   },
+   "zona": [
+    {
+     "id": "unica",
+     "nombre": "Zona única",
+     "frio": 2501.310216788619,
+     "calor": 43.658498680361966,
+     "clima": 706.9357542969378,
+     "fuera": 0,
+     "Kh": 0,
+     "programadas": 4745,
+     "arranque": 689.0107414836262,
+     "intercambio": 0
+    }
+   ],
+   "max": 1.5733192526568018e-10
+  },
+  "ahorro": 833.7614113100394,
+  "pct": 22.576471902845807
+ },
+ "viejo": {
+  "base": {
+   "anual": {
+    "frio": 3449.9451603524826,
+    "calor": 389.49534706746897,
+    "clima": 1361.9550539102809,
+    "total": 3908.609720576931,
+    "fuera": null
+   },
+   "meses": [
+    {
+     "frio": 577.2863285559641,
+     "calor": 0,
+     "clima": 206.1736887699864,
+     "total": 422.46490703482516
+    },
+    {
+     "frio": 466.94738069915394,
+     "calor": 0,
+     "clima": 166.76692167826974,
+     "total": 362.1267317239307
+    },
+    {
+     "frio": 436.2097904962027,
+     "calor": 0,
+     "clima": 155.78921089150083,
+     "total": 372.0804291563396
+    },
+    {
+     "frio": 235.66426587692726,
+     "calor": 3.6001305588142016,
+     "clima": 85.36585276136444,
+     "total": 294.6799349531439
+    },
+    {
+     "frio": 97.9112068144208,
+     "calor": 57.50557242686305,
+     "clima": 54.13681229029508,
+     "total": 270.42803055513383
+    },
+    {
+     "frio": 47.50096507862911,
+     "calor": 60.30529307807643,
+     "clima": 37.06639474458351,
+     "total": 246.38047693636298
+    },
+    {
+     "frio": 91.65055900508008,
+     "calor": 154.68100338010262,
+     "clima": 84.29267696184857,
+     "total": 300.58389522668733
+    },
+    {
+     "frio": 121.14941787537336,
+     "calor": 89.27379141166172,
+     "clima": 73.02557971175864,
+     "total": 289.3167979765974
+    },
+    {
+     "frio": 222.08506051900372,
+     "calor": 24.02494927913911,
+     "clima": 87.32440946888103,
+     "total": 296.6384916606605
+    },
+    {
+     "frio": 277.9426156432512,
+     "calor": 0.10460693281188486,
+     "clima": 99.3000888501935,
+     "total": 315.5913071150323
+    },
+    {
+     "frio": 345.10053184925073,
+     "calor": 0,
+     "clima": 123.25018994616096,
+     "total": 332.5642721379404
+    },
+    {
+     "frio": 530.4970379392257,
+     "calor": 0,
+     "clima": 189.46322783543826,
+     "total": 405.75444610027705
+    }
+   ]
+  },
+  "propuesta": {
+   "anual": {
+    "frio": 2896.1207417489513,
+    "calor": 215.55750936920163,
+    "clima": 864.355069755043,
+    "total": 3016.71240308836,
+    "fuera": null
+   },
+   "meses": [
+    {
+     "frio": 493.7783382603032,
+     "calor": 0,
+     "clima": 137.16064951675114,
+     "total": 319.9636011149233
+    },
+    {
+     "frio": 403.6684761220539,
+     "calor": 0,
+     "clima": 112.1301322561263,
+     "total": 277.24247563512057
+    },
+    {
+     "frio": 378.927868768395,
+     "calor": 0,
+     "clima": 105.2577413245541,
+     "total": 288.0606929227262
+    },
+    {
+     "frio": 200.47557490115997,
+     "calor": 0,
+     "clima": 55.68765969476665,
+     "total": 232.59374188654616
+    },
+    {
+     "frio": 80.89466364576728,
+     "calor": 27.773281778785396,
+     "clima": 30.18554039570909,
+     "total": 212.9884919938812
+    },
+    {
+     "frio": 38.33699077948941,
+     "calor": 28.874770524629056,
+     "clima": 18.66993369558846,
+     "total": 195.57601588736796
+    },
+    {
+     "frio": 71.69925814473814,
+     "calor": 96.10843268497544,
+     "clima": 46.61324745269821,
+     "total": 229.41619905087032
+    },
+    {
+     "frio": 93.00377721410896,
+     "calor": 51.232409666869096,
+     "clima": 40.06560746693834,
+     "total": 222.86855906511045
+    },
+    {
+     "frio": 171.1766727702614,
+     "calor": 11.568614713942617,
+     "clima": 50.762579856723335,
+     "total": 227.66866204850282
+    },
+    {
+     "frio": 224.32606071413662,
+     "calor": 0,
+     "clima": 62.31279464281569,
+     "total": 245.11574624098782
+    },
+    {
+     "frio": 288.930274624576,
+     "calor": 0,
+     "clima": 80.25840961793779,
+     "total": 257.1644918097173
+    },
+    {
+     "frio": 450.90278580396165,
+     "calor": 0,
+     "clima": 125.25077383443391,
+     "total": 308.05372543260603
+    }
+   ]
+  },
+  "ahorro": 891.8973174885709,
+  "pct": 22.81878676177785
+ },
+ "avisos": [
+  "Zona única · se conserva el prorrateo histórico y la potencia ideal. Las horas no prueban suficiencia de equipo.",
+  "Muro convencional equivalente · masa equivalente de ladrillo y resistencia residual. Confirmar composición.",
+  "Cubierta convencional equivalente · masa equivalente de losa y resistencia residual. Confirmar composición.",
+  "Piso equivalente con base de hormigón y temperatura mensual de terreno.",
+  "EPS · propiedades dinámicas provisionales de la biblioteca 0.7.",
+  "Muro con aislamiento de EPS de 50 mm · masa equivalente de ladrillo y resistencia residual. Confirmar composición.",
+  "EPS de cubierta · λ equivalente · propiedades dinámicas provisionales de la biblioteca 0.7.",
+  "Cubierta con aislamiento de EPS de 50 mm · masa equivalente de losa y resistencia residual. Confirmar composición."
+ ],
+ "ms": 609.8011000000001
+}

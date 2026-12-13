@@ -1,0 +1,8 @@
+caso,serie,version,clima,sha256_epw,sha256_idf,horas,avisos,severos,segundos
+lab_caliente,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,94115f2330b9c3676cb29b3decf9643f11247164f3931d3f01dce87e31b73772,336,1,0,0.682
+lab_frio,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,2c7d51b0927cd715be0b29a2a63500bc30debeb0f6418e5ba6af81ec229601c8,336,1,0,0.681
+lab_ganancia,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,b3da47c4fb1866af238962688593d25e7cccfc24ff91b0a166e12833c2572bbd,336,1,0,0.72
+lab_noche,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,31e143908008b4be320b847cb6a8f4591a54138934e9cf5ba8132a1c50c93b97,336,0,0,0.584
+lab_aislado,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,5a326c05af370bb0da1481f89af375a45b8a4991f2a438f985ae713adb97bef4,336,0,0,0.693
+lab_libre,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,f8121f2690677c28397b22a8e3a2697c08a39b9533217f37c808f743ee8e5905,336,0,0,0.692
+lab_24,control,"EnergyPlus, Version 25.1.0-68a4a7c774",CT.epw,55bdc5860830abce9b4bcda5b0a8daa1a9a5fddd2c2f44efcffe3176d163d55f,e06848af73d1323bd067f0092abd785fe994352b182a458dd77694d2edd8bc3e,336,0,0,0.542

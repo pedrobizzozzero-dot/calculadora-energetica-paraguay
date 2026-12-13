@@ -1,0 +1,33 @@
+<svg role="img" aria-label="Horas fuera de consigna al año" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" font-family="Arial,sans-serif" font-size="14" fill="#163d33">
+<rect width="900" height="385" fill="#f4f8f5" rx="12"/>
+<text x="24" y="36" font-size="19" font-weight="bold">Horas fuera de consigna al año</text>
+<path d="M68 328.0H882" stroke="#6d8a7e"/><text x="55" y="332.0" text-anchor="end">0</text>
+<path d="M68 265.0H882" stroke="#d5e3dc"/><text x="55" y="269.0" text-anchor="end">400</text>
+<path d="M68 202.0H882" stroke="#d5e3dc"/><text x="55" y="206.0" text-anchor="end">800</text>
+<path d="M68 139.0H882" stroke="#d5e3dc"/><text x="55" y="143.0" text-anchor="end">1200</text>
+<path d="M68 76.0H882" stroke="#d5e3dc"/><text x="55" y="80.0" text-anchor="end">1600</text>
+<rect x="485" y="24" width="13" height="13" fill="#195a50"/><text x="503" y="36">EP original</text>
+<text x="205.0" y="364" text-anchor="middle" font-weight="bold">750 W</text>
+<rect x="130.0" y="99.86125" width="40" height="228.13875000000002" fill="#195a50"/>
+<text x="150.0" y="91.86125" text-anchor="middle" font-size="13">1448,5</text>
+<text x="475.0" y="364" text-anchor="middle" font-weight="bold">1500 W</text>
+<rect x="400.0" y="253.10875" width="40" height="74.89125000000001" fill="#195a50"/>
+<text x="420.0" y="245.10875" text-anchor="middle" font-size="13">475,5</text>
+<text x="745.0" y="364" text-anchor="middle" font-weight="bold">2250 W</text>
+<rect x="670.0" y="304.29625" width="40" height="23.703750000000014" fill="#195a50"/>
+<text x="690.0" y="296.29625" text-anchor="middle" font-size="13">150,5</text>
+<rect x="620" y="24" width="13" height="13" fill="#b76129"/><text x="638" y="36">EP seco</text>
+<rect x="185.0" y="141.6775" width="40" height="186.3225" fill="#b76129"/>
+<text x="205.0" y="133.6775" text-anchor="middle" font-size="13">1183,0</text>
+<rect x="455.0" y="284.21500000000003" width="40" height="43.78499999999997" fill="#b76129"/>
+<text x="475.0" y="276.21500000000003" text-anchor="middle" font-size="13">278,0</text>
+<rect x="725.0" y="317.05375000000004" width="40" height="10.946249999999964" fill="#b76129"/>
+<text x="745.0" y="309.05375000000004" text-anchor="middle" font-size="13">69,5</text>
+<rect x="755" y="24" width="13" height="13" fill="#719322"/><text x="773" y="36">C2</text>
+<rect x="240.0" y="144.236875" width="40" height="183.763125" fill="#719322"/>
+<text x="260.0" y="136.236875" text-anchor="middle" font-size="13">1166,8</text>
+<rect x="510.0" y="289.49125000000004" width="40" height="38.508749999999964" fill="#719322"/>
+<text x="530.0" y="281.49125000000004" text-anchor="middle" font-size="13">244,5</text>
+<rect x="780.0" y="323.31437500000004" width="40" height="4.685624999999959" fill="#719322"/>
+<text x="800.0" y="315.31437500000004" text-anchor="middle" font-size="13">29,8</text>
+</svg>

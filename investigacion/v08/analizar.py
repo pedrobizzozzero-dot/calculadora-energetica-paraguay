@@ -2,7 +2,7 @@
 from plan08 import *
 from banco import tipo
 from comparar import guardar,leer,par,comparar
-import evaluar as ev
+import metricas as ev
 import statistics as st,math,gzip,shutil
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -53,7 +53,7 @@ def servicio(c,z):
         hs=suma('h')
         data.append(dict(caso=n,zona=u,modelo=m,limite_W=c['limite'] or '',frio=b['frio'],calor=b['calor'],electricidad=b['frio']/3.2+b['calor']/3,
             programadas=hs,fuera=suma('fuera'),porcentaje=100*suma('fuera')/hs,Kh=suma('Kh'),K_media=suma('Kh')/hs,T=suma('T')/hs,MAE=suma('MAE')/hs,
-            **{t+'_'+k:b[t+k]/(1000 if k.endswith('W') else b[t+'h'] if k in ('T','MAE') else 1) for t in ('inicio','resto') for k in ('h','fuera','Kh','T','MAE','frioW','calorW')},
+            **{t+'_'+(k[:-1]+'_kWh' if k.endswith('W') else k):b[t+k]/(1000 if k.endswith('W') else b[t+'h'] if k in ('T','MAE') else 1) for t in ('inicio','resto') for k in ('h','fuera','Kh','T','MAE','frioW','calorW')},
             recuperacion_h=st.mean(rec) if rec else None,recuperados=len(rec),censurados=b['censura'],abierto=int(turn!=None),
             pico_frio_W=peak,saturacion_h=b['saturada'],exceso_h=b['exceso'],suministro_total=b['total'] if m=='EP' else '',pico_suministro_W=peakS if m=='EP' else '',
             exceso_suministro_h=b['sup'] if m=='EP' else '',pedido_frio=b['pedido'] if m=='EP' else ''))
@@ -86,14 +86,18 @@ def analizar():
     por={(x['caso'],x['modelo']):x for x in p}
     for a in srv:
         n=a['caso']
-        ideal=n if not a['limite_W'] else (n+'i' if n.startswith('R') else 'SP0' if n.startswith('S') else 'KP0' if n.startswith('K') else 'P0')
+        ideal=None if n.startswith('KR') else n if not a['limite_W'] else (n+'i' if n.startswith('R') else 'SP0' if n.startswith('S') else 'KP0' if n.startswith('K') else 'P0')
         # Los controles secos de la reserva son solo contrastes de potencia.
         ref=next((x for x in srv if x['caso']==ideal and a['modelo']==x['modelo'] and a['zona']==x['zona']),None)
         for k in ('frio','calor','electricidad'):a[k+'_ideal']=ref[k] if ref else ''
     pares=[];dudas=[]
     for c in cases:
         b=c['par'];n=c['id']
+        if c['grupo']=='ideal' and n.endswith('bi'):
+            b=n[:-2]+'i'
+            c=dict(c,par=b,medida=next(x['medida'] for x in cases if x['id']==n[:-1]))
         if not b:continue
+        assert c['grupo']==por[b,'EP']['grupo']
         for m in M:
             pares.append(par(c,m,por[n,m],por[b,m],por[n,'EP'],por[b,'EP']))
         for k in ('frio','final'):
@@ -107,6 +111,13 @@ def analizar():
         for k,x in r.items():
             if k.startswith(('cumple_','signo_','magnitud_')) and x==0:
                 reglas.append(dict(grupo=r['grupo'],caso=r['caso'],modelo=r['modelo'],regla=k))
+    for c in cases:
+        if not c['limite']:continue
+        for z in c['zonas']:
+            serie=leer(work/c['id']/(z['id']+'.csv'))
+            pot=[max(float(x['frio']),float(x['calor']))/3600 for x in serie]
+            if max(pot)>c['limite']+.01:
+                reglas.append(dict(grupo=c['grupo'],caso=c['id'],modelo='EP',regla='limite horario +0,01 W '+z['id']+' · máximo '+str(max(pot))+' W'))
     for r in leer(V7/'resultados/incumplimientos.csv'):
         if r['modelo'] in M:r['grupo']='V07-'+r['grupo'];reglas.append(r)
     # Resúmenes por conjunto. Los casos de potencia repetidos no se suman a la reserva.

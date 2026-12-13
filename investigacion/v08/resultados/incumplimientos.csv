@@ -2,6 +2,12 @@ grupo,caso,modelo,regla
 diagnostico,N35,C1,cumple_kWh
 diagnostico,N35,C1,magnitud_final
 diagnostico,N35,C2,cumple_kWh
+reserva,R1b,C1,signo_frio
+reserva,R2b,C1,cumple_kWh
+reserva,R2b,C2,cumple_kWh
+reserva,R2b,EP,"limite horario +0,01 W Z1 · máximo 1650.0157783996056 W"
+reserva,R4,EP,"limite horario +0,01 W Z1 · máximo 1200.1597996139335 W"
+reserva,R4b,EP,"limite horario +0,01 W Z1 · máximo 1200.1662214248906 W"
 V07-anterior,D2_eps,C1,signo_frio
 V07-anterior,p_area,C1,cumple_kWh
 V07-anterior,p_area,C1,magnitud_final

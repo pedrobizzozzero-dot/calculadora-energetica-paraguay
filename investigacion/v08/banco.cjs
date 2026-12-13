@@ -71,6 +71,7 @@ const dir=path.join(__dirname,'entradas');
 const filas=[['caso','modelo','pasos','ms','max_W','residuo_kWh','electricidad','rss_MiB','frio','calor']];
 for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort()){
  const c=read(path.join(dir,file));
+ if(['control','seco','equivalente'].includes(c.grupo))continue;
  if((c.grupo==='diagnostico')!==(modo==='diagnostico'))continue;
  // El cambio en Fijo y Euler se hace únicamente en EP.
  for(const m of (filas.length%4===1?['C1','C2']:['C2','C1']))filas.push(simular(c,m));

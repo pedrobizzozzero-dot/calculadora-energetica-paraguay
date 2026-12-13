@@ -1,0 +1,13 @@
+Variable,Configuración actual,Información publicada aprovechable,Investigación local necesaria
+Muros,"U = 1,22 W/(m²·K), α = 0,30","Manual p. 114, diseño de zona 3. INE para tipologías","Muestreo de espesores, huecos, juntas, revoques y acabados"
+Cubiertas,"U = 0,719, α = 0,55, ε = 0,90",Manual e INE. FIUNA para tipologías de ensayo,"Teja, losa, chapa, cámara, aislación, reflectancia envejecida"
+Puentes y piso,"0 W/K y U = 0,65",Manual y tipos de piso INE,"Perímetro, apoyos y suelo. Estimar distribución por planta y región"
+Ventanas y puertas,"U = 5,7 y 3. Vidrio de referencia g = 0,80, sombra 1",Caso de Luque. El área y fracción vidriada proceden del proyecto,"Vidrios, marcos, orientación, aleros y tipos de puerta"
+Aire,"Ficha legado 0,30 h⁻¹ de higiene, 0,45 h⁻¹ de infiltración y 0 mecánica",Archivo convencional. La evaluación puede heredar datos de aire de la propuesta,"Medir caudales, infiltración y apertura por zona. Revisar la precedencia de fichas"
+Capacidad de masa,100 kJ/(m²·K) en V0.5. C2 usa capas,Manual y referencias regionales,Identificación de masa activa y mobiliario
+Ocupación y uso,"Superficies, personas, horarios y consignas del proyecto",INE para tamaño del hogar. Manual para perfiles de ejemplo,"Encuestas y registros por hora, fin de semana, región y estación"
+Climatización,"COP frío 2,8 y calor 3. Equipos, cobertura y potencia heredados en base automática",INTN para método de ensayo. INE para tenencia,"Fichas y ventas ponderadas, antigüedad, curva parcial, SHR y caudal real"
+Iluminación,18 W por unidad y factor de control 1,Manual y ANDE como ejemplos,"Verificar lúmenes, potencia, controles y horas para el mismo servicio"
+Electrodomésticos y cocción,"Inventario de proyecto. Ejemplos de heladera, TV y cocina","Manual, anexo 13. ANDE y BEU","Potencia medida, diversidad, combustible, calor al ambiente y horarios"
+ACS,"Ducha eléctrica, eficiencia 1, fracción solar 0","BEU por fuente y uso, urbano y rural","Caudal, duración, simultaneidad, agua de entrada, almacenamiento y combustible"
+Clima,Tres estaciones típicas 2007–2021,EPW y localización de estación,"Cobertura regional y urbana, correspondencia de hora civil, altitud y variación interanual"

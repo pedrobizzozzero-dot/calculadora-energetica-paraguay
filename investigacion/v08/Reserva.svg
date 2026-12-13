@@ -1,0 +1,42 @@
+<svg role="img" aria-label="Ahorro de energía final (%)" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 385" font-family="Arial,sans-serif" font-size="14" fill="#163d33">
+<rect width="900" height="385" fill="#f4f8f5" rx="12"/>
+<text x="24" y="36" font-size="19" font-weight="bold">Ahorro de energía final (%)</text>
+<path d="M68 328.0H882" stroke="#d5e3dc"/><text x="55" y="332.0" text-anchor="end">-9</text>
+<path d="M68 286.0H882" stroke="#d5e3dc"/><text x="55" y="290.0" text-anchor="end">-6</text>
+<path d="M68 244.0H882" stroke="#d5e3dc"/><text x="55" y="248.0" text-anchor="end">-3</text>
+<path d="M68 202.0H882" stroke="#6d8a7e"/><text x="55" y="206.0" text-anchor="end">0</text>
+<path d="M68 160.0H882" stroke="#d5e3dc"/><text x="55" y="164.0" text-anchor="end">3</text>
+<path d="M68 118.0H882" stroke="#d5e3dc"/><text x="55" y="122.0" text-anchor="end">6</text>
+<path d="M68 76.0H882" stroke="#d5e3dc"/><text x="55" y="80.0" text-anchor="end">9</text>
+<rect x="485" y="24" width="13" height="13" fill="#195a50"/><text x="503" y="36">EP original</text>
+<text x="171.25" y="364" text-anchor="middle" font-weight="bold">R1 · Aislación</text>
+<rect x="96.25" y="198.27600123478265" width="40" height="3.7239987652173454" fill="#195a50"/>
+<text x="116.25" y="190.27600123478265" text-anchor="middle" font-size="13">0,27</text>
+<text x="373.75" y="364" text-anchor="middle" font-weight="bold">R2 · Vidrio oeste</text>
+<rect x="298.75" y="202.0" width="40" height="90.97252940914734" fill="#195a50"/>
+<text x="318.75" y="309.97252940914734" text-anchor="middle" font-size="13">−6,50</text>
+<text x="576.25" y="364" text-anchor="middle" font-weight="bold">R3 · Color</text>
+<rect x="501.25" y="171.62571114001884" width="40" height="30.374288859981164" fill="#195a50"/>
+<text x="521.25" y="163.62571114001884" text-anchor="middle" font-size="13">2,17</text>
+<text x="778.75" y="364" text-anchor="middle" font-weight="bold">R4 · Factor solar</text>
+<rect x="703.75" y="116.40037127168884" width="40" height="85.59962872831116" fill="#195a50"/>
+<text x="723.75" y="108.40037127168884" text-anchor="middle" font-size="13">6,11</text>
+<rect x="620" y="24" width="13" height="13" fill="#b76129"/><text x="638" y="36">C1</text>
+<rect x="151.25" y="200.02988113681693" width="40" height="1.9701188631830746" fill="#b76129"/>
+<text x="171.25" y="192.02988113681693" text-anchor="middle" font-size="13">0,14</text>
+<rect x="353.75" y="202.0" width="40" height="112.96050928972556" fill="#b76129"/>
+<text x="373.75" y="331.96050928972556" text-anchor="middle" font-size="13">−8,07</text>
+<rect x="556.25" y="167.67143443433804" width="40" height="34.32856556566196" fill="#b76129"/>
+<text x="576.25" y="159.67143443433804" text-anchor="middle" font-size="13">2,45</text>
+<rect x="758.75" y="111.63540497541948" width="40" height="90.36459502458052" fill="#b76129"/>
+<text x="778.75" y="103.63540497541948" text-anchor="middle" font-size="13">6,45</text>
+<rect x="755" y="24" width="13" height="13" fill="#719322"/><text x="773" y="36">C2</text>
+<rect x="206.25" y="199.133288141655" width="40" height="2.8667118583450133" fill="#719322"/>
+<text x="226.25" y="191.133288141655" text-anchor="middle" font-size="13">0,20</text>
+<rect x="408.75" y="202.0" width="40" height="109.53687832176615" fill="#719322"/>
+<text x="428.75" y="328.53687832176615" text-anchor="middle" font-size="13">−7,82</text>
+<rect x="611.25" y="167.83520594774262" width="40" height="34.16479405225738" fill="#719322"/>
+<text x="631.25" y="159.83520594774262" text-anchor="middle" font-size="13">2,44</text>
+<rect x="813.75" y="111.49083568910014" width="40" height="90.50916431089986" fill="#719322"/>
+<text x="833.75" y="103.49083568910014" text-anchor="middle" font-size="13">6,46</text>
+</svg>

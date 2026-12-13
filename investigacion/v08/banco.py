@@ -83,6 +83,6 @@ if __name__=='__main__':
             with (work/'meteo'/('seco-'+est+'.epw')).open('w',encoding='utf-8',newline='') as f:
                 csv.writer(f,lineterminator='\n').writerows(rows)
     if args.grupo in ('control','seco','equivalente'):
-        lote=[dict(c,id=('S' if args.grupo=='control' else 'K')+c['id'],grupo=args.grupo) for c in lista() if (c['id'] in ('P0','P750','P1500','P2250') if args.grupo!='equivalente' else c['id'].startswith('R') and c['limite'])]
+        lote=[dict(c,id=('S' if args.grupo=='control' else 'K')+c['id'],par=('K'+c['par'] if c['par'] else ''),grupo=args.grupo) for c in lista() if (c['id'] in ('P0','P750','P1500','P2250') if args.grupo!='equivalente' else c['id'].startswith('R') and c['limite'])]
     with ThreadPoolExecutor(3) as pool:rows=list(pool.map(ejecutar,lote))
     if not args.id:guardar(ROOT/('manifiesto-'+args.grupo+'.csv'),rows)

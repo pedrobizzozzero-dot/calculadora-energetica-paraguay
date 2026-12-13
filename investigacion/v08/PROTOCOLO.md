@@ -1,0 +1,15 @@
+# Protocolo V0.8 · 13 de diciembre de 2026
+
+Base 2bc39c5 de investigacion/consolidacion-termica-v07. El banco conocido incluye todos los contrastes V0.6 y V0.7. Se conservan los límites de [V0.6](../v06/PROTOCOLO.md) y las definiciones de [V0.7](../v07/DICCIONARIO.md), incluida la evaluación de signos y del infrarrojo. Ningún incumplimiento se borra. La aceptación conjunta original se distingue del uso exploratorio. La comparación no acredita el desempeño real de equipos.
+
+## Diseño y decisión
+
+Se conservan C1 y C2 congelados, ambos a 4 pasos por hora. Se elegirá antes de abrir la reserva considerando primero cierre, estabilidad y respuesta de medidas, luego consumo anual, ahorro, temperaturas libres, arranque y servicio, finalmente complejidad y tiempo. No hay ajuste por regresión. Se registra si ambos fallan. En particular, el panel experimental no autoriza sustituir V0.5.
+
+Once diagnósticos. P0 y P750, P1500 y P2250 repiten la geometría anterior instrumentada cada cuarto de hora. Fijo fuerza el mínimo de sistema a 15 minutos. Euler modifica el integrador del aire en EP a igual potencia. Se contrasta energía entregada por paso frente a potencia disponible, período libre, dos primeras horas y resto, fracción de tiempo ocupado por el servicio con desviación superior a 0,1 K, grados-hora y recuperación a la banda. Las consignas y horarios son comunes. Se compara el promedio horario antiguo con la detección en intervalos de 900 s. N35 retoma el cambio de vidrio norte, N28 representa un área efectiva del 80 % de ese hueco sustituyendo el resto por muro, N35s ensaya protección uniforme. Dia50 y Dia100 aíslan la respuesta de la cubierta de D2 en un recinto con operación diurna. El contraste con D2 involucra también geometría de contorno al pasar de dos zonas a una.
+
+Reserva de cuatro familias y ocho estados definida por plan08.py y matriz.csv. R1 metálica parcial con mezcla, R2 losa oeste limitada, R3 cerámica de dos ambientes con turnos y límite, R4 liviana suroeste limitada. Cada familia tiene una intervención física. Los seis duplicados sin límite son controles de equivalencia de servicio y no amplían la muestra. Pares y límites siempre por igual servicio nominal. No se utilizará la reserva para elegir ajustes. Los códigos AS, IT y BQ indican Pettirossi, Encarnación y Mariscal Estigarribia. No se reevalúan como independientes las reservas anteriores.
+
+## Diagnóstico prospectivo adicional
+
+Para energía final se marcará efecto difícil de resolver si el intervalo entre los cambios de C1 y C2, ampliado en ambos extremos por el mayor entre 10 kWh y 1 % de la base C2, incluye cero. La anchura recoge el piso previo del ahorro y de la magnitud, sin distribución probabilística. Para frío se usa el mismo ejercicio en su propia unidad y base. Se contrastará la cobertura frente a EP. Señalar además si la mejora cambia al retirar la potencia límite. No es un criterio de aprobación ni un intervalo de confianza. Mantener la evaluación original incluso si se marca una estrategia como marginal.

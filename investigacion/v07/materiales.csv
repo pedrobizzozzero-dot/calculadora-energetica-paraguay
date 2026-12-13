@@ -1,0 +1,11 @@
+material,d_m,lambda_W_mK,rho_kg_m3,cp_J_kgK,R_m2K_W,C_J_m2K,alfa_expuesta,epsilon_expuesta,rho_min,rho_max,cp_min_ensayo,cp_max_ensayo,origen,uso
+eps,0.05,0.036,20,1420,1.388888888888889,1420,según acabado,ficha o 0.90,15,35,1278,1562,Biblioteca V0.5 y B.3,Predeterminado por identificador
+eps-equivalente,0.05,0.041,20,1420,1.2195121951219512,1420,según acabado,ficha o 0.90,15,35,1278,1562,Biblioteca V0.5 y B.3,Predeterminado por identificador
+ladrillo,0.12,0.6,1500,920,0.2,165600,según acabado,ficha o 0.90,1300,1600,828,1012,Biblioteca V0.5 y B.3,Predeterminado por identificador
+mortero,0.015,1,1900,1000,0.015,28500,según acabado,ficha o 0.90,1800,2100,900,1100,Biblioteca V0.5 y B.3,Predeterminado por identificador
+losa,0.12,1.75,2300,1000,0.06857142857142857,276000,según acabado,ficha o 0.90,2200,2400,900,1100,B.3,Equivalencia experimental
+teja,0.02,0.9,1500,920,0.022222222222222223,27600,según acabado,ficha o 0.90,1300,1600,828,1012,B.3,Referencia para composición explícita
+tejuelon,0.05,0.9,1500,920,0.05555555555555556,69000,según acabado,ficha o 0.90,1300,1600,828,1012,B.3,Referencia para composición explícita
+acero,0.0006,55,7800,460,0.000010909090909090909,2152.7999999999997,según acabado,ficha o 0.90,7800,7800,414,506,B.3,Referencia para composición explícita
+madera,0.02,0.14,600,1500,0.14285714285714285,18000,,,450,750,1350,1650,Hipótesis V0.6,Equivalencia experimental
+piso,0.08,1.75,2300,1000,0.045714285714285714,184000,,,2200,2400,900,1100,B.3,Equivalencia experimental

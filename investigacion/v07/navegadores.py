@@ -4,6 +4,7 @@ import csv, json, tempfile
 root=Path(__file__).resolve().parent
 html=root/'Calculadora-experimental-V07.html'
 work=root.parents[2]/'ep07'
+work.mkdir(parents=True,exist_ok=True)
 reg=[]
 with sync_playwright() as p:
  for canal in ['chrome','msedge']:

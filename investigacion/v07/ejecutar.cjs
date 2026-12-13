@@ -63,6 +63,11 @@ function simular(c,m,p=4){
  console.log(nombre,m,clima.toFixed(2),Math.round(ms));
  return [c.id,m,p,ms,max,abs,clima,process.memoryUsage().rss/1048576,F,A];
 }
+if(modo==="fijo"){
+ const c=read(path.join(__dirname,"fijo/oeste.json"));
+ for(const m of ["C0","C1","C2"])simular(c,m);
+ process.exit(0);
+}
 const dir=modo==='anterior'?path.join(__dirname,'../v06/entradas'):path.join(__dirname,'entradas');
 const lista=fs.readdirSync(dir).filter(x=>x.endsWith('.json')).map(f=>read(path.join(dir,f))).filter(c=>
  modo==='anterior'?!c.control&&c.grupo!=='diagnostico':(modo==='reserva')===(c.grupo==='reserva'));

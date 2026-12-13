@@ -1,0 +1,67 @@
+<svg role="img" aria-label="Cambio de demanda mensual de frío al duplicar el EPS en el techo de D2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" font-family="Arial,sans-serif" font-size="15" fill="#24403a">
+<rect width="860" height="380" fill="#f5f8f5" rx="15"/>
+<text x="24" y="31" font-weight="700">D2  ·  Cambio mensual de refrigeración</text><text x="830" y="31" text-anchor="end">100 mm − 50 mm de EPS  /  kWh térmicos</text>
+<path d="M55 326H830" stroke="#d9e3df"/><text x="42" y="331" text-anchor="end">-12</text>
+<path d="M55 302H830" stroke="#d9e3df"/><text x="42" y="307" text-anchor="end">-10</text>
+<path d="M55 278H830" stroke="#d9e3df"/><text x="42" y="283" text-anchor="end">-8</text>
+<path d="M55 254H830" stroke="#d9e3df"/><text x="42" y="259" text-anchor="end">-6</text>
+<path d="M55 230H830" stroke="#d9e3df"/><text x="42" y="235" text-anchor="end">-4</text>
+<path d="M55 206H830" stroke="#d9e3df"/><text x="42" y="211" text-anchor="end">-2</text>
+<path d="M55 182H830" stroke="#79928a"/><text x="42" y="187" text-anchor="end">0</text>
+<path d="M55 158H830" stroke="#d9e3df"/><text x="42" y="163" text-anchor="end">2</text>
+<path d="M55 134H830" stroke="#d9e3df"/><text x="42" y="139" text-anchor="end">4</text>
+<path d="M55 110H830" stroke="#d9e3df"/><text x="42" y="115" text-anchor="end">6</text>
+<path d="M55 86H830" stroke="#d9e3df"/><text x="42" y="91" text-anchor="end">8</text>
+<path d="M55 62H830" stroke="#d9e3df"/><text x="42" y="67" text-anchor="end">10</text>
+<text x="86.0" y="350" text-anchor="middle">Ene</text>
+<rect x="64.0" y="182" width="13" height="118.79065574863034" fill="#14564b"><title>Ene · EnergyPlus · −9,90 kWh</title></rect>
+<rect x="200" y="49" width="13" height="13" fill="#14564b"/><text x="219" y="61">EnergyPlus</text>
+<rect x="79.0" y="182" width="13" height="75.6826363560831" fill="#cb713d"><title>Ene · C0 original · −6,31 kWh</title></rect>
+<rect x="365" y="49" width="13" height="13" fill="#cb713d"/><text x="384" y="61">C0 original</text>
+<rect x="94.0" y="182" width="13" height="103.13187718537563" fill="#7b9c2d"><title>Ene · C2 experimental · −8,59 kWh</title></rect>
+<rect x="530" y="49" width="13" height="13" fill="#7b9c2d"/><text x="549" y="61">C2 experimental</text>
+<text x="150.7" y="350" text-anchor="middle">Feb</text>
+<rect x="128.7" y="182" width="13" height="77.90305588071874" fill="#14564b"><title>Feb · EnergyPlus · −6,49 kWh</title></rect>
+<rect x="143.7" y="182" width="13" height="42.32265645748578" fill="#cb713d"><title>Feb · C0 original · −3,53 kWh</title></rect>
+<rect x="158.7" y="182" width="13" height="63.351534544813376" fill="#7b9c2d"><title>Feb · C2 experimental · −5,28 kWh</title></rect>
+<text x="215.4" y="350" text-anchor="middle">Mar</text>
+<rect x="193.4" y="182" width="13" height="22.89560742685819" fill="#14564b"><title>Mar · EnergyPlus · −1,91 kWh</title></rect>
+<rect x="208.4" y="176.34376443292933" width="13" height="5.6562355670706665" fill="#cb713d"><title>Mar · C0 original · 0,47 kWh</title></rect>
+<rect x="223.4" y="182" width="13" height="13.877237522401515" fill="#7b9c2d"><title>Mar · C2 experimental · −1,16 kWh</title></rect>
+<text x="280.1" y="350" text-anchor="middle">Abr</text>
+<rect x="258.1" y="124.35045303866445" width="13" height="57.649546961335545" fill="#14564b"><title>Abr · EnergyPlus · 4,80 kWh</title></rect>
+<rect x="273.1" y="115.16554659081459" width="13" height="66.83445340918541" fill="#cb713d"><title>Abr · C0 original · 5,57 kWh</title></rect>
+<rect x="288.1" y="119.27640403926745" width="13" height="62.72359596073255" fill="#7b9c2d"><title>Abr · C2 experimental · 5,23 kWh</title></rect>
+<text x="344.8" y="350" text-anchor="middle">May</text>
+<rect x="322.8" y="114.41612910725684" width="13" height="67.58387089274316" fill="#14564b"><title>May · EnergyPlus · 5,63 kWh</title></rect>
+<rect x="337.8" y="123.9167292429776" width="13" height="58.083270757022404" fill="#cb713d"><title>May · C0 original · 4,84 kWh</title></rect>
+<rect x="352.8" y="117.29665850761845" width="13" height="64.70334149238155" fill="#7b9c2d"><title>May · C2 experimental · 5,39 kWh</title></rect>
+<text x="409.5" y="350" text-anchor="middle">Jun</text>
+<rect x="387.5" y="133.73882485734583" width="13" height="48.26117514265418" fill="#14564b"><title>Jun · EnergyPlus · 4,02 kWh</title></rect>
+<rect x="402.5" y="141.33087363210066" width="13" height="40.66912636789934" fill="#cb713d"><title>Jun · C0 original · 3,39 kWh</title></rect>
+<rect x="417.5" y="135.89547405331683" width="13" height="46.10452594668318" fill="#7b9c2d"><title>Jun · C2 experimental · 3,84 kWh</title></rect>
+<text x="474.20000000000005" y="350" text-anchor="middle">Jul</text>
+<rect x="452.20000000000005" y="132.47717523201544" width="13" height="49.52282476798456" fill="#14564b"><title>Jul · EnergyPlus · 4,13 kWh</title></rect>
+<rect x="467.20000000000005" y="133.16403893090612" width="13" height="48.835961069093884" fill="#cb713d"><title>Jul · C0 original · 4,07 kWh</title></rect>
+<rect x="482.20000000000005" y="133.2420017788039" width="13" height="48.75799822119609" fill="#7b9c2d"><title>Jul · C2 experimental · 4,06 kWh</title></rect>
+<text x="538.9000000000001" y="350" text-anchor="middle">Ago</text>
+<rect x="516.9000000000001" y="127.39880268889388" width="13" height="54.60119731110612" fill="#14564b"><title>Ago · EnergyPlus · 4,55 kWh</title></rect>
+<rect x="531.9000000000001" y="129.11602548620408" width="13" height="52.88397451379592" fill="#cb713d"><title>Ago · C0 original · 4,41 kWh</title></rect>
+<rect x="546.9000000000001" y="128.60169008069377" width="13" height="53.39830991930623" fill="#7b9c2d"><title>Ago · C2 experimental · 4,45 kWh</title></rect>
+<text x="603.6" y="350" text-anchor="middle">Sep</text>
+<rect x="581.6" y="167.09098458127352" width="13" height="14.909015418726483" fill="#14564b"><title>Sep · EnergyPlus · 1,24 kWh</title></rect>
+<rect x="596.6" y="157.8292846843392" width="13" height="24.1707153156608" fill="#cb713d"><title>Sep · C0 original · 2,01 kWh</title></rect>
+<rect x="611.6" y="160.93515895566009" width="13" height="21.064841044339914" fill="#7b9c2d"><title>Sep · C2 experimental · 1,76 kWh</title></rect>
+<text x="668.3000000000001" y="350" text-anchor="middle">Oct</text>
+<rect x="646.3000000000001" y="182" width="13" height="21.18826921896965" fill="#14564b"><title>Oct · EnergyPlus · −1,77 kWh</title></rect>
+<rect x="661.3000000000001" y="182" width="13" height="0.591984992573316" fill="#cb713d"><title>Oct · C0 original · −0,05 kWh</title></rect>
+<rect x="676.3000000000001" y="182" width="13" height="11.936880540324182" fill="#7b9c2d"><title>Oct · C2 experimental · −0,99 kWh</title></rect>
+<text x="733.0" y="350" text-anchor="middle">Nov</text>
+<rect x="711.0" y="182" width="13" height="34.10356488680071" fill="#14564b"><title>Nov · EnergyPlus · −2,84 kWh</title></rect>
+<rect x="726.0" y="182" width="13" height="2.380537098096738" fill="#cb713d"><title>Nov · C0 original · −0,20 kWh</title></rect>
+<rect x="741.0" y="182" width="13" height="21.28077862282578" fill="#7b9c2d"><title>Nov · C2 experimental · −1,77 kWh</title></rect>
+<text x="797.7" y="350" text-anchor="middle">Dic</text>
+<rect x="775.7" y="182" width="13" height="93.97041211221108" fill="#14564b"><title>Dic · EnergyPlus · −7,83 kWh</title></rect>
+<rect x="790.7" y="182" width="13" height="50.84276298334737" fill="#cb713d"><title>Dic · C0 original · −4,24 kWh</title></rect>
+<rect x="805.7" y="182" width="13" height="76.17868540710401" fill="#7b9c2d"><title>Dic · C2 experimental · −6,35 kWh</title></rect>
+</svg>

@@ -87,7 +87,11 @@ def verificar():
         assert len(el)==2 and abs(el[0]-el[1])<=max(10,.02*el[0])
         print('V0',m,'variación de paso',100*(el[1]/el[0]-1))
     print(len(n),'simulaciones JS, peor cierre W',max(float(x['max_W']) for x in n))
-    print('56 referencias del banco y dos referencias de Luque comprobadas.')
+    assert '0 Severe Errors' in (ROOT/'fijo/oeste.err').read_text()
+    fixed=leer(ROOT/'fijo/periodos.csv')
+    assert {r['modelo'] for r in fixed}=={'EP','C0','C1','C2'}
+    assert len(leer(ROOT/'fijo/mensual.csv'))==48
+    print('59 referencias comprobadas. Se incluyen los dos estados de Luque y el giro de ventana con planta fija.')
 if __name__=='__main__':
     verificar()
     sintesis()

@@ -21,4 +21,4 @@ cambiar("  const acciones = {","  const acciones = { comparar07,");
 cambiar('tarjeta("Cuándo revisar un supuesto"','tarjeta("Supuestos del cálculo V0.5"');
 const tag='const meses = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];';
 cambiar(tag,'(()=>{'+red+'\n})();\n'+js+'\n'+tag);
-fs.writeFileSync(path.join(__dirname,"Calculadora-experimental-V07.html"),html);
+fs.writeFileSync(path.join(__dirname,"Calculadora-experimental-V07.html"),html.trimEnd()+"\n");

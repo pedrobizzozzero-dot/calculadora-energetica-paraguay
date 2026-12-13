@@ -1,0 +1,5 @@
+# Cierre de desarrollo antes de ejecutar H1–H6
+
+C0 reproduce las ecuaciones de C con extensión de enlaces para las zonas nuevas. C1 añade refinamiento espacial, interpolación del clima, cielo de Hay y Davies y reparto en función de transmitancia óptica y dirección del haz. Se añadió C2 como diagnóstico en desarrollo. Calcula posición solar en cada intervalo, recompone la horizontal con haz y difusa y linealiza la onda larga interior entre dos superficies grises. Se informan por separado los cambios SolarSub e Interior. Se fija C2 para el prototipo antes de abrir la reserva por su interpretación física y el error en las 21 viviendas ya conocidas de 1,35 % frente a 1,73 % de C1. Se publicarán las tres variantes. D2 conserva inversión pequeña a 4 intervalos y cambia de signo con 20. El servicio limitado difiere sustancialmente. Ninguna variante se propone para sustitución.
+
+Dos simulaciones adicionales CTF20 permiten comparar con el cambio de resolución impuesto por EnergyPlus al usar CondFD. La evaluación de las medidas anuales usa las reglas de V0.6. La forma de la reserva y los umbrales no han cambiado.

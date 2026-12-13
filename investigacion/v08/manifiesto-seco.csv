@@ -1,0 +1,5 @@
+caso,version,epw,shaEPW,shaIDF,avisos,severos
+KP0,"EnergyPlus, Version 25.1.0-68a4a7c774",seco-AS.epw,fd9800a07af5e9aaec2a3ede03c5e1a8bd7cd36226e81360eabe97f94656cef5,63e50acd14f718c782cc9433c6e730bf66b0971b47b2fe7632da7ddceb2b0764,0,0
+KP750,"EnergyPlus, Version 25.1.0-68a4a7c774",seco-AS.epw,fd9800a07af5e9aaec2a3ede03c5e1a8bd7cd36226e81360eabe97f94656cef5,172af3db73854f1d12a8c5e4fd0bb9621809f49f8c8e3c82322045a3e387b663,0,0
+KP1500,"EnergyPlus, Version 25.1.0-68a4a7c774",seco-AS.epw,fd9800a07af5e9aaec2a3ede03c5e1a8bd7cd36226e81360eabe97f94656cef5,7c04f19d2eaa2f56626cb7cb3640e13ac9b5a9dd84e872e4817d8a317a359cef,0,0
+KP2250,"EnergyPlus, Version 25.1.0-68a4a7c774",seco-AS.epw,fd9800a07af5e9aaec2a3ede03c5e1a8bd7cd36226e81360eabe97f94656cef5,5e2c7f881f5f9017a470debf123a476aa378308f4a51aa59b6f79558606bbff5,0,0

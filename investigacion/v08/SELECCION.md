@@ -1,0 +1,11 @@
+# Elección previa a la nueva reserva
+
+Se mantiene C2 de af5c9c7 para evaluar proyectos. C1 sigue disponible como control. No se han modificado las ecuaciones físicas de ninguno ni las hipótesis nacionales. Esta elección queda fijada antes de ejecutar R1–R4.
+
+Ambos cerraron sus balances, fueron estables y fallaron en el signo de D2. En las 21 viviendas conocidas C1 logró 1,73 % y C2 1,35 % en electricidad de climatización. En las 18 de V0.7, C1 fue más próximo en consumo (2,02 frente a 2,19 %) pero C2 en ahorro (0,034 frente a 0,058 puntos). En los 11 diagnósticos actuales el error medio de climatización fue 3,27 % y 3,01 %, el error de perfil de frío 3,85 % y 3,43 %, el error de aire 0,133 y 0,128 K, el de arranque 1,90 y 1,86 puntos y el de ahorro 0,75 y 0,54 puntos para C1 y C2. Son ensayos correlacionados. En N35 C2 retiene el incumplimiento en kWh pero evita el segundo fallo de magnitud de C1. En P1500 los dos subestiman el tiempo fuera de servicio. C2 cuesta una actualización solar por paso y coeficientes de radiación por superficie. No añade grados de libertad ni datos. Las medianas del banco instrumentado fueron 360 y 381 ms. Su mejor respuesta en medidas, con coste pequeño y ecuaciones compartidas, motiva la decisión. Se excluye el uso para dimensionamiento.
+
+## Extensión diagnóstica antes de la reserva
+
+En P1500 la salida total de suministro de EP excede la sensible de zona aun con control de deshumidificación None. Se añaden dos controles instrumentales en las cuatro capacidades. S utiliza SHR declarado igual a uno. K mantiene el equipo y limita el punto de rocío exterior a 0 °C o la temperatura seca si es inferior, recalculando la humedad relativa y manteniendo las demás columnas, incluida la radiación infrarroja. El ensayo K es artificial. Al no usar humedad ni lluvia, C conserva la misma serie de entrada. En reserva se realizarán seis réplicas K de los casos con límite para separar la disponibilidad sensible de la discrepancia total. Se mantiene como referencia primaria el EPW original. Estas réplicas no sustituyen ni amplían la muestra. No se agrega la energía latente a ningún consumo.
+
+En total se programan 39 referencias EP, 11 diagnósticos iniciales, 8 controles de esos diagnósticos, 8 reservas, 6 controles ideales y 6 controles secos de reserva. El denominador de reserva sigue siendo ocho.

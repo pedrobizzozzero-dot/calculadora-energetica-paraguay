@@ -1,0 +1,17 @@
+grupo,caso,modelo,regla
+diagnostico,N35,C1,cumple_kWh
+diagnostico,N35,C1,magnitud_final
+diagnostico,N35,C2,cumple_kWh
+V07-anterior,D2_eps,C1,signo_frio
+V07-anterior,p_area,C1,cumple_kWh
+V07-anterior,p_area,C1,magnitud_final
+V07-anterior,D2_eps,C2,signo_frio
+V07-anterior,p_area,C2,cumple_kWh
+V07-diagnostico,CTF20_100,C1,signo_frio
+V07-diagnostico,D2_100,C1,signo_frio
+V07-diagnostico,FD_100,C1,signo_frio
+V07-diagnostico,ML_100,C1,signo_frio
+V07-diagnostico,CTF20_100,C2,signo_frio
+V07-diagnostico,D2_100,C2,signo_frio
+V07-diagnostico,FD_100,C2,signo_frio
+V07-diagnostico,ML_100,C2,signo_frio

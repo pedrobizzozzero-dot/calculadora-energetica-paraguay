@@ -1,0 +1,4 @@
+*.idf text eol=lf
+*.csv text eol=lf
+*.err text eol=lf -whitespace
+*.gz binary

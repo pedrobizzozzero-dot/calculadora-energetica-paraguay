@@ -1,0 +1,17 @@
+caso,criterio,C2,EP,diferencia,tolerancia,unidad,cumple
+comprobacion,sesgo de ahorro,-2.5620923278308325,0,-2.5620923278308325,1,puntos porcentuales,0
+diagnostico,sesgo de ahorro,-2.156971888765158,0,-2.156971888765158,1,puntos porcentuales,0
+particiones,sesgo de ahorro,-2.6711731003972368,0,-2.6711731003972368,1,puntos porcentuales,0
+AS30,cumple_kWh,,,,,,0
+AS30,magnitud_final,,,,,,0
+AS45,cumple_kWh,,,,,,0
+AS45,magnitud_final,,,,,,0
+IT30-A,magnitud_frio,,,,,,0
+ASM-A,signo_frio,,,,,,0
+ASM-A,magnitud_frio,,,,,,0
+ITM-A,magnitud_frio,,,,,,0
+BQM-A,magnitud_frio,,,,,,0
+CASA-V,cumple_kWh,,,,,,0
+CASA-V,magnitud_final,,,,,,0
+CASA-S,cumple_kWh,,,,,,0
+CASA-S,magnitud_frio,,,,,,0

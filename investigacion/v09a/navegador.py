@@ -78,4 +78,5 @@ if __name__=='__main__':
         salida=prueba(b,carpeta,a.archivo)
         b.close()
     print(salida)
-    (ROOT/'resultados'/f'navegador-{a.canal}.json').write_text(json.dumps(salida,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (ROOT/'resultados'/f'navegador-{a.canal}.json').write_text(
+        json.dumps(salida,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')

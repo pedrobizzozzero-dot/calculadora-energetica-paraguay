@@ -22,4 +22,8 @@ Bloque hormigón,R y masa,0.22 / 160,m²·K/W / kg/m²,IRAM 11601:2002,A.3 p. 26
 Hormigón / contrapiso,λ,1.63 / 1.16,W/(m·K),IRAM 11601:2002,A.1 p. 15,bibliográfica,2400 / 2000 kg/m³,El piso del banco usa terreno a 23 °C,1.63 / 1.16
 Propiedades térmicas dinámicas,cₚ,460 a 1600,J/(kg·K),Biblioteca V0.8 y continuidad,Materiales equivalentes,estimada,Ver propiedades.json por material,Sin calorimetría local,Ver propiedades.json
 Acabados exteriores,α / ε,0.40–0.65 / 0.90,1,Hipótesis V0.9a,Acabado separado del núcleo,estimada,Exterior opaco con emisividad uniforme,Envejecimiento y acabado real,Ver propiedades.json
-
+Cámara de aire,R,0.16,m²·K/W,IRAM 11601:2002,Tabla 3 p. 8,bibliográfica,20 mm y flujo horizontal con emisividad media o alta,Recinto cerrado en condiciones térmicas de la tabla,0.16
+Cubierta residencial típica,U,aprox. 3.2,W/(m²·K),PNUD/ARKÉ 2023,§5.2 p. 61,bibliográfica,Teja y tejuelón con apoyo de madera u hormigón armado,Composición detallada y masa no publicadas en este apartado,Solo sensibilidad
+Antecedentes atribuidos a ARKÉ,U muro / techo,1.67 / 3.93,W/(m²·K),Especificación de la etapa,§6.1–6.2,atribución pendiente,Modelados como equivalencias con la misma masa,Sin localizador verificado en el PDF consultado,Solo sensibilidad
+Vivienda urbana mejorada,U muro / techo,0.529 / 0.687,W/(m²·K),Manual MUVH/BID,Tabla 3.4 p. 146 y §3.9.4 p. 144,bibliográfica,Ladrillo hueco EPS y panderete; tejuelón EPS mortero y teja española,Soluciones mejoradas de composición distinta a la base,Corroboración de composición
+Biblioteca V0.8,U muro / techo,2.06 / 4.59,W/(m²·K),Biblioteca V0.8,investigacion/v08/resultados/materiales.csv,calculada,Parámetros históricos ilustrativos,El techo omite mortero,Solo sensibilidad

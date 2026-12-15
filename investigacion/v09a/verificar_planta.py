@@ -27,14 +27,29 @@ def comprobar(d):
     items=list(csv.reader(d.joinpath('in.idf').read_text(encoding='utf8').replace(';','').splitlines()))
     xyz=lambda campos:[tuple(float(f) for f in campos[j:j+3]) for j in range(0,len(campos),3)]
     cuerpos={o[1]:o for o in items if o[0]=='BuildingSurface:Detailed'}
-    salida=[]
+    x=json.loads(d.joinpath('entrada.json').read_text(encoding='utf8'))
+    assert x['offset']==1 and x['contactos']=='mezcla'
+    uso_por_hora={
+        'Z1':set(range(20,24)) | set(range(0,6)),
+        'Z2':set(range(20,24)) | set(range(0,6)),
+        'Z3':{11,12,17,18,19,20},
+        'Z4':set()
+    }
+    mezcla=[o for o in items if o[0]=='ZoneCrossMixing']
+    assert len(mezcla)==4
+    for o in mezcla:
+        casi(float(o[5]),.015)
+    consigna={o[1]:float(o[3]) for o in items if o[0]=='Schedule:Constant'}
+    assert consigna['Fria']==24 and consigna['Caliente']==20
     pisos=0
     opacos=0
     huecos=0
     contactos={}
     for u,lados in EXTERIORES.items():
-        x=json.loads(d.joinpath('entrada.json').read_text(encoding='utf8'))
         z=next(z for z in x['zonas'] if z['id']==u)
+        mando=next(o for o in items if o[:2]==['Schedule:Compact','On'+u])
+        assert {i for i,v in enumerate(mando[6::2]) if v=='1'}==uso_por_hora[u]
+        assert {i for i,v in enumerate(z['mando']) if v}==uso_por_hora[u]
         visto=[]
         for nombre,r in cuerpos.items():
             if r[4]!=u:continue
@@ -91,4 +106,3 @@ if __name__=='__main__':
         wr.writeheader()
         wr.writerows(filas)
     for r in filas:print(r)
-

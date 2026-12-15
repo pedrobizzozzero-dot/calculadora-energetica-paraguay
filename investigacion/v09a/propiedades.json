@@ -39,6 +39,6 @@
   },
   "ventana": {"espesor": 0.004, "uVidrio": 5.82, "uMarco": 6.5, "fraccionVidrio": 0.8, "gVidrio": 0.85, "sombra": 1},
   "acabados": {"muro": 0.4, "teja": 0.65, "chapa": 0.55, "reflectante": 0.28, "emisividad": 0.9},
-  "sensibilidad": {"ARKE": {"uMuro": 1.67, "uTecho": 3.93}, "V08": {"uMuro": 2.06, "uTecho": 4.59}},
+  "sensibilidad": {"ARKE": {"uMuro": 1.67, "uTecho": 3.93}, "ARKE_RESIDENCIAL": {"uTecho": 3.2}, "V08": {"uMuro": 2.06, "uTecho": 4.59}},
   "hipotesisBanco": {"eps": 0.05, "uVidrioMejoradoConjunto": 2.8, "gVidrioMejoradoConjunto": 0.45, "factorSombra": 0.55, "rTabique": 0.25, "aireContactoLs": 15, "absortanciaInterior": 0.6}
 }

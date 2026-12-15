@@ -37,3 +37,9 @@ V08-P,sensibilidad,AS,vivienda,V08,paquete,0.30,no,parcial,v08
 V08-M,sensibilidad,AS,vivienda,V08,muro,0.30,no,parcial,v08
 V08-T,sensibilidad,AS,vivienda,V08,aislamiento,0.30,no,parcial,v08
 CASA-REG,diagnostico,AS,vivienda,,,0.30,no,parcial,teja
+AR-MURO,sensibilidad,AS,vivienda,,,0.30,no,parcial,arke-muro
+AR-MURO-P,sensibilidad,AS,vivienda,AR-MURO,paquete,0.30,no,parcial,arke-muro
+AR-TECHO,sensibilidad,AS,vivienda,,,0.30,no,parcial,arke-techo
+AR-TECHO-P,sensibilidad,AS,vivienda,AR-TECHO,paquete,0.30,no,parcial,arke-techo
+AR-RES,sensibilidad,AS,vivienda,,,0.30,no,parcial,arke-residencial
+AR-RES-P,sensibilidad,AS,vivienda,AR-RES,paquete,0.30,no,parcial,arke-residencial

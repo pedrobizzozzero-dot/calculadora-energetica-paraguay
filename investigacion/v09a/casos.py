@@ -41,19 +41,21 @@ def conjunto(c):
     u, g = f*v['uVidrio']+(1-f)*v['uMarco'], f*v['gVidrio']
     a = P['acabados']
     alpha = a['chapa'] if chapa else a['teja']
-    if c['envolvente'] in ('arke', 'v08'):
-        if c['envolvente'] == 'arke':
+    variante=c['envolvente']
+    if variante in ('arke','arke-muro','arke-techo','arke-residencial'):
+        if variante in ('arke','arke-muro'):
             ref = P['sensibilidad']['ARKE']
             muro[1]['k'] = muro[1]['d']/(1/ref['uMuro']-.17-resistencia([muro[0],muro[-1]]))
+        if variante in ('arke','arke-techo','arke-residencial'):
+            ref = P['sensibilidad']['ARKE_RESIDENCIAL' if variante=='arke-residencial' else 'ARKE']
             factor = resistencia(techo)/(1/ref['uTecho']-.14)
             for x in techo:
                 x['k'] *= factor
-        else:
-            muro = capas(['revoque','hueco12','revoque'])
-            for x,k,rho in zip(muro,(1,.42,1),(1900,900,1900)):
-                x.update(k=k,rho=rho)
-            techo = [dict(nombre='teja08',d=.02,k=.9,rho=1500,cp=920),
-                     dict(nombre='tejuelon08',d=.05,k=.9,rho=1500,cp=920)]
+    elif variante=='v08':
+        for x,k,rho in zip(muro,(1,.42,1),(1900,900,1900)):
+            x.update(k=k,rho=rho)
+        techo = [dict(nombre='teja08',d=.02,k=.9,rho=1500,cp=920),
+                 dict(nombre='tejuelon08',d=.05,k=.9,rho=1500,cp=920)]
     m, b = c['medida'], P['hipotesisBanco']
     if m in ('aislamiento','paquete'):
         techo[1 if chapa else -1:1 if chapa else -1] = capas(['eps'])

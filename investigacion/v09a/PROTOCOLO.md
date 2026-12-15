@@ -18,5 +18,9 @@ Aplicar todos los criterios pertinentes históricos, con frío/calor desglosados
 
 Para sensibilidad, informar todos los cambios en kWh térmicos, electricidad equivalente, ahorro en kWh y puntos porcentuales. Contrastar U de muro y cubierta de las fuentes sin calibrar conductividades a EnergyPlus. Los escenarios de U publicados se representan como resistencia equivalente con masa documentada cuando la publicación carece de inventario de capas. Informar excedencia del piso histórico de 10 kWh o 3 puntos como señal para priorizar evidencia, sin usarla como criterio nuevo de aceptación.
 
+### Complemento de sensibilidad registrado antes de simular sus seis estados
+
+Los estados AR-MURO y AR-TECHO alteran una sola transmitancia hasta el antecedente de 1,67 o 3,93 indicado en el encargo. AR-RES adopta para el techo el valor residencial de aproximadamente 3,2 W/(m²·K) leído en PNUD/ARKÉ §5.2 p. 61. En los tres casos se mantiene la masa modelada, se repite el paquete y se usan los criterios vigentes. El complemento no forma parte de la reserva ni interviene en la elección óptica.
+
 Para particiones, contrastar estándar, conducción y conducción con mezcla bajo climatización parcial, y estándar versus conducción con mezcla en operación totalmente climatizada. Utilizar la misma vivienda y paquete para distinguir consumo de ahorro. Si el efecto alcanza los pisos históricos de 10 kWh o 3 puntos, identificar uso del modo avanzado para los contactos incluidos en el ensayo. Documentar la limitación de inferencia a otras plantas y horarios. El caso reservado se contrasta una vez congelada la variante, sin usarlo para elegir ajustes. Conservar incumplimientos y aplicar el protocolo de escalamiento.
 

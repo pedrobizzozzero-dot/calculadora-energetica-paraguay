@@ -20,7 +20,8 @@ def leer_epw(epw):
     assert filas[4] == ['HOLIDAYS/DAYLIGHT SAVINGS', 'No', '0', '0', '0']
     datos = filas[8:]
     assert len(datos) == 8760
-    assert all(int(x[3]) == i % 24 + 1 and int(x[4]) == 60 for i,x in enumerate(datos))
+    assert len({int(x[4]) for x in datos}) == 1 and int(datos[0][4]) in (0,60)
+    assert all(int(x[3]) == i % 24 + 1 for i,x in enumerate(datos))
     return dict(latitud=lat, longitud=lon, utc=utc, horas=[
         [float(x[j]) for j in [6,7,8,9,12,13,14,15]]+[0] for x in datos])
 

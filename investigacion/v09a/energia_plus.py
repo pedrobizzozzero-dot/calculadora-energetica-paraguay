@@ -85,9 +85,10 @@ def modelo(c):
         u=z['id']
         obj('Zone',u,0,0,0,0,1,1,Z,area(plano['P'])*Z,area(plano['P']))
         horario('On'+u,z['mando'])
-        horario('Control'+u,[4*x for x in z['mando']],'Modo')
-        obj('ZoneControl:Thermostat','Term'+u,u,'Control'+u,'ThermostatSetpoint:DualSetpoint','Set'+u)
-        obj('ThermostatSetpoint:DualSetpoint','Set'+u,'Caliente','Fria')
+        if any(z['mando']):
+            horario('Control'+u,[4*x for x in z['mando']],'Modo')
+            obj('ZoneControl:Thermostat','Term'+u,u,'Control'+u,'ThermostatSetpoint:DualSetpoint','Set'+u)
+            obj('ThermostatSetpoint:DualSetpoint','Set'+u,'Caliente','Fria')
         obj('ZoneHVAC:EquipmentConnections',u,'Equipo'+u,'Imp'+u,'','Aire'+u,'Ret'+u)
         obj('ZoneHVAC:EquipmentList','Equipo'+u,'SequentialLoad','ZoneHVAC:IdealLoadsAirSystem','Ideal'+u,1,1)
         obj('ZoneHVAC:IdealLoadsAirSystem','Ideal'+u,'On'+u,'Imp'+u,'','',50,13,.015,.009,
@@ -133,7 +134,7 @@ VARIABLES = {
  'mando': ('On','Schedule Value'),
  'fria': ('','Zone Thermostat Cooling Setpoint Temperature'),
  'caliente': ('','Zone Thermostat Heating Setpoint Temperature'),
- 'trans': ('','Zone Windows Total Transmitted Solar Radiation Energy'),
+ 'trans': ('Vidrio','Surface Window Transmitted Solar Radiation Energy'),
  'ir': ('T','Surface Outside Face Net Thermal Radiation Heat Gain Rate'),
  'sw': ('','Surface Inside Face Solar Radiation Heat Gain Rate')
 }
@@ -145,6 +146,8 @@ def leer(ruta, zonas):
         for z in zonas:
             u=z['id']
             for campo,(pref,var) in VARIABLES.items():
+                if not any(z['mando']) and campo in ('fria','caliente'):
+                    continue
                 llaves = [f'{f}{u}' for f in 'NESOTP' if f in [x['id'] for x in z['caras']]]+['INT'+u] if campo=='sw' else [pref+u]
                 for key in llaves:
                     ids[cols[key.upper(),var]] = (u,campo)

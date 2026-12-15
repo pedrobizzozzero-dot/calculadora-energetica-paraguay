@@ -32,7 +32,8 @@ globalThis.Evaluacion = (() => {
   // Se transfieren geometría y servicios. Los valores de referencia tienen
   // origen en el caso experimental de Luque, sin generalización normativa.
   function convencional(propuesta, biblioteca) {
-    const ref = biblioteca.convencional ?? ConvencionalParaguay;
+    const experimento = biblioteca.usarConvencional09 && biblioteca.convencional09;
+    const ref = experimento || biblioteca.convencional || ConvencionalParaguay;
     const base = clonar(propuesta);
     for (const [clave, plantilla] of [["muros",ref.muro],["cubiertas",ref.cubierta]]) {
       if (base[clave].length && !biblioteca.sistemas.some(x => x.id === plantilla.sistema)) {
@@ -51,6 +52,12 @@ globalThis.Evaluacion = (() => {
       a.vidrio=a.tipo==="ventana"?"simple":"personalizado";
       a.proteccion="Sin protección";
     });
+    if (experimento) {
+      for (const a of base.aberturas) {
+        if (a.tipo === "ventana") a.fraccionVidrio = ref.ventana.fraccionVidrio;
+      }
+      for (const x of base.cubiertas) Object.assign(x,{entretecho:false,factorEntretecho:1});
+    }
     Object.assign(base,ref.termicos);
     base.sistemaPiso="";
     base.nombreClima="Equipo dividido convencional · supuesto";

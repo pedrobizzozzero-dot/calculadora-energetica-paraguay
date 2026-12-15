@@ -26,7 +26,10 @@ function sistema(s,b,tipo,avisos){
  else for(const f of s.capas){
   const mat=b.materiales.find(x=>x.id===f.material);
   const r=f.r??mat?.r;
-  if(r!=null){if(r>0)capas.push(...estimar(r));continue;}
+  if(r!=null){
+   if(r>0)capas.push(...(mat?.sinMasa && f.r==null ? [{r}] : estimar(r)));
+   continue;
+  }
   if(!mat)throw Error("Falta una capa de "+s.nombre);
   const pred=Materiales07[mat.id];
   if(!mat.densidad||!mat.calor){
@@ -96,7 +99,7 @@ function meteorologia(c){
  if(ir?.length!==8760)throw Error("El cálculo experimental requiere una de las tres estaciones originales con radiación infrarroja disponible.");
  return {latitud:c.latitud,longitud:c.longitud,utc:c.utc,horas:c.meses.flat().map((h,i)=>[...h.slice(0,4),ir[i],...h.slice(4,7),0])};
 }
-function correr(d,p,e,r,m,met,avisos,ideal=false){
+function correr(d,p,e,r,m,met,avisos,ideal=false,civil=false){
  const {zonas,enlaces,factor}=preparar(p,e,d.biblioteca,avisos);
  const servicio=zonas.map(z=>({id:z.id,turnos:z.horas.map(({turno:a})=>[a.frioW>0?a.frioC:null,a.calorW>0?a.calorC:null]),potencias:z.horas.map(({turno:a})=>[a.frioW,a.calorW])}));
  const con=servicio.filter(z=>z.turnos.some(x=>x.some(t=>t!=null))).length;
@@ -112,13 +115,17 @@ function correr(d,p,e,r,m,met,avisos,ideal=false){
  const resumen=()=>({frio:0,calor:0,clima:0,refrigeracion:0,calefaccion:0,fueraInicio:0,KhInicio:0,fuera:0,Kh:0,programadas:0,arranque:0,intercambio:0});
  const zona=zonas.map(z=>({id:z.id,nombre:z.nombre,...resumen()}));
  const meses=r.meses.map((x,j)=>({mes:j+1,...resumen(),otros:x.total-x.consumo.refrigeracion-x.consumo.calefaccion}));
- let mes=0,limite=d.clima.meses[0].length,max=0;
+ let max=0;
+ const offset=civil?-3-met.utc:0;
+ if(!Number.isInteger(offset))throw Error("La conversión horaria requiere un huso EPW entero.");
+ const mesesPorHora=d.clima.meses.flatMap((x,j)=>Array(x.length).fill(j));
  for(let i=-744;i<8760;i++){
-  if(i>=limite)limite+=d.clima.meses[++mes].length;
-  const k=(i+8760)%8760,h=k%24,turno=Zonas.diaSemana(d.clima,Math.floor(k/24))*24+h;
+  const k=(i+8760)%8760,civilK=k+offset,h=(civilK+8760)%24;
+  const turno=Zonas.diaSemana(d.clima,Math.floor(civilK/24))*24+h;
+  const mes=mesesPorHora[(civilK+8760)%8760], mesEPW=mesesPorHora[k];
   const datos=zonas.map(z=>{
    const dato=z.horas[turno];
-   dato.suelo=d.clima.terreno05mC[i<0?11:mes];
+   dato.suelo=d.clima.terreno05mC[mesEPW];
    return dato;
   });
   for(let j=0;j<4;j++){
@@ -151,14 +158,14 @@ function anterior(r){
  const fuera=r.zonas?suma(r.zonas,x=>x.horasInsatisfechas):null;
  return {anual:{...conv(r.anual),fuera},meses:r.meses.map(x=>conv({...x,...x.memoria}))};
 }
-function comparar(entrada,m="C2",ideal=false){
+function comparar(entrada,m="C2",ideal=false,{civil=false}={}){
  const inicio=performance.now(),avisos=new Set();
  const d=entrada.formato||typeof entrada==="string"?Proyectos.abrir(entrada).estado:structuredClone(entrada);
  const e=Evaluacion.escenarios(d),r=Evaluacion.calcular(d,e),met=meteorologia(d.clima);
  const nuevo={},viejo={};
  for(const k of ["base","propuesta"]){
   viejo[k]=anterior(r[k]);
-  nuevo[k]=correr(d,e.proyecto,e[k],r[k],m,met,avisos,ideal);
+  nuevo[k]=correr(d,e.proyecto,e[k],r[k],m,met,avisos,ideal,civil);
  }
  for(const a of [nuevo,viejo]){
   a.ahorro=a.base.anual.total-a.propuesta.anual.total;

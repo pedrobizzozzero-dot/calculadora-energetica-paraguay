@@ -1,0 +1,25 @@
+sistema,propiedad,valor,unidad,fuente,localizador,evidencia,hipotesis,incertidumbre,recomendado
+Mampostería cerámica comparable,R y masa,0.36 / 96,m²·K/W / kg/m²,IRAM 11601:2002,A.2 p. 21 y A.3 p. 20,bibliográfica,12×18×25/33 cm y cavidades distintas; incluye la mampostería con juntas,Sin ensayo paraguayo ni identidad con seis tubos,0.36 / 96
+Núcleo cerámico,λ y ρ equivalente,0.3333 / 800,W/(m·K) / kg/m³,Reconstrucción IRAM 11601,A.2 p. 21,calculada,d/R y m/d,Modelo homogéneo equivalente,0.3333 / 800
+Núcleo cerámico,cₚ,920,J/(kg·K),Biblioteca V0.8,biblioteca08.js,estimada,Representativo de cerámica y juntas,Falta medición regional de la pieza,920
+Revoque y asiento,λ y ρ,0.89 / 1900,W/(m·K) / kg/m³,IRAM 11601:2002,A.1 p. 15,bibliográfica,Mortero cemento-arena 1:3 seco,Humedad al 6 % cambia λ a 1.13,0.89 / 1900
+Revoques,espesor,15 por cara,mm,2.ª auditoría V0.8 y pliego V0.9a,Referencia de trabajo,estimada,Capa continua en cada cara,Por cotejar en obras y especificaciones,15 por cara
+Mortero de cubierta,espesor y cₚ,20 / 1000,mm / J/(kg·K),Hipótesis V0.9a / biblioteca V0.8,Asiento equivalente,estimada,20 mm continuos equivalentes,Variable por colocación y juntas,20 / 1000
+Teja colonial,masa por área,47.5 a 49.4,kg/m²,Cerámica Chaco e Irene,Fichas Teja colonial,declarada,1.9 kg y 25 a 26 piezas/m² incluidos solapes,No modela circulaciones de aire,47.5
+Tejuelón,masa por área,32.76 a 37.8,kg/m²,Cerámica Chaco e Irene,Fichas Tejuelón,declarada,9 piezas/m² de 3.64 a 4.2 kg,No incluye estructura independiente,37.8
+Cerámica de cubierta,λ,0.70 / 0.76,W/(m·K),IRAM 11601:2002,A.1 p. 18,bibliográfica,Teja curva y proxy de teja plana para tejuelón,El tejuelón no tiene ensayo equivalente,0.70 / 0.76
+Cubierta,espesor térmico teja / tejuelón,25 / 40,mm,Hipótesis V0.9a,Capas equivalentes,estimada,Espesor proyectado continuo con masa de fichas,Geometría de vacío y solapes sin ensayo,25 / 40
+Vidrio claro vertical,U,5.82,W/(m²·K),IRAM 11601:2002,A.5 p. 30,bibliográfica,Vidrio incoloro común con flujo horizontal,La fila no explicita 4 mm ni marco,5.82
+Vidrio claro 4 mm,g,0.85,1,Pilkington Optifloat Clear,Spectrum figura 3 / Energies 16(13) 4984,producto declarado y bibliografía,Incidencia normal,Producto importado como análogo,0.85
+Marco de aluminio,U / área,6.5 / 0.20,W/(m²·K) / fracción,Hipótesis V0.9a,Sin ruptura térmica,estimada,Sin término lineal de borde,Depende de perfil montaje y dimensiones,6.5 / 0.20
+Ventana de aluminio,U / g efectivos,5.956 / 0.68,W/(m²·K) / fracción,Combinación ponderada,Fracción de vidrio 0.80,calculada,Marco sin aporte solar y sin sombra,El borde y la óptica del marco siguen inciertos,5.956 / 0.68
+Chapa,λ y ρ,58 / 7800,W/(m·K) / kg/m³,IRAM 11601:2002,A.1 p. 17,bibliográfica,Acero genérico de construcción,Acabado independiente,58 / 7800
+EPS / PUR,λ,0.035 / 0.024,W/(m·K),IRAM 11601:2002,A.1 p. 19,bibliográfica,EPS 20 kg/m³ y PUR rígido protegido,Verificar ficha y envejecimiento,0.035 / 0.024
+XPS / PIR,λ,0.034 / 0.026,W/(m·K),Hipótesis de biblioteca V0.9a,Familias comerciales,estimada,Utilizar valor declarado cuando exista,Depende de producto espesor y envejecimiento,0.034 / 0.026
+Lana mineral / vidrio,λ,0.042 / 0.037,W/(m·K),IRAM 11601:2002,A.1 p. 19,bibliográfica,40 / 25 kg/m³,Revisar instalación real y compresión,0.042 / 0.037
+Ladrillo macizo / placa de yeso,λ,0.81 / 0.37,W/(m·K),IRAM 11601:2002,A.1 p. 16,bibliográfica,1600 / 800 kg/m³,Producto genérico,0.81 / 0.37
+Bloque hormigón,R y masa,0.22 / 160,m²·K/W / kg/m²,IRAM 11601:2002,A.3 p. 26,bibliográfica,Hormigón 19 cm. Densidad equivalente = 160/0.19,Geometría y juntas pueden diferir,0.22 / 160
+Hormigón / contrapiso,λ,1.63 / 1.16,W/(m·K),IRAM 11601:2002,A.1 p. 15,bibliográfica,2400 / 2000 kg/m³,El piso del banco usa terreno a 23 °C,1.63 / 1.16
+Propiedades térmicas dinámicas,cₚ,460 a 1600,J/(kg·K),Biblioteca V0.8 y continuidad,Materiales equivalentes,estimada,Ver propiedades.json por material,Sin calorimetría local,Ver propiedades.json
+Acabados exteriores,α / ε,0.40–0.65 / 0.90,1,Hipótesis V0.9a,Acabado separado del núcleo,estimada,Exterior opaco con emisividad uniforme,Envejecimiento y acabado real,Ver propiedades.json
+

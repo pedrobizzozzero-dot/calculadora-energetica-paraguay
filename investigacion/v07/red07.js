@@ -69,9 +69,14 @@ function armar(o,w,d,dt,op){
   sol+=A*v.g*(J+K);trans+=A*t*(J+K);directa+=A*t*J;
   haz+=l.haz*v.area;total+=l.total*v.area;mu=l.mu;
  }
- const rad=op.reparto?trans:.9*sol;
- const piso=op.reparto&&o.piso?directa:0;
- const B0=H0*w.te+d.gan+sol;
+ let rad=op.reparto?trans:.9*sol;
+ let piso=op.reparto&&o.piso?directa:0;
+ let salida=0;
+ if(op.optica){
+  const balance=op.optica({rad,directa,area:o.area,piso:o.piso,ventanas:o.vidrio,tau});
+  rad=balance.absorbida;piso=balance.piso;salida=balance.salida;
+ }
+ const B0=H0*w.te+d.gan+sol-salida;
  let B=B0-d.rad-rad,H=H0,P=0,U=0,G=0;
  for(const x of o.caras){
   if(x.expuesta)x.sw=x.alpha*luz(w,x.cara,op,d.albedo).total;
@@ -90,6 +95,7 @@ function armar(o,w,d,dt,op){
   B+=3*x.area*(x.p+x.v*P/G);H+=3*x.area*(1-x.u-x.v*U/G);
  }
  o.constantes={P,U,G,B0,H0,haz,total,mu,sol,trans,rad,piso};
+ if(op.optica)o.constantes.salida=salida;
  return {H,B,C:o.C,t:o.t,...d.turno};
 }
 function paso(red,w,datos,dt){

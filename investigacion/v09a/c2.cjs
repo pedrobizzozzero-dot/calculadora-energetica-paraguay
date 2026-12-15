@@ -1,5 +1,6 @@
 "use strict";
 const fs=require("node:fs");
+require("../../src/unidades.js");
 require("../../src/solar.js");
 require("../../src/multizona.js");
 require("../v07/red07.js");

@@ -59,15 +59,19 @@ def simular(c):
     idf.write_text(modelo(c),encoding='utf8',newline='\n')
     (d/'entrada.json').write_text(json.dumps(c),encoding='utf8')
     sql=d/'ep/eplusout.sql'
-    if not args.leer_ep or not sql.exists():
+    firma=sha(idf)+' '+sha(epw)+' '+version
+    cache=d/'firma.txt'
+    if not (args.leer_ep and sql.exists() and cache.exists() and cache.read_text()==firma):
+        cache.unlink(missing_ok=True)
         with (d/'salida.log').open('w') as log:
             subprocess.run([args.energyplus,'-w',str(epw),'-d','ep','in.idf'],
-                cwd=d,stdout=log,stderr=subprocess.STDOUT,check=False)
+                cwd=d,stdout=log,stderr=subprocess.STDOUT,check=True)
     err=(d/'ep/eplusout.err').read_text(errors='replace')
     fin=re.search(r'EnergyPlus Completed Successfully--\s*(\d+) Warning;\s*(\d+) Severe Errors',err)
     if not fin or int(fin[2]):
         raise RuntimeError(f'{id}: {err[-5000:]}')
     ep=leer(sql,c['zonas'])
+    cache.write_text(firma)
     ms=resumir(c,ep,ep,'EP')
     num=[]
     for variante in ('C2','OPTICA') if c['grupo']=='diagnostico' or c['id'] in ('CASA','CASA-P','RES','RES-P') else ('C2',):

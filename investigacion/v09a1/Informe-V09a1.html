@@ -127,7 +127,24 @@ figcaption{font-weight:650}svg{display:block;margin:14px 0;width:100%;font-size:
 <tr><td>IT30-A</td><td>−106,58 / −78,86</td><td>−306,89 / −304,98</td><td>135,60 / 126,30</td></tr>
 </table></div>
 <p>Se conserva la formulación y los tres incumplimientos de magnitud de esos controles. No usar el signo de ASM para recomendar o descartar aislamiento por frío. Para cerrar se requiere discriminar la respuesta horaria de cara en la chapa desnuda y verificar por separado el reparto de la carga del recinto.</p>
-<p>Datos en <a href="resultados/periodos.csv">intervalos</a>, <a href="resultados/semanas.csv">semanas</a>, <a href="resultados/almacenamiento.csv">almacenamiento</a> y <a href="resultados/medidas.csv">medidas</a>.</p></section><section id="REPRODUCIR">
+<p>Datos en <a href="resultados/periodos.csv">intervalos</a>, <a href="resultados/semanas.csv">semanas</a>, <a href="resultados/almacenamiento.csv">almacenamiento</a> y <a href="resultados/medidas.csv">medidas</a>.</p>
+<h2>Anexo · Comprobación del almacenamiento de la lámina</h2>
+<p><strong>Resultado.</strong> El almacenamiento informado de ASM es coherente con la evolución térmica de la chapa. La discrepancia se observa al reconstruir el balance con los flujos exteriores publicados. No se puede atribuir al medidor de almacenamiento por sí solo. Esta comprobación posterior reutiliza las 8760 horas de cada serie y no añade simulaciones.</p>
+<p>Se comprobaron tres relaciones en la lámina desnuda de 24 m². Se excluye ASM-A porque el EPS introduce otra resistencia y capacidad. Las temperaturas son medias horarias sin redondear y q es positivo hacia el recinto.</p>
+<ul>
+<li><strong>Caras.</strong> Para una lámina homogénea con almacenamiento repartido simétricamente, el flujo medio entre caras se aproxima por G × (Ts − Ti), con G = 24 × 58 / 0,0006 = 2 320 000 W/K. La diferencia entre ese flujo y q representa la mitad del almacenamiento en esta aproximación. Al comparar 2 × [G × (Ts − Ti) − q] con el medidor EP, el error máximo es 0,00164 W. Esta relación comparte variables con el cálculo de conducción y comprueba coherencia interna. Redondear la diferencia térmica en 0,001 K cambiaría el flujo en 2320 W.</li>
+<li><strong>Temperatura.</strong> Se estimó la potencia acumulada como 51 667,2 J/K por el cambio de la media de ambas caras dividido por 3600 s. Se comparan 8759 diferencias consecutivas. Es una aproximación temporal, pues los promedios horarios no representan estados de fin de hora.</li>
+<li><strong>Exterior.</strong> La estimación alternativa es solar absorbida + convección + onda larga − q. Se evaluó la diferencia con el medidor en cada hora y tras sumar por días del reloj meteorológico.</li>
+</ul>
+<div class="tabla"><table>
+<tr><th>Serie</th><th>Error medio absoluto de temperatura frente al medidor</th><th>Frente al balance exterior</th><th>Diferencia media absoluta exterior frente al medidor</th></tr>
+<tr><td>C2 ASM</td><td>4,65 W</td><td>4,65 W</td><td>&lt;0,001 W</td></tr>
+<tr><td>EP ASM</td><td>5,52 W</td><td>40,12 W</td><td>42,32 W</td></tr>
+<tr><td>EP E-ASM</td><td>5,51 W</td><td>40,17 W</td><td>42,37 W</td></tr>
+</table></div>
+<p>En EP ASM la correlación de la potencia estimada por temperatura con el medidor es +0,970 y con el balance exterior es −0,638. La discrepancia exterior respecto al medidor alcanza 68,76 W de media absoluta con absorción solar positiva y 13,44 W sin ella. La asociación con horas soleadas no identifica el término responsable.</p>
+<p>La suma de valores absolutos del residuo horario es 370,76 kWh. Si se suman primero los residuos firmados de cada día y luego se toman valores absolutos, quedan 14,12 kWh. El saldo anual firmado es +0,129 kWh. Estas magnitudes describen cancelación temporal del residuo y no se deben sumar a la demanda. Cambiar el método de aire a Euler conserva el patrón.</p>
+<p><strong>Decisión.</strong> Mantener abierto el signo de refrigeración. Antes de intervenir en C2, contrastar en un ensayo futuro los flujos de conducción de ambas caras, la radiación y la convección al mismo paso de 15 minutos. Las series horarias no permiten separar un desfase de reporte de una diferencia de cálculo. Ver <a href="resultados/almacen-chapa.csv">datos del anexo</a>.</p></section><section id="REPRODUCIR">
 <h1>Banco V0.9a.1 · Reproducción y unidades</h1>
 <p>Ejecutar en la raíz de calculadora con Node 24, Python 3.12 con NumPy 2.3.5 y pandas 3.0.1, y EnergyPlus 25.1.0-68a4a7c774 en PATH. Las dependencias son solo del diagnóstico. Se usan los archivos locales hermanos del repositorio, clima con el EPW original de Asunción 862180 de 2007–2021, ep08/meteo y ep09a/campana con JSON, IDF y SQL de V0.9a. No se distribuyen libros ni series meteorológicas. Los resultados horarios se guardan fuera de Git en ep09a1. El registro previo y su complemento identifican las intervenciones.</p>
 <pre>
@@ -135,6 +152,7 @@ python investigacion/v09a1/banco.py
 python investigacion/v09a1/controles.py
 python investigacion/v09a1/medir.py
 python investigacion/v09a1/contrastes.py
+python investigacion/v09a1/almacen_chapa.py
 python investigacion/v09a1/informe.py
 node --test tests/*.test.cjs investigacion/v06/*.test.cjs investigacion/v07/*.test.cjs investigacion/v08/*.test.cjs investigacion/v09a/*.test.cjs
 </pre>

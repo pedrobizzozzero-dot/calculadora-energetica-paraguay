@@ -7,6 +7,7 @@ python investigacion/v09a1/banco.py
 python investigacion/v09a1/controles.py
 python investigacion/v09a1/medir.py
 python investigacion/v09a1/contrastes.py
+python investigacion/v09a1/almacen_chapa.py
 python investigacion/v09a1/informe.py
 node --test tests/*.test.cjs investigacion/v06/*.test.cjs investigacion/v07/*.test.cjs investigacion/v08/*.test.cjs investigacion/v09a/*.test.cjs
 ```

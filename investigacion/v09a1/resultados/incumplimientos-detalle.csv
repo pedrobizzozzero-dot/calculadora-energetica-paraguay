@@ -1,0 +1,17 @@
+caso,criterio,C2,EP,diferencia,tolerancia,unidad,cumple,regla,estado
+comprobacion,sesgo de ahorro,-2.56209233,0,-2.56209233,1,puntos porcentuales,0,sesgo absoluto < límite,histórico conservado
+diagnostico,sesgo de ahorro,-2.15697189,0,-2.15697189,1,puntos porcentuales,0,sesgo absoluto < límite,histórico conservado
+particiones,sesgo de ahorro,-2.6711731,0,-2.6711731,1,puntos porcentuales,0,sesgo absoluto < límite,histórico conservado
+AS30,cumple_kWh,-28.7698977,-15.6719465,-13.0979511,10,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+AS30,magnitud_final,28.7698977,15.6719465,13.0979511,8.79941339,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+AS45,cumple_kWh,-56.5680388,-30.3154462,-26.2525926,10,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+AS45,magnitud_final,56.5680388,30.3154462,26.2525926,9.09463387,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+IT30-A,magnitud_frio,-106.581752,-78.864366,-27.7173858,23.6593098,kWh térmicos,0,diferencia absoluta ≤ límite,histórico conservado
+ASM-A,signo_frio,-41.3430667,31.4195702,-72.7626369,1,kWh térmicos,0,signo si |EP| supera umbral,histórico conservado
+ASM-A,magnitud_frio,-41.3430667,31.4195702,-72.7626369,10.6271822,kWh térmicos,0,diferencia absoluta ≤ límite,histórico conservado
+ITM-A,magnitud_frio,34.9180694,92.7200262,-57.8019567,27.8160078,kWh térmicos,0,diferencia absoluta ≤ límite,histórico conservado
+BQM-A,magnitud_frio,-198.638775,-123.911216,-74.7275595,37.1733647,kWh térmicos,0,diferencia absoluta ≤ límite,histórico conservado
+CASA-V,cumple_kWh,127.579789,79.2468273,48.3329618,15.8493655,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+CASA-V,magnitud_final,-127.579789,-79.2468273,-48.3329618,30.7535237,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+CASA-S,cumple_kWh,43.7676516,69.7534707,-25.9858191,13.9506941,kWh eléctricos,0,diferencia absoluta ≤ límite,histórico conservado
+CASA-S,magnitud_frio,-155.240225,-236.22824,80.9880147,70.868472,kWh térmicos,0,diferencia absoluta ≤ límite,histórico conservado

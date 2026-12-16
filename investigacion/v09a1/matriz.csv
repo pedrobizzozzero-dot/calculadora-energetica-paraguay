@@ -1,0 +1,13 @@
+alerta,hipotesis,prueba,resultado,clasificacion,pendiente
+N-04,Los valores U y g se cargaron mal,IDF y entrada C2 contra EIO,Entradas nominales iguales y reconstrucción cercana,Descartada como explicación única,Caracterizar conjunto real
+N-04,Falta superficie receptora,Suma de las siete caras por zona,N35 recupera 343.61 kWh y CASA 1534.45 kWh,Error de instrumentación corregido en banco,Conservar serie histórica
+N-04,La óptica angular difiere,Medición por bandas de incidencia y difusa,CASA-V 60–90 grados EP 0.191 y C2 0.271,Diferencia de implementación probada,Separar incidencia U y retorno
+N-04,El retorno explica todo,Medidor avanzado y balance de ventana,CASA-S transmite casi igual con 45.45 kWh de retorno EP y reparto diferente,Insuficiente,No asignar causalidad exclusiva
+N-04,Sombra equivale a cambiar g,Comparar CASA-S con S-FIJA en C2,Ahorro 43.77 frente a 64.20 kWh,Entradas físicamente distintas,Ensayo bilateral de irradiación atenuada
+N-08,La inversión continua procede del acoplamiento,SUP contra ambos con iguales caras,EP continuo pasa de +573.81 a -18.44 kWh,Confusión del banco resuelta,Revisar sensibilidad de magnitud
+N-08,La película equivale a 0.13 global,Núcleo y enlace sobre el mismo aire EP,TODO-A 336.51 frente a 85.92 kWh absolutos,Diferencia probada,No descontar radiación fija
+N-08,Mezcla o contacto crean energía,Pares físicos y mezcla por zona,Cierre horario mejor que 1e-6 W en intercambios,Descartada en los ensayos,Conservar controles por régimen
+N-08,Estándar suficiente para consumo parcial,Paquete y consumos con superficie fija,EP cambia +201.51 kWh y +1.87 puntos,Limitación material,Preferir contactos explícitos
+N-01,Aislar reduce el frío todo el turno,Dividir arranque y resto,EP -15.21 y +46.63 kWh,Descartada,Verificar magnitud nocturna
+N-01,El solver de aire invierte la respuesta,Par Euler EP,+28.23 frente a +31.42 kWh,Insuficiente,Separar temporalidad de superficies
+N-01,El medidor de almacenamiento basta,Cierre frente a caras en ASM,MAE horario 42.32 W,Problema pendiente,Verificar instrumentación y tratamiento de chapa

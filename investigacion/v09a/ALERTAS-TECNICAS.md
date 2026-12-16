@@ -1,5 +1,15 @@
 # Alertas de revisión técnica V0.9a
 
+## Dictamen V0.9a.1 · 16 de diciembre de 2026
+
+La evidencia actualizada figura en el [informe focalizado](../v09a1/README.md). Se mantienen los 16 incumplimientos históricos y la decisión óptica original. Las solicitudes de revisión de la sección histórica quedan sustituidas por las siguientes conclusiones.
+
+- [N-04](../v09a1/N-04.md). Corregido el recuento de receptores en la lectura de diagnóstico. Quedan abiertos el ahorro de vidrio y sombra y la magnitud de WWR. No interpretar una reducción de g como atenuación exterior equivalente.
+- [N-08](../v09a1/N-08.md). Resuelta la inversión continua como comparación confundida por superficies. El cambio EP de +573,81 kWh se descompone en +592,25 por superficie y −18,44 por acoplamiento. El modo avanzado sigue siendo una aproximación, especialmente en operación parcial.
+- [N-01](../v09a1/N-01.md). Localizada la diferencia entre arranque y noche. Continúan abiertos la magnitud de la descarga y el signo del frío de la chapa en Asunción. No se corrige por calibración.
+
+## Registro histórico sin recalificación
+
 ## N-01. Signo de la respuesta sensible de chapa en Asunción
 
 - **Problema y evidencia.** En ASM → ASM-A, colocar 50 mm de EPS reduce el frío C2 en 41,34 kWh térmicos, mientras en EnergyPlus aumenta 31,42. Los ahorros eléctricos sensibles sí tienen el mismo signo. Los pares de chapa de Encarnación y Mariscal Estigarribia exceden el criterio de magnitud del frío. La cubierta tradicional también excede ese criterio en Encarnación.
